@@ -1,6 +1,6 @@
 ---
 name: bare-repo-worktree
-description: Manage Git repositories that use a hidden bare repository and sibling full or sparse worktrees. Use this skill whenever the user asks to create or initialize a bare-repo workspace, start work from a stable main worktree, move a task into a new branch worktree, create a focused checkout for selected files or paths, locate a branch worktree, list worktrees, remove a worktree, or work in a repository with a .bare directory and a .git pointer file. In this layout, use this skill for worktree lifecycle operations instead of creating a normal clone or switching branches in the control directory.
+description: Manage Git repositories that use a hidden bare repository and sibling full or sparse worktrees. Use this skill only when the repository has the hidden-bare layout with a .bare directory and a .git pointer file. Trigger it whenever the user asks to create or initialize that workspace, start work from its stable main worktree, move a task into a new branch worktree, create a focused checkout for selected files or paths, locate a branch worktree, list worktrees, or remove a worktree. Do not use it for an ordinary repository whose .git is a directory.
 user-invocable: true
 ---
 
@@ -58,12 +58,17 @@ the worktree and find the control directory from
 `git rev-parse --git-common-dir`. Run worktree lifecycle commands from that
 control directory. Do not create a second clone inside an existing worktree.
 
+If `.git` is a directory instead of a pointer file, this hidden-bare skill does
+not apply. Do not create `.bare`, replace `.git`, or treat the repository root
+as a bare control directory. Use the repository's ordinary Git worktree
+workflow, or ask the user whether they want to convert the repository first.
+
 ## Start implementation from the main worktree
 
-Treat the default or `main` worktree as a stable launchpad. Read-only planning,
-issue-tracker work, and status checks may run there, but do not edit it when
-the user asks for implementation changes. Create a task worktree before the
-first file edit:
+After the hidden-bare layout check passes, treat the default or `main` worktree
+as a stable launchpad. Read-only planning, issue-tracker work, and status checks
+may run there, but do not edit it when the user asks for implementation
+changes. Create a task worktree before the first file edit:
 
 ```sh
 main_root="$(git rev-parse --show-toplevel)"
