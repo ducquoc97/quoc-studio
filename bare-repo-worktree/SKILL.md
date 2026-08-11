@@ -74,6 +74,14 @@ control directory. Do not create a second clone inside an existing worktree.
   asks for branch deletion.
 - Keep ordinary development commands inside the selected worktree. The
   control directory is only for repository and worktree management.
+- Scope filesystem discovery to the selected worktree root. From a worktree,
+  use `git rev-parse --show-toplevel` as the search root and do not traverse
+  its parent directory, `.bare`, or sibling worktrees unless the user asks for
+  worktree management.
+- Remember that issue-tracker records and Git references are shared. A map,
+  ticket, or temporary branch created by a planning or research workflow may
+  be visible from every worktree, but that does not authorize editing files in
+  another worktree.
 
 ## Create a new bare workspace
 
