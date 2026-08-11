@@ -71,14 +71,28 @@ control_git_dir="$(git -C "$main_root" rev-parse --git-common-dir)"
 control_root="$(dirname "$control_git_dir")"
 branch="feature/<short-task-name>"
 task_root="$control_root/<short-task-name>"
+base_branch="$(git -C "$main_root" branch --show-current)"
 
-git -C "$main_root" status --short
-git -C "$control_root" worktree add -b "$branch" "$task_root" main
+if [ -n "$(git -C "$main_root" status --porcelain)" ]; then
+  printf '%s\n' 'main worktree is dirty; resolve it before creating a task worktree' >&2
+  exit 1
+fi
+if [ -z "$base_branch" ]; then
+  printf '%s\n' 'main worktree is detached; choose a branch before creating a task worktree' >&2
+  exit 1
+fi
+
+git -C "$control_root" worktree add -b "$branch" "$task_root" "$base_branch"
 ```
 
 If the main worktree is dirty, stop before creating the task worktree. Do not
 silently stash, reset, or copy those changes. Ask whether they should be
 committed, preserved, or intentionally excluded from the task branch.
+
+Use the current branch as the base. This supports repositories whose default
+branch is `main`, `master`, `trunk`, or another name without assuming a
+particular branch name. If the current branch is not the repository's default
+branch, confirm that it is the intended task base before creating the worktree.
 
 After creation, announce the absolute `task_root` and treat it as the active
 workspace. Every subsequent file read, edit, test, commit, and PR preparation
