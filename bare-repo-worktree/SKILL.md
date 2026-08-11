@@ -1,6 +1,6 @@
 ---
 name: bare-repo-worktree
-description: Manage Git repositories that use a hidden bare repository and sibling worktrees. Use this skill whenever the user asks to create or initialize a bare-repo workspace, add a new or existing branch worktree, locate a branch worktree, list worktrees, remove a worktree, or work in a repository with a .bare directory and a .git pointer file. In this layout, use this skill for worktree lifecycle operations instead of creating a normal clone or switching branches in the control directory.
+description: Manage Git repositories that use a hidden bare repository and sibling full or sparse worktrees. Use this skill whenever the user asks to create or initialize a bare-repo workspace, add a new or existing branch worktree, create a focused checkout for selected files or paths, locate a branch worktree, list worktrees, remove a worktree, or work in a repository with a .bare directory and a .git pointer file. In this layout, use this skill for worktree lifecycle operations instead of creating a normal clone or switching branches in the control directory.
 user-invocable: true
 ---
 
@@ -129,6 +129,13 @@ Resolve these values before running the command:
 - `branch`: the local branch to create or attach
 - `path`: the worktree directory
 - `base`: the starting branch or commit for a new branch
+- `paths`: optional files or path patterns needed for a focused task
+
+If the user names a narrow set of files or directories, prefer a sparse
+worktree. Worktrees already share the `.bare` history, so sparse checkout
+reduces the working files without creating a second Git object database. Use a
+full worktree only when the user needs the whole tree or the task needs files
+outside the requested paths.
 
 Check that `path` does not already exist and that `branch` is not already
 checked out by another worktree:
@@ -161,6 +168,45 @@ git worktree add -b new-feature ./new-feature-folder main
 
 Use `origin/<branch>` as the base when the user wants the latest fetched
 remote state. Do not silently fetch or rebase unless the user asks for it.
+
+### Focused sparse worktree
+
+For a task limited to selected files or globs, create the worktree without a
+checkout, then apply non-cone sparse-checkout patterns. The final `read-tree`
+command is required because `--no-checkout` starts without an index in the new
+worktree:
+
+```sh
+git worktree add --no-checkout -b docs-research ./docs-research main
+git -C ./docs-research sparse-checkout init --no-cone
+git -C ./docs-research sparse-checkout set 'docs/research/*.md'
+git -C ./docs-research read-tree -mu HEAD
+```
+
+Use an exact path for one file, such as
+`docs/research/plan.md`. The pattern `docs/research/*.md` selects Markdown
+files directly inside that directory. Add a recursive pattern such as
+`docs/research/**/*.md` when nested Markdown files are also required. Add
+tests, configuration, and other support paths when the task needs them:
+
+```sh
+git -C ./docs-research sparse-checkout set --no-cone \
+  'docs/research/*.md' \
+  'tests/docs-research/' \
+  'README.md'
+git -C ./docs-research read-tree -mu HEAD
+```
+
+Widen an existing sparse worktree with `git sparse-checkout set` and restore a
+full checkout with:
+
+```sh
+git -C ./docs-research sparse-checkout disable
+```
+
+Before running tests or tools, check whether their inputs are outside the
+sparse paths. Expand the patterns when needed instead of silently treating
+missing files as deleted or assuming that a focused worktree is complete.
 
 ### Existing local branch
 
@@ -227,6 +273,7 @@ Operation: <create, attach, list, remove, or repair>
 Branch: <branch or none>
 Base: <base ref or none>
 Worktree: <absolute path or none>
+Checkout: <full or sparse patterns>
 Result: <what changed or why the operation stopped>
 ```
 
