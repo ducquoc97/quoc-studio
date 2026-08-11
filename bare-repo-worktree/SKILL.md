@@ -1,6 +1,6 @@
 ---
 name: bare-repo-worktree
-description: Manage Git repositories that use a hidden bare repository and sibling full or sparse worktrees. Use this skill whenever the user asks to create or initialize a bare-repo workspace, add a new or existing branch worktree, create a focused checkout for selected files or paths, locate a branch worktree, list worktrees, remove a worktree, or work in a repository with a .bare directory and a .git pointer file. In this layout, use this skill for worktree lifecycle operations instead of creating a normal clone or switching branches in the control directory.
+description: Manage Git repositories that use a hidden bare repository and sibling full or sparse worktrees. Use this skill whenever the user asks to create or initialize a bare-repo workspace, start work from a stable main worktree, move a task into a new branch worktree, create a focused checkout for selected files or paths, locate a branch worktree, list worktrees, remove a worktree, or work in a repository with a .bare directory and a .git pointer file. In this layout, use this skill for worktree lifecycle operations instead of creating a normal clone or switching branches in the control directory.
 user-invocable: true
 ---
 
@@ -57,6 +57,59 @@ existing worktree. In that case, use `git rev-parse --show-toplevel` to locate
 the worktree and find the control directory from
 `git rev-parse --git-common-dir`. Run worktree lifecycle commands from that
 control directory. Do not create a second clone inside an existing worktree.
+
+## Start implementation from the main worktree
+
+Treat the default or `main` worktree as a stable launchpad. Read-only planning,
+issue-tracker work, and status checks may run there, but do not edit it when
+the user asks for implementation changes. Create a task worktree before the
+first file edit:
+
+```sh
+main_root="$(git rev-parse --show-toplevel)"
+control_git_dir="$(git -C "$main_root" rev-parse --git-common-dir)"
+control_root="$(dirname "$control_git_dir")"
+branch="feature/<short-task-name>"
+task_root="$control_root/<short-task-name>"
+
+git -C "$main_root" status --short
+git -C "$control_root" worktree add -b "$branch" "$task_root" main
+```
+
+If the main worktree is dirty, stop before creating the task worktree. Do not
+silently stash, reset, or copy those changes. Ask whether they should be
+committed, preserved, or intentionally excluded from the task branch.
+
+After creation, announce the absolute `task_root` and treat it as the active
+workspace. Every subsequent file read, edit, test, commit, and PR preparation
+must use that path. A `cd` inside one shell command does not persist to later
+tool calls, so pass the task path as the command working directory or use
+absolute paths. Do not continue implementation commands from `main`.
+
+For a focused task, apply the sparse-worktree workflow below instead of the
+plain `git worktree add` command. For a full task, the new worktree is a normal
+checkout.
+
+## PR handoff and approval-gated cleanup
+
+Before handoff, verify the task worktree, branch, tests, and commit. Push the
+task branch and open the PR from the task worktree using the repository's
+GitHub workflow. Report the task path and PR URL, then leave the worktree in
+place while the user reviews it.
+
+Do not remove the task worktree merely because a remote PR was opened or a
+GitHub review changed state. Wait for the user's explicit approval to remove
+it. After approval:
+
+```sh
+git -C <task-root> status --short
+git -C <control-root> worktree remove <task-root>
+git -C <control-root> worktree list
+```
+
+If the task worktree is dirty, stop and report the files instead of forcing
+removal. Keep the local and remote branch unless the user separately asks for
+branch deletion.
 
 ## Safety rules
 
@@ -282,6 +335,9 @@ Branch: <branch or none>
 Base: <base ref or none>
 Worktree: <absolute path or none>
 Checkout: <full or sparse patterns>
+Active workspace: <absolute path used for the next command>
+PR: <URL, pending, or none>
+Cleanup: <held for approval, removed, or none>
 Result: <what changed or why the operation stopped>
 ```
 
