@@ -127,7 +127,8 @@ git -C <control-root> worktree list
 ```
 
 If the task worktree is dirty, stop and report the files instead of forcing
-removal. After a merge, also delete the local branch with `git branch -d`.
+removal. After a merge, confirm `gh pr view <pr> --json state` reports `MERGED`, then
+delete the local branch with `git branch -D`, because `-d` rejects squash merges.
 Otherwise keep the local and remote branch unless the user asks to delete them.
 
 ## Safety rules
@@ -142,8 +143,8 @@ Otherwise keep the local and remote branch unless the user asks to delete them.
   the user explicitly authorizes a destructive removal.
 - Use `git worktree remove` for removal. Do not delete a worktree directory
   with `rm -rf` and do not remove `.bare` as part of ordinary cleanup.
-- Do not delete branches when removing worktrees unless the user separately
-  asks for branch deletion.
+- Do not delete branches when removing worktrees, except a merged PR's local
+  branch, unless the user asks for branch deletion.
 - Keep ordinary development commands inside the selected worktree. The
   control directory is only for repository and worktree management.
 - Scope filesystem discovery to the selected worktree root. From a worktree,
