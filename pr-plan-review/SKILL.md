@@ -1,0 +1,37 @@
+---
+name: pr-plan-review
+description: The user's extra gates for planning a change and reviewing a PR, layered on poteto-mode. Use when planning work that ends in a PR, reviewing a PR or branch, or before opening or merging a PR.
+---
+
+# PR plan and review
+
+Use with `poteto-mode`. This skill adds only the gates below.
+
+## Terms
+
+- **Real test**: run the changed app or process on the user's own machine. It needs no approval.
+- **Release**: anything other people receive, such as production, a store, or a shared installer. Ask first.
+- **Best-effort PR**: a PR without a full real test. It lists what was tested, what was not, and how to test the rest. Never merge it.
+
+## Autonomy
+
+Run unattended. Install missing tools and fix broken environments yourself. Stop only before a release.
+
+## Review passes
+
+In the plan, list each pass, or mark it `n/a: <reason>`. Fix every finding.
+
+1. **Architecture**: split overloaded files and modules, remove module hell, and keep features easy to add, change, and remove.
+2. **Simplify**: use a library instead of handwritten code, such as `to_csv` instead of a custom CSV writer. Delete tests and scripts that no longer guard anything.
+3. **Correctness**: check for bugs, edge cases, and best practices.
+4. **Performance**: measure before you claim a gain.
+5. **Security**: run the `security-review` agent.
+6. **Regression**: when a problem survived two fix attempts, add a test for it and report the problem and the test.
+
+## Verify and ship
+
+- Do not use CI. Unit tests alone are not a real test.
+- Skip the app build for docs, tests, or dev scripts.
+- A fresh subagent runs the real test and posts `PASS` or `FAIL` with evidence (commands, output, logs, and a screenshot for UI changes).
+- On `PASS`, open the PR and merge it. Otherwise, open a best-effort PR and move on.
+- For a cross-OS app (Tauri, Electron, Flutter), read `cross-os.md`.
