@@ -1,6 +1,6 @@
 ---
 name: pr-plan-review
-description: The user's extra gates for planning a change and reviewing a PR, layered on poteto-mode. Use when planning work that ends in a PR, reviewing a PR or branch, or before opening or merging a PR.
+description: The user's gates for every code change, from plan to merge, layered on poteto-mode. Use at the start of any task that changes code, even when no PR is mentioned yet, and when reviewing a PR or branch.
 ---
 
 # PR plan and review
