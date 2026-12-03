@@ -1,6 +1,6 @@
 ---
 name: pr-plan-review
-description: Plan and review code changes with production gap discovery, reference projects, and verification through merge. Use before code changes and when reviewing a PR or branch.
+description: Plan and review code changes with production gap discovery, reference projects, and verification through merge. Use at the start of any task that changes code, even when no PR is mentioned yet, and when reviewing a PR or branch.
 ---
 
 # PR plan and review
@@ -21,12 +21,12 @@ Run unattended. Install missing tools and fix broken environments yourself. Stop
 
 Read the request, domain docs, and existing code. State the user outcome, constraints, and assumptions.
 
-- **Production gaps**: trace relevant failures in access, data, retries, concurrency, load, dependencies, observability, migration, and recovery. For each material gap, give a failure scenario, user impact, proposed safeguard, and acceptance check. Separate required safeguards from optional or deferred work. Skip for docs and mechanical edits.
-- **References**: research unfamiliar capabilities or consequential designs the repo does not already address. Find comparable GitHub projects. Inspect relevant source, tests, and operational docs. Cite code at a commit and explain what decision it changes, its tradeoffs, and fit with this repo. Check licenses before reuse.
-- **Evidence**: favor maintained projects with documented production use and relevant incident history. Source and date claims about longevity, users, or revenue; mark unavailable facts unknown. Stars and business success alone do not prove code quality. Stop when the decision has enough evidence. If research is skipped or inconclusive, explain why and how to verify the local design.
+- **Production gaps**: trace the user flow through relevant failures in access, privacy, data integrity, timeouts, retries, duplicate or concurrent actions, partial failure, load, cost, dependencies, observability, migration, rollout, rollback, and recovery. For each material gap, give a failure scenario, user impact, proposed safeguard, and acceptance check. Separate required safeguards from optional or deferred work. For docs and mechanical edits, mark `n/a: <reason>`.
+- **References**: research unfamiliar capabilities or consequential designs the repo does not already address. Find comparable GitHub projects. Inspect relevant source, tests, and operational docs. Cite code at a commit and explain what decision it changes, rejected alternatives, tradeoffs, and fit with this repo. Adapt the smallest useful pattern. Check licenses before reuse.
+- **Evidence**: favor maintained projects with documented production use and relevant incident history. Source and date claims about longevity, users, or revenue; mark unavailable facts unknown. Stars and business success alone do not prove code quality. Stop when the decision has enough evidence. If research is skipped or inconclusive, explain why and how to verify the local design. Never invent evidence.
 - **Scope**: resolve reversible choices yourself. Surface material product, data, cost, or compatibility decisions before implementing dependent work. Continue independent work. Treat inferred requirements as assumptions and keep speculative features out of scope.
 
-Carry selected safeguards and acceptance checks into the plan, review, and verification.
+The plan is ready when each material gap has a safeguard or an explicit unresolved decision. Carry selected safeguards and acceptance checks into review and verification.
 
 ## Review passes
 
