@@ -9,9 +9,9 @@ Use with `poteto-mode`. This skill adds only the gates below.
 
 ## Terms
 
-- **Real test**: run the changed app or process on the user's own machine. It needs no approval.
+- **Real test**: run the changed app or process on the user's own machine, using the artifact the user actually runs. For skills and config, load the same files the agent or app loads. If they link to the main checkout, point the agent or app at the branch copy before merge. For docs, read the changed text where the user sees it, such as rendered Markdown. It needs no approval.
 - **Release**: anything other people receive, such as production, a store, or a shared installer. Ask first.
-- **Best-effort PR**: a PR without a full real test. It lists what was tested, what was not, and how to test the rest. Never merge it.
+- **Best-effort PR**: a PR without a `PASS` real test at its head. It lists what was tested, what was not, and how to test the rest. Never merge it.
 
 ## Autonomy
 
@@ -42,14 +42,16 @@ In the plan, list each pass, or mark it `n/a: <reason>`. Fix every finding.
 ## Verify and ship
 
 - Do not use CI. Unit tests alone are not a real test.
-- Skip the app build for docs, tests, or dev scripts.
-- A fresh subagent runs the real test and posts `PASS` or `FAIL` with evidence (commands, output, logs, and a screenshot for UI changes).
-- On `PASS`, open the PR and merge it. Otherwise, open a best-effort PR and move on.
+- Every session runs a real test before it opens or merges a PR. This includes docs, skills, config, and one-line changes. Skipping the app build for docs, tests, or dev scripts never skips the real test.
+- A fresh subagent that did not write the change runs the real test. A second fresh subagent grades the result against the acceptance checks, or the stated outcome when there are none. Never let an agent grade its own work.
+- Open the PR only after the real test, then the session posts the grader's verdict, `PASS` or `FAIL`, unedited as a PR comment with the tested head SHA and evidence (commands, output, logs, and a screenshot for UI changes).
+- Merge only when a `PASS` comment names the current head SHA. After any new commit, rerun the real test and grading. Without that `PASS`, the PR is best-effort: never merge it, and move on.
 - For a cross-OS app (Tauri, Electron, Flutter), read `cross-os.md`.
 - For any change a user can see (app, web, or TUI), read `ui.md`.
 
 ## After merge
 
 1. Fast-forward the local `main` worktree with `git merge --ff-only`. Leave its uncommitted changes alone.
-2. Confirm the task worktree is clean, then remove it and its local branch. Use `bare-repo-worktree` for a repo with a `.bare` directory.
-3. Keep `~/.cache/<project>/cargo-target/`, because all worktrees share it. Delete a subdirectory only when no remaining worktree, `main` included, references its name.
+2. For changed skills or config, confirm the installed path resolves to a file that contains the merged change.
+3. Confirm the task worktree is clean, then remove it and its local branch. Use `bare-repo-worktree` for a repo with a `.bare` directory.
+4. Keep `~/.cache/<project>/cargo-target/`, because all worktrees share it. Delete a subdirectory only when no remaining worktree, `main` included, references its name.
