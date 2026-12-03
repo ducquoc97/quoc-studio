@@ -1,6 +1,6 @@
 ---
 name: pr-plan-review
-description: The user's gates for every code change, from plan to merge, including production gaps and evidence from reference projects. Use at the start of any task that changes code, even when no PR is mentioned yet, and when reviewing a PR or branch.
+description: Plan and review code changes with production gap discovery, reference projects, and verification through merge. Use before code changes and when reviewing a PR or branch.
 ---
 
 # PR plan and review
@@ -19,31 +19,14 @@ Run unattended. Install missing tools and fix broken environments yourself. Stop
 
 ## Before the plan
 
-Read the request, domain docs, and existing implementation. State the intended user outcome, known constraints, and assumptions.
+Read the request, domain docs, and existing code. State the user outcome, constraints, and assumptions.
 
-### Production gaps
+- **Production gaps**: trace relevant failures in access, data, retries, concurrency, load, dependencies, observability, migration, and recovery. For each material gap, give a failure scenario, user impact, proposed safeguard, and acceptance check. Separate required safeguards from optional or deferred work. Skip for docs and mechanical edits.
+- **References**: research unfamiliar capabilities or consequential designs the repo does not already address. Find comparable GitHub projects. Inspect relevant source, tests, and operational docs. Cite code at a commit and explain what decision it changes, its tradeoffs, and fit with this repo. Check licenses before reuse.
+- **Evidence**: favor maintained projects with documented production use and relevant incident history. Source and date claims about longevity, users, or revenue; mark unavailable facts unknown. Stars and business success alone do not prove code quality. Stop when the decision has enough evidence. If research is skipped or inconclusive, explain why and how to verify the local design.
+- **Scope**: resolve reversible choices yourself. Surface material product, data, cost, or compatibility decisions before implementing dependent work. Continue independent work. Treat inferred requirements as assumptions and keep speculative features out of scope.
 
-For feature and behavior changes, anticipate requirements the user has not covered. Trace the user flow through failure and recovery. Check only relevant concerns:
-
-- Access and data: permissions, tenant isolation, privacy, retention, and data integrity.
-- Failure and load: timeouts, retries, duplicate or concurrent actions, partial failure, dependency outages, resource limits, and cost.
-- Operation and release: useful errors, observability, compatibility, migrations, rollout, rollback, and recovery of persisted data.
-
-For each material gap, record a concrete failure scenario, its user impact, a proposed response, and an observable acceptance check. Separate required safeguards from optional improvements and deferred work. Explain why a safeguard is required for the requested outcome. Mark uncertain requirements as assumptions, not user requests.
-
-Resolve reversible technical choices using repo conventions and evidence. Ask only when an unresolved product, data, cost, or compatibility decision materially changes the outcome. Continue independent work while waiting. Keep speculative scale and unrelated features out of the implementation. For docs or mechanical changes, mark this scan `n/a` with a reason.
-
-### Reference projects
-
-Research references when introducing an unfamiliar capability, choosing a consequential design, or finding a production gap the repo does not already address. Otherwise use the repo's established pattern and explain why external research adds no value.
-
-- Search GitHub and primary sources for projects that solve the same problem under comparable constraints. Prefer a small, relevant set.
-- Check maintenance and release history, documented production use, adoption, and handling of relevant bugs or incidents. Record sources and dates for claims about operating history, users, or revenue. Mark undisclosed figures as unknown. Stars, age, and company revenue alone do not establish implementation quality.
-- Inspect the relevant source, tests, and design or operational docs. Cite the exact code at a commit and the supporting primary sources. Explain which failure the pattern handles, why it fits this repo, and where its assumptions differ.
-- Record the decision the reference changes, including rejected alternatives and tradeoffs. Adapt the smallest useful pattern. Check license compatibility before copying code or adding a dependency.
-- Stop when evidence is sufficient for the decision. If no suitable reference is found or access fails, state the search limits and remaining uncertainty. Continue with a justified local design and verification plan when safe. Never invent evidence.
-
-The plan is ready when each material production gap has a proposed response or an explicit unresolved decision, and acceptance checks cover the selected behavior. Include reference-backed design decisions, or explain why research was skipped or inconclusive and how the local design will be verified. Surface unresolved decisions before implementing the work that depends on them. Carry these checks into review and verification.
+Carry selected safeguards and acceptance checks into the plan, review, and verification.
 
 ## Review passes
 
