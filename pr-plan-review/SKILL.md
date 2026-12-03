@@ -56,7 +56,7 @@ In the plan, list each pass, or mark it `n/a: <reason>`. Fix every finding.
 - Open the PR only after the real test, then the session posts the grader's verdict unedited as a PR comment. Its first line is `PASS <tested head SHA>` or `FAIL <tested head SHA>`, followed by the evidence (commands, output, logs, and a screenshot for UI changes).
 - Merge only when the latest verdict comment is `PASS` for the current head SHA. After any new commit, rerun the real test and grading. Without that `PASS`, the PR is best-effort: never merge it, and move on.
 - For a cross-OS app (Tauri, Electron, Flutter), read `cross-os.md`.
-- For any change a user can see (app, web, or TUI), read `ui.md`.
+- For any change a user can see (app, web, or TUI), use the `ui` skill.
 
 ## After merge
 

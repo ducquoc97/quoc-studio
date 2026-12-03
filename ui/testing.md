@@ -1,0 +1,44 @@
+# UI testing
+
+## Scope
+
+Every UI change runs the whole UI inventory, not only the touched screens, because shared styles and state ripple. Run it against the real app and its real backend. Every action that calls the backend must finish and show its real result: saved data reloads, sent requests return, and errors come from real failures.
+
+## States
+
+For every screen in the inventory, trigger every state for real: default, loading, empty, each error message, success, disabled, and long text. Add offline or permission denied when they apply. Use bad input, a stopped network, or a mocked failure. Reading the code is not a test.
+
+## Checks per state
+
+Run the checks in a script and read only its text summary.
+
+- **Measure**: read sizes and positions from the rendered UI, not from screenshots or CSS: element boxes and computed styles on the web, the UI tree on native, and character columns in a TUI. Check a small and a large window, plus each theme. Each item below is a finding to fix, or to keep with a written reason:
+  - content clipped by its box, or sibling boxes that overlap
+  - buttons in one row whose width or height differ by more than 1px
+  - stacked items whose left edges differ by 1 to 6px
+  - gaps up to 64px that are off the spacing scale, or neighboring gaps that differ by less than one scale step
+  - text contrast below 4.5:1, or below 3:1 for large text, icons, and control borders
+  - inputs or buttons without an accessible name
+  - more than one solid primary-colored button per page or per region
+- **Keyboard**: press Tab through the screen. Every control is reached in visual order with a visible focus ring, and Enter or Space activates it.
+- **Errors**: record console errors and page errors, and the app's own log.
+- **Flicker**: record load and each transition with CDP `Page.startScreencast`. It sends a timestamped frame only when the screen changes. A frame that stays on screen for less than 200ms before a visible change is flicker. Do not use repeated `screenshot()` calls, because they capture only about 8 frames per second and miss short flashes.
+- **Error messages**: each one is visible and tells the user what to do next.
+
+## Cost
+
+- Look only at screenshots of states that fail a check, downscaled to about 800px wide. Never look at frames one by one.
+- Save every screenshot to a file and attach it to the PR as evidence. Do not send screenshots to the model.
+- Report one line per state: `screen/state: pass` or `fail: <reason>`.
+
+## Tools
+
+| Surface | Tool |
+|---|---|
+| Web, Electron | Playwright (`screenshot`, `recordVideo`, `page.on('console')`) |
+| Tauri on Windows | Playwright `connectOverCDP`, with the app started with `WEBVIEW2_ADDITIONAL_BROWSER_ARGUMENTS=--remote-debugging-port=<port>` |
+| Tauri on Linux | `tauri-driver`, under Xvfb on a machine without a display |
+| macOS or native UI | `screencapture`, plus a screen recording for flicker |
+| TUI | `tmux capture-pane` |
+
+A state you could not trigger is untested, so the PR becomes a best-effort PR.
