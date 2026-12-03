@@ -35,6 +35,7 @@ In the plan, list each pass, or mark it `n/a: <reason>`. Fix every finding.
 - A fresh subagent runs the real test and posts `PASS` or `FAIL` with evidence (commands, output, logs, and a screenshot for UI changes).
 - On `PASS`, open the PR and merge it. Otherwise, open a best-effort PR and move on.
 - For a cross-OS app (Tauri, Electron, Flutter), read `cross-os.md`.
+- For any change a user can see (app, web, or TUI), read `ui.md`.
 
 ## After merge
 
