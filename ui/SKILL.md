@@ -40,6 +40,15 @@ On every screen you touch, fix each **Rules** violation without asking, even whe
 - Buttons in one group have equal height and equal width, and the group aligns to the content edge. Buttons with the same role have the same size on every screen.
 - The same component keeps the same place and wording on every screen. The primary action sits in the same position everywhere.
 
+**Layout**
+
+- Content sits in a centered column with a readable maximum width and even whitespace around it. It never stretches edge to edge on a wide window.
+- Spacing follows hierarchy: the gap between groups is larger than the gap between rows, which is larger than the gap inside a row.
+- Related items share a card or section. In each row, the label (with an optional short muted hint) sits on one side and its control on the other, so labels form one edge and controls form another.
+- Rows of one kind share one height and padding, and controls of one kind share one width.
+- Surfaces are calm: neutral backgrounds, one accent color, secondary text smaller and muted, and one icon set at one size.
+- Each pattern, such as a group, card, or row, is built once as a shared component and reused on every screen.
+
 **Flow**
 
 - Order elements in the order the user acts.
