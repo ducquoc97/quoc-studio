@@ -17,6 +17,15 @@ Use with `poteto-mode`. This skill adds only the gates below.
 
 Run unattended. Install missing tools and fix broken environments yourself. Stop only before a release.
 
+## Run to the end
+
+- **Done** is one of three states. `merged`: the PR merged with a `PASS` at its head, and the After merge steps finished. `best-effort`: the PR is open and says why no `PASS` is possible. `blocked`: the next step is a release or another irreversible action. "Implemented", "tests pass", and "PR opened" are not done.
+- Never end a turn before done. A returning subagent, a green test, and an open PR are inputs to the next step, not a reply to the user.
+- A subagent that stops, crashes, or leaves uncommitted work is not a stop either. Commit its work as WIP on its branch, then hand the rest to a fresh agent with the original brief, the branch, and its report, or finish it yourself. Never reply with "not done yet" while a step can still run.
+- When you delegate, give the agent the whole pipeline to done, or keep the remaining steps and run them in the same turn. The brief starts with `Read <absolute path of this file>`, then states the goal and which done state ends the agent's work.
+- An agent without a subagent tool, such as Codex in some harnesses, gets a fresh tester and grader by running a headless CLI in the worktree: `codex exec`, `claude -p`, `copilot -p`, or `opencode run`.
+- When the harness has no `/goal` or `/loop`, or the work may outlive one turn, start it with `run-to-done.sh --agent codex --brief task.md --dir <repo>` from this folder. It reruns a fresh headless agent from a progress log until the status is done. It accepts `merged` only when GitHub shows a merged PR in that repo whose latest verdict comment is `PASS` for its head SHA. Resume a stopped run with `--state <dir>`.
+
 ## Before the plan
 
 Read the request, domain docs, and existing code. State the user outcome, constraints, and assumptions.
@@ -44,8 +53,8 @@ In the plan, list each pass, or mark it `n/a: <reason>`. Fix every finding.
 - Do not use CI. Unit tests alone are not a real test.
 - Every session runs a real test before it opens or merges a PR. This includes docs, skills, config, and one-line changes. Skipping the app build for docs, tests, or dev scripts never skips the real test.
 - A fresh subagent that did not write the change runs the real test. A second fresh subagent grades the result against the acceptance checks, or the stated outcome when there are none. Never let an agent grade its own work.
-- Open the PR only after the real test, then the session posts the grader's verdict, `PASS` or `FAIL`, unedited as a PR comment with the tested head SHA and evidence (commands, output, logs, and a screenshot for UI changes).
-- Merge only when a `PASS` comment names the current head SHA. After any new commit, rerun the real test and grading. Without that `PASS`, the PR is best-effort: never merge it, and move on.
+- Open the PR only after the real test, then the session posts the grader's verdict unedited as a PR comment. Its first line is `PASS <tested head SHA>` or `FAIL <tested head SHA>`, followed by the evidence (commands, output, logs, and a screenshot for UI changes).
+- Merge only when the latest verdict comment is `PASS` for the current head SHA. After any new commit, rerun the real test and grading. Without that `PASS`, the PR is best-effort: never merge it, and move on.
 - For a cross-OS app (Tauri, Electron, Flutter), read `cross-os.md`.
 - For any change a user can see (app, web, or TUI), read `ui.md`.
 
