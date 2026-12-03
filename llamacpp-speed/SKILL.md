@@ -13,7 +13,8 @@ make a decision. Limit tool output and inspect detailed logs only when needed.
 ## Contract and baseline
 
 - Inspect project instructions, model architecture and license, existing
-  implementation, pinned runtime and deployment interface. Pin source revisions
+  implementation, pinned runtime and deployment interface. Compare existing
+  kernels before assuming a port is faster. Pin source revisions
   and model checksums; identify required components such as codecs and G2P.
 - Derive target hardware, OS, threads, metric, baseline, quality gates and
   delivery from the request. Ask only for essential missing gates while working
@@ -25,7 +26,8 @@ make a decision. Limit tool output and inspect detailed logs only when needed.
   Measure the original implementation and a working llama.cpp baseline on the
   same workload. Include preprocessing and output generation, cold and warm
   latency, output length and per-request distribution. RTF is elapsed synthesis
-  time divided by generated audio duration.
+  time divided by generated audio duration. Check raw outputs and termination
+  limits for truncation; a shorter or incomplete result can look faster.
 
 ## Experiment loop
 
@@ -36,6 +38,10 @@ Compare repeated interleaved baseline and candidate runs with identical inputs,
 resource limits and host conditions. Track aggregate and tail latency separately.
 Confirm the changed source and binary were actually rebuilt and executed.
 
+Bind speed, quality and end-to-end peak memory, including child processes, to
+the same model, runtime, settings and integration path. Test representative
+workloads and applicable languages and CPU backends; a single matching output
+is insufficient.
 Keep a change only when speed and agreed quality gates pass. Compare against a
 higher-precision or original reference; automatic audio scores do not replace
 listening. Record failed and inconclusive trials. Continue until the target and
