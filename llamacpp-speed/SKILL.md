@@ -1,0 +1,65 @@
+---
+name: llamacpp-speed
+description: Autonomously optimize a model's inference speed with llama.cpp or GGML, including ports, quantization, profiling, quality checks and reproducible deployment.
+---
+
+# Optimize a model with llama.cpp
+
+Deliver a measured, reproducible model and runtime within the user's speed,
+quality, platform, resource and delivery constraints. Keep updates and final
+reports short. Save detailed logs to artifacts; show only evidence needed to
+make a decision. Limit tool output and inspect detailed logs only when needed.
+
+## Contract and baseline
+
+- Inspect project instructions, model architecture and license, existing
+  implementation, pinned runtime and deployment interface. Pin source revisions
+  and model checksums; identify required components such as codecs and G2P.
+- Derive target hardware, OS, threads, metric, baseline, quality gates and
+  delivery from the request. Ask only for essential missing gates while working
+  on independent steps. Do not carry limits or model-specific decisions from
+  a previous task. Preserve original inputs and voice conditioning unless the
+  user approves changes.
+- Freeze representative and held-out inputs, including source and license.
+  Record seeds, hardware, software, configuration and output validation.
+  Measure the original implementation and a working llama.cpp baseline on the
+  same workload. Include preprocessing and output generation, cold and warm
+  latency, output length and per-request distribution. RTF is elapsed synthesis
+  time divided by generated audio duration.
+
+## Experiment loop
+
+Profile the end-to-end path. Test one hypothesis at a time, starting with the
+slowest measured stage; move on if it cannot be improved. Consider quantization,
+mixed precision, batching, caching, graph reuse and CPU kernels as appropriate.
+Compare repeated interleaved baseline and candidate runs with identical inputs,
+resource limits and host conditions. Track aggregate and tail latency separately.
+Confirm the changed source and binary were actually rebuilt and executed.
+
+Keep a change only when speed and agreed quality gates pass. Compare against a
+higher-precision or original reference; automatic audio scores do not replace
+listening. Record failed and inconclusive trials. Continue until the target and
+quality gates pass or progress is blocked. Report unproven gates honestly.
+
+If autoresearch is requested, use `autoresearch-create` only when its runner,
+hooks and stop behavior meet the user's contract. Stop requests and quality and
+resource gates override loop defaults. If runners are prohibited or incompatible,
+run and record experiments locally without one. Before starting a loop, inspect
+cleanup and hooks, isolate it in a task worktree with no unrelated changes, and
+keep valuable untracked inputs outside it: the existing runner can reset tracked
+files and delete untracked files when discarding experiments.
+
+## Deliver and verify
+
+- Use portable native source and OS-specific adapters as needed. Build and run
+  on each requested native target when available; cross-build, Wine and emulation
+  do not prove native performance. Report untested targets and CPU requirements.
+- Keep source, exact pins, conversion/build recipe, corpus and checksums in the
+  project; keep large artifacts in its designated storage. For a single-patch
+  delivery, apply it to the exact pinned tree and verify nested patches and output.
+  Distinguish runtime code from SDK registration.
+- Verify SHA256 after uploading and downloading artifacts. Respect private
+  visibility and user authorization for publishing, merge and deployment.
+  Rebuild and run the final artifact, check quality and report the candidate,
+  baseline, conditions and remaining platform or integration gaps. Never claim a
+  universal or per-request target from an aggregate or a single favorable run.
