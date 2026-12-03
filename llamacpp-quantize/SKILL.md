@@ -52,10 +52,13 @@ or quality. A GGUF file is portable only to runtimes supporting its architecture
 and quantization types; verify each target. If native access is unavailable,
 record the missing checks and do not claim cross-platform qualification.
 
-Keep source code, exact pins, commands, calibration and evaluation manifests,
-tensor overrides, checksums and rebuild instructions in the project. Preserve
-large artifacts in the designated storage; verify SHA256 after upload and fresh
-download. Rebuild and test the final artifact, preserving metadata differences
-that affect byte hashes. Respect privacy and authorization for publishing,
+Record the selected model in the project's autoresearch lane: source and runtime
+pins, conversion and quantization commands, tensor overrides, calibration data
+and imatrix identities when used, seeds, checksums, evaluation evidence and
+rebuild steps. Store code and manifests in the repo and large inputs and weights in the
+designated artifact storage, with retrievable locations and SHA256. Verify after
+upload and fresh download. Rebuild from the recorded inputs and test the result;
+document any path-dependent metadata and distinguish byte and content hashes.
+This record does not require starting an autoresearch runner. Respect privacy and authorization for publishing,
 merging and deployment. Report the selected candidate, gates and limitations
 concisely; never claim an unmeasured speed or quality result.
