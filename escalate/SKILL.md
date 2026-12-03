@@ -1,6 +1,6 @@
 ---
 name: escalate
-description: Keep fixes at the cause and get a read-only second opinion from the strongest model. Use for any /goal or multi-item task, before changing behavior the user did not ask to change, before a fix that compensates for a known cause instead of removing it, before adding new state or mechanism for one symptom, and after a second bug in code you added this session.
+description: Keep fixes at the cause and get a read-only second opinion from a fresh subagent. Use for any /goal or multi-item task, before changing behavior the user did not ask to change, before a fix that compensates for a known cause instead of removing it, before adding new state or mechanism for one symptom, and after a second bug in code you added this session.
 ---
 
 # Escalate
@@ -45,11 +45,12 @@ An unknown cause is a reason to ask the advisor, not a reason to skip it.
 
 ## Advisor
 
-The advisor reads only. It gets file pointers instead of pasted code, and it does not edit. Use the newest model in the strongest family at `xhigh` effort.
+The advisor is a fresh, read-only subagent spawned with the harness's own subagent tool, such as `spawn_agent` in Codex, `Agent` in Claude Code, or `task` in Copilot CLI. Start it without your conversation history (in Codex, `fork_turns: "none"`), so it judges the brief and not your reasoning. It gets file pointers instead of pasted code, and it does not edit. Leave the model unset so the harness picks it. Always pass the reasoning effort, because an unset effort inherits yours. Pick it by the item's difficulty:
 
-- **Codex**: call `spawn_agent` with `model` set to the newest `gpt-*-sol` slug in `~/.codex/models_cache.json` and `reasoning_effort: "xhigh"`.
-- **Claude Code**: use `Agent` with `model: "opus"`, which is the newest Opus, and `effort: "xhigh"`.
-- **Copilot CLI**: use `task` with the newest `claude-opus-*` or `gpt-*-sol` model in its model list.
-- **Anywhere else, or when the tool rejects the model**: run `scripts/advise.sh <brief.md>` from this folder. Add `--vendor anthropic` for Opus. It prints the advisor's answer.
+| Item | Effort |
+|---|---|
+| UI, copy, config, or a small local fix | `medium` |
+| Backend, data, concurrency, security, or math | `high` |
+| Research, or a cause still `unknown` after two attempts | `xhigh` |
 
-If the advisor and your plan still disagree after one round, ask a second advisor from the other vendor. Follow the two advisors if they agree.
+If the advisor and your plan still disagree after one round, ask a second advisor one effort level higher. Follow the advisor when the two agree.
