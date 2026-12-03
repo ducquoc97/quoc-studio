@@ -1,32 +1,47 @@
 ---
 name: escalate
-description: Get a read-only second opinion from the strongest model before a design move. Use before adding or removing any user-visible behavior the user did not ask for (popup, window, overlay, screen, button, automatic action), before adding new state, ids, handshakes, or lifecycles to fix one symptom, when your own review finds a second bug in code you added, and when one /goal item has gone two continuations without a PASS.
+description: Keep fixes at the cause and get a read-only second opinion from the strongest model. Use for any /goal or multi-item task, before changing behavior the user did not ask to change, before a fix that compensates for a known cause instead of removing it, before adding new state or mechanism for one symptom, and after a second bug in code you added this session.
 ---
 
 # Escalate
 
-The pattern this prevents: the cause is found early, then each fix adds a mechanism, each review finds a race in that mechanism, and the next fix adds another. The real fix was smaller and was never proposed. A model at medium effort cannot see this from inside its own plan. Run these steps before writing the code.
+Long runs fail in one shape. The cause is found early. Each fix then adds **compensation**: code that covers, waits for, retries, or gates around the cause instead of removing it. Each review finds a race in that compensation, and the next fix compensates again. The smallest fix is never written down, and the other items in the task sit untouched. A model inside its own plan cannot see this. The steps below make it visible.
+
+## Terms
+
+- **Frozen**: every behavior the user did not ask to change. That includes what users see, flows, defaults, timing, APIs, data formats, and config. A change to frozen behavior needs user approval.
+- **Compensation**: a change placed downstream of a known cause, such as a loading or placeholder state, an overlay, a retry, a timeout, a fallback, a flag, a readiness handshake, a cache, or a guard. Compensation is legitimate only when the cause is outside your control.
+- **Mechanism**: new state, ids, tokens, handshakes, queues, timers, lifecycles, windows, processes, or layers.
+- **Ledger**: the list of every item in the task with its status (`open`, `PASS`, `blocked`, `proposed`) and continuations spent.
 
 ## Triggers
 
-Any one of these fires the skill:
+Any one of these makes the advisor call your next action, before more code or more diagnosis:
 
-- The plan touches behavior the user did not ask to change. That includes a new or removed window, popup, overlay, screen, or button, or a changed automatic action.
-- The plan adds state, ids, tokens, handshakes, timeouts, or a lifecycle to fix one symptom.
-- A review or test found a bug in code you wrote this session, and this is the second such finding.
-- One /goal item has had two continuations without a `PASS`.
+- The plan changes frozen behavior.
+- The cause is named and the plan is compensation.
+- The plan adds a second mechanism for the same item.
+- A review or test found a bug in code you wrote this session, and this is the second finding.
+- One item has had two continuations without a `PASS`.
 
-When a trigger fires, the advisor call is your next action, before more code or more diagnosis. An unknown cause is a reason to ask, not a reason to wait.
+An unknown cause is a reason to ask the advisor, not a reason to skip it.
 
 ## Steps
 
-1. **Pin the ask.** Quote the user's words for the item you are on. List the behaviors they asked to change. Every other user-visible behavior is **frozen**: existing windows, popups, buttons, flows, defaults, and timing stay as they are.
-2. **State the cause.** Write one sentence naming the first place the system goes wrong, plus the evidence (log, trace, timing, screenshot). If it is unknown, write `unknown` and list the evidence you have.
-3. **Name the smallest fix.** Describe the change that removes or reorders the cause. Prefer delete, reorder, hide until ready, or reuse existing state over new mechanism. Estimate files and lines.
-4. **Ask the advisor now.** Write a brief with the goal, the quoted ask, the frozen list, the cause or `unknown` with evidence, everything you added for this item so far, your next planned step, the smallest fix, and file pointers. Ask three questions. Is there a smaller fix that removes the cause? Does the plan change any frozen behavior? What would you delete? Run it as described in **Advisor**, then wait for its reply in the same turn. Done when its verdict line is in your notes.
-5. **Act on the verdict.** Take the smaller fix and delete the mechanism it replaces. To keep your plan, write one sentence with evidence for why the smaller fix fails. A change to frozen behavior ships only after the user approves it. Until then, list it under **Proposed** in your report and keep building the rest.
-
-In /goal runs, reread the full item list at every continuation and work the oldest unfinished item. After an item reaches `PASS` or escalation, move to the next item, so every item gets its share of the run.
+1. **Write the ledger.** For a task with more than one item, write every item in the user's words with its status as a table in your notes or reply. Update it after each step. Done when the table exists.
+2. **Pin the ask.** For the current item, quote the user's words and list the behaviors they asked to change. Everything else is frozen.
+3. **State the cause.** Write one sentence naming the first place the system goes wrong, plus the evidence. If it is unknown, write `unknown` and list the evidence you have.
+4. **List fix candidates.** Write at least two fixes that act at the cause, smallest first. Draw from this menu before you invent new mechanism:
+   - Revert or delete the change that introduced the problem.
+   - Reorder the steps so the bad state never happens.
+   - Defer the visible or irreversible step until the work it depends on is ready.
+   - Reuse a signal, state, or API that already exists.
+   - Narrow the scope to the case the user reported.
+   Estimate files and lines for each candidate. Pick the smallest one that removes the cause, or write one sentence of evidence for why it fails.
+5. **Check the triggers.** If any fires, run step 6. Otherwise implement the chosen candidate and test it.
+6. **Ask the advisor.** Write a brief with the goal, the ledger, the quoted ask, the frozen list, the cause or `unknown` with evidence, every mechanism already added for this item, your next planned step, the fix candidates, and file pointers. Ask three questions. Is there a smaller fix that removes the cause? Does the plan change frozen behavior or add compensation? What would you delete? Run it as described in **Advisor** in this turn, then wait for the reply. Done when the advisor's verdict line is in your notes. A stated plan to call the advisor is not a call.
+7. **Act on the verdict.** Take the smaller fix and delete the mechanism and compensation it replaces. To keep your plan, write one sentence with evidence for why the smaller fix fails. List any change to frozen behavior under **Proposed** in your report until the user approves it.
+8. **Rotate.** When the item reaches `PASS`, `blocked`, or `proposed`, or after two continuations without progress, update the ledger and move to the oldest `open` item. The task is done only when every ledger item has a final status.
 
 ## Advisor
 

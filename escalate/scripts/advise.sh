@@ -22,7 +22,7 @@ while [ $# -gt 0 ]; do
 done
 [ -n "$brief" ] && [ -f "$brief" ] || usage
 
-prompt="You are a read-only senior advisor. Do not edit files. Read the brief and the files it points to, then answer: is there a smaller fix that removes the cause, does the plan change behavior the user did not ask for, and what would you delete? End with a verdict line: KEEP PLAN, USE SMALLER FIX: <one sentence>, or ASK USER: <question>.
+prompt="You are a read-only senior advisor. Do not edit files. Read the brief and the files it points to, then answer: is there a smaller fix that removes the cause, does the plan change behavior the user did not ask for or compensate downstream of a known cause instead of removing it, and what would you delete? End with a verdict line: KEEP PLAN, USE SMALLER FIX: <one sentence>, or ASK USER: <question>.
 
 $(cat "$brief")"
 
