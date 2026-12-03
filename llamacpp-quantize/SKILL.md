@@ -1,0 +1,61 @@
+---
+name: llamacpp-quantize
+description: Quantize a model for llama.cpp or GGML, including GGUF conversion, calibration, mixed tensor precision, quality evaluation and cross-platform reproduction.
+---
+
+# Quantize a model for llama.cpp
+
+Produce a reproducible quantized model meeting the user's quality, size, speed,
+platform and resource constraints. Keep updates and output short; save detailed
+logs as artifacts. Follow user instructions on runners, storage and publication.
+Use `llamacpp-speed` when speed optimization is also requested.
+
+## Establish the baseline
+
+- Inspect model architecture, license, source revision, deployed runtime and
+  conversion support. Pin the source, converter, llama.cpp and dependency
+  revisions and input hashes. Preserve the original high-precision weights.
+  Verify that the target runtime supports the GGUF architecture and tensors.
+- Define target platforms, resource limits and task-specific quality gates from
+  the request. Freeze representative calibration and separate held-out inputs;
+  record provenance, license, preprocessing and seeds. Do not calibrate on the
+  held-out set. Measure the original or higher-precision baseline with the same
+  task, integration path and hardware conditions.
+
+## Quantize and select
+
+Convert from the highest available suitable precision to a verified GGUF, then
+inspect the actual tensors and metadata. Use the pinned tools' supported options;
+do not assume quantization labels, tensor rules or imatrix formats are portable
+across revisions. Avoid repeated quantization from a lower-precision output
+unless explicitly evaluated. Preserve tied tensors and required high-precision
+components. For multimodal models include projectors, encoders and codecs in
+compatibility and quality checks.
+
+Compare feasible quantization levels and, where useful, importance-matrix
+calibration and per-tensor mixed precision. Choose calibration data matching
+real workloads and language directions; more data or lower tensor error does not
+by itself prove better task quality. Compare candidates against the baseline
+on held-out cases using relevant task metrics, including edge cases and output
+completeness. Perplexity alone does not prove downstream quality. Measure size,
+end-to-end peak memory including children, and speed on the exact same model,
+runtime and settings used for quality. Keep only candidates meeting all gates;
+record failed trials and do not infer a winner from a different configuration.
+
+## Cross-platform and delivery
+
+Build and run conversion and inference on requested native Windows, macOS and
+Linux targets and architectures when available. Check paths, runtime libraries,
+endianness, CPU instructions and portable fallbacks. Cross-compilation, Wine or
+emulation establishes only the behavior actually tested, not native performance
+or quality. A GGUF file is portable only to runtimes supporting its architecture
+and quantization types; verify each target. If native access is unavailable,
+record the missing checks and do not claim cross-platform qualification.
+
+Keep source code, exact pins, commands, calibration and evaluation manifests,
+tensor overrides, checksums and rebuild instructions in the project. Preserve
+large artifacts in the designated storage; verify SHA256 after upload and fresh
+download. Rebuild and test the final artifact, preserving metadata differences
+that affect byte hashes. Respect privacy and authorization for publishing,
+merging and deployment. Report the selected candidate, gates and limitations
+concisely; never claim an unmeasured speed or quality result.
