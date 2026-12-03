@@ -35,3 +35,9 @@ In the plan, list each pass, or mark it `n/a: <reason>`. Fix every finding.
 - A fresh subagent runs the real test and posts `PASS` or `FAIL` with evidence (commands, output, logs, and a screenshot for UI changes).
 - On `PASS`, open the PR and merge it. Otherwise, open a best-effort PR and move on.
 - For a cross-OS app (Tauri, Electron, Flutter), read `cross-os.md`.
+
+## After merge
+
+1. Fast-forward the local `main` worktree with `git merge --ff-only`. Leave its uncommitted changes alone.
+2. Confirm the task worktree is clean, then remove it and its local branch. Use `bare-repo-worktree` for a repo with a `.bare` directory.
+3. Keep `~/.cache/<project>/cargo-target/`, because all worktrees share it. Delete a subdirectory only when no remaining worktree, `main` included, references its name.

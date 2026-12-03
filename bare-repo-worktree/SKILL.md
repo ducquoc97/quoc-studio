@@ -109,7 +109,7 @@ For a focused task, apply the sparse-worktree workflow below instead of the
 plain `git worktree add` command. For a full task, the new worktree is a normal
 checkout.
 
-## PR handoff and approval-gated cleanup
+## PR handoff and cleanup
 
 Before handoff, verify the task worktree, branch, tests, and commit. Push the
 task branch and open the PR from the task worktree using the repository's
@@ -117,8 +117,8 @@ GitHub workflow. Report the task path and PR URL, then leave the worktree in
 place while the user reviews it.
 
 Do not remove the task worktree merely because a remote PR was opened or a
-GitHub review changed state. Wait for the user's explicit approval to remove
-it. After approval:
+GitHub review changed state. Remove it once its PR has merged, or when the user
+approves cleanup:
 
 ```sh
 git -C <task-root> status --short
@@ -127,8 +127,8 @@ git -C <control-root> worktree list
 ```
 
 If the task worktree is dirty, stop and report the files instead of forcing
-removal. Keep the local and remote branch unless the user separately asks for
-branch deletion.
+removal. After a merge, also delete the local branch with `git branch -d`.
+Otherwise keep the local and remote branch unless the user asks to delete them.
 
 ## Safety rules
 
