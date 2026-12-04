@@ -31,6 +31,14 @@ Starting any agent, whether a subagent or a headless run → the first line of i
 - Adding or changing a skill → **quoc-skill-creator**.
 - Start of a task (look up known fixes), and before the real test of every PR (it records only after 3 or more failed attempts) → **session-retro**.
 
+## Cache
+
+Most input is cached (usage fields `cache_read_input_tokens`, Codex `cached_input_tokens`). A new agent or an idle gap starts cold, so:
+
+- Kickoff: fixed text first (`worker.md` line, mode, model), task last. No timestamps or SHAs up top.
+- Keep one model and effort per role per task, except the escalation step in `models.md` or a new user mode; the parent never switches its own model mid-task.
+- Prefer one agent for the whole pipeline over many short ones, but the author never grades its own work, and the reviewer and grader stay fresh.
+
 ## Terms
 
 - **Real test**: defined in the `real-test` skill.
