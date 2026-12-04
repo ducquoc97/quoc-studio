@@ -1,0 +1,69 @@
+---
+name: quoc-mode
+description: Plan and review code changes with production gap discovery, reference projects, and verification through merge. Use at the start of any task that changes code, even when no PR is mentioned yet, and when reviewing a PR or branch.
+---
+
+# Quoc mode
+
+Use with `poteto-mode`. This skill adds only the gates below.
+
+## Skills this one calls
+
+Each skill stands alone. Sibling skills live at `../<name>/SKILL.md` from this file. Read a skill in full before you apply it. In your final report, name each skill that shaped a decision and the choice it changed. Name only skills you read this session.
+
+Starting any agent, whether a subagent or a headless run → the first line of its kickoff is `Read <absolute path of this folder>/worker.md before anything else.`. Keep the rest of the kickoff to the goal, the done state, and the task.
+
+- Before the plan → **production-gaps**.
+- Giving work to a subagent or headless agent → **delegate**.
+- Reviewing code before merge → **implicit-state**.
+- Before opening or merging a PR → **real-test**.
+- Any change a user can see → **ui**.
+- A fix that compensates for a known cause, or a change to frozen behavior → **escalate**.
+- A repo with a `.bare` directory → **bare-repo-worktree**.
+
+## Terms
+
+- **Real test**: defined in the `real-test` skill.
+- **Release**: anything other people receive, such as production, a store, or a shared installer. Ask first.
+- **Best-effort PR**: a PR without a `PASS` real test at its head. It lists what was tested, what was not, and how to test the rest. Never merge it.
+
+## Autonomy
+
+Run unattended. Install missing tools and fix broken environments yourself. Stop only before a release, deleted data, or a force-push to a shared branch.
+
+## Run to the end
+
+- **Done** is one of three states. `merged`: the PR merged with a `PASS` at its head, and the After merge steps finished. `best-effort`: the PR is open and says why no `PASS` is possible. `blocked`: the next step is a release or another irreversible action. "Implemented", "tests pass", and "PR opened" are not done.
+- Never end a turn before done. A returning subagent, a green test, and an open PR are inputs to the next step, not a reply to the user. Never reply "not done yet" while a step can still run.
+- Delegate with the `delegate` skill. Give the agent the whole pipeline to done, or keep the remaining steps and run them in the same turn. The brief opens with the `worker.md` line from this skill and states which done state ends the agent's work.
+- When the harness has no `/goal` or `/loop`, or the work may outlive one turn, start it with `run-to-done.sh --agent codex --brief task.md --dir <repo>` from this folder. It reruns a fresh headless agent from a progress log until the status is done. It accepts `merged` only when GitHub shows a merged PR in that repo whose latest verdict comment is `PASS` for its head SHA. Resume a stopped run with `--state <dir>`.
+
+## Before the plan
+
+Use the `production-gaps` skill. The plan is ready when each material gap has a safeguard or an explicit unresolved decision. Carry selected safeguards and acceptance checks into review and verification.
+
+## Review passes
+
+In the plan, list each pass, or mark it `n/a: <reason>`. Fix every finding.
+
+1. **Architecture**: split overloaded files and modules, remove module hell, and keep features easy to add, change, and remove.
+2. **Simplify**: use a library instead of handwritten code, such as `to_csv` instead of a custom CSV writer. Delete tests and scripts that no longer guard anything.
+3. **Correctness**: check for bugs, edge cases, and best practices.
+4. **Implicit state**: use the `implicit-state` skill on every changed function.
+5. **Performance**: measure before you claim a gain.
+6. **Security**: run the `security-review` agent.
+7. **Regression**: when a problem survived two fix attempts, add a test for it and report the problem and the test.
+
+## Verify and ship
+
+- Do not use CI. Every session runs the `real-test` skill before it opens or merges a PR.
+- For any change a user can see (app, web, or TUI), also use the `ui` skill.
+- Open the PR only after the real test, then post the grader's verdict unedited as a PR comment, in the format `real-test` defines.
+- Merge only when the latest verdict comment is `PASS` for the current head SHA. Without that `PASS`, the PR is best-effort: never merge it, and move on.
+
+## After merge
+
+1. Fast-forward the local `main` worktree with `git merge --ff-only`. Leave its uncommitted changes alone.
+2. For changed skills or config, confirm the installed path resolves to a file that contains the merged change.
+3. Confirm the task worktree is clean, then remove it and its local branch. Use `bare-repo-worktree` for a repo with a `.bare` directory.
+4. Keep `~/.cache/<project>/cargo-target/`, because all worktrees share it. Delete a subdirectory only when no remaining worktree, `main` included, references its name.

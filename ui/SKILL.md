@@ -9,7 +9,7 @@ The user is detail-sensitive. A 2px misalignment, two buttons of different width
 
 ## Self-improvement scope
 
-On every screen you touch, fix each **Rules** violation without asking, even when the request did not mention it. Polish covers spacing, alignment, sizes, typography, contrast, labels, focus, states, transitions, the order of existing elements, and opening or collapsing an existing section. Adding a new screen, window, popup, control, step, or automatic action, or removing a feature, is frozen behavior. For those, use the `escalate` skill and list the change under **Proposed**.
+On every screen you touch, fix each **Rules** violation without asking, even when the request did not mention it. Polish covers spacing, alignment, sizes, typography, contrast, labels, focus, states, transitions, the order of existing elements, and opening or collapsing an existing section. Adding a new screen, window, popup, control, step, or automatic action, or removing a feature, is frozen behavior. For those, use the `escalate` skill if installed, otherwise ask the user, and list the change under **Proposed**.
 
 ## Steps
 

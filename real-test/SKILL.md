@@ -1,0 +1,30 @@
+---
+name: real-test
+description: Prove a change works by running the artifact the user actually runs, with a fresh tester and a fresh grader. Use before you call any change done, before opening or merging a PR, and for docs, skills, and config changes too.
+---
+
+# Real test
+
+Unit tests alone are not a real test. A change is proven only when the thing the user runs was run.
+
+## Terms
+
+- **Real test**: run the changed app or process on the user's own machine, using the artifact the user actually runs. For skills and config, load the same files the agent or app loads. If they link to the main checkout, point the agent or app at the branch copy first. For docs, read the changed text where the user sees it, such as rendered Markdown. It needs no approval.
+
+## Steps
+
+1. Write the acceptance checks. When the request has none, use the stated outcome.
+2. A fresh agent that did not write the change runs the real test. Use the `delegate` skill. Never let the author test or grade its own work. With no subagent tool, start each fresh agent as a headless CLI run in the worktree, as `delegate` describes under "Fresh agent without a subagent tool". With no CLI either, the result is best-effort.
+3. A second fresh agent grades the result against the acceptance checks.
+4. The grader's verdict starts with `PASS <tested head SHA>` or `FAIL <tested head SHA>`, then the evidence: commands, output, logs, and a screenshot for UI changes. Post it unedited.
+5. After any new commit, run the test and the grading again. A verdict only covers the SHA it names.
+
+Done when a `PASS` or `FAIL` verdict for the current head SHA is posted.
+
+Every change gets a real test, including docs, skills, config, and one-line changes. Skipping the app build for docs, tests, or dev scripts never skips the real test.
+
+## When no real test can run
+
+Say what was tested, what was not, and how to test the rest. The result is best-effort, not `PASS`.
+
+For a cross-OS app (Tauri, Electron, Flutter), or a machine with no display, read `cross-os.md` in this folder. For any change a user can see, also use the `ui` skill.

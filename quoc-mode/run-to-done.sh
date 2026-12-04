@@ -71,7 +71,7 @@ verify_merged() {
 }
 
 for ((i = 1; i <= max; i++)); do
-  prompt="Read $skill_dir/SKILL.md and follow it. You are iteration $i of an unattended run in $dir.
+  prompt="Read $skill_dir/worker.md before anything else. Then read $skill_dir/SKILL.md and follow it. You are iteration $i of an unattended run in $dir.
 Task brief: $state/brief.md. Progress log: $state/log.md. Read the log first and continue where it stops.
 Before you exit, append what you did and the exact next step to the log.
 When the run ends, overwrite $state/status with one line:
