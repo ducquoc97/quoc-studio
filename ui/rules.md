@@ -1,0 +1,53 @@
+# UI rules
+
+Every line is checkable. Read each touched screen against each line.
+
+**Consistency**
+
+- Use one spacing scale: the project's tokens, or multiples of 4px. The same relationship gets the same gap everywhere.
+- Give each column one alignment edge. Labels, text, inputs, and buttons share left edges, and text in a row shares a baseline.
+- Buttons in one group have equal height and equal width, and the group aligns to the content edge. Buttons with the same role have the same size on every screen.
+- The same component keeps the same place and wording on every screen. The primary action sits in the same position everywhere.
+
+**Layout**
+
+- On a scrolling page, nothing the user sees before scrolling, or at the end of scroll, has a component or text line cut off at the view edge. Content ends inside the view, or a cut row is clearly a scroll continuation.
+- Icons and text align by eye (optical alignment), not only by coordinates.
+- Nested corners: inner radius = outer radius minus padding.
+- Digits that change use tabular (equal-width) numerals, so columns do not jitter.
+- Long text ellipsizes with a tooltip and never breaks the frame.
+- Content sits in a centered column with a readable maximum width and even whitespace around it. It never stretches edge to edge on a wide window.
+- Spacing follows hierarchy: the gap between groups is larger than the gap between rows, which is larger than the gap inside a row.
+- Related items share a card or section. In each row, the label (with an optional short muted hint) sits on one side and its control on the other, so labels form one edge and controls form another.
+- Rows of one kind share one height and padding, and controls of one kind share one width.
+- Surfaces are calm: neutral backgrounds, one accent color, secondary text smaller and muted, and one icon set at one size.
+- Each pattern, such as a group, card, or row, is built once as a shared component and reused on every screen.
+
+**Flow**
+
+- Order elements in the order the user acts.
+- Emphasis has levels. A page or dialog gets at most one strong highlight: the primary action, or one critical message when present. Each independent region (card, panel, widget) gets at most one light accent, such as bold text or a tinted color, never a solid primary button. A region never holds two highlights.
+- Show short content directly. Collapse a section only when it is long (about 5 or more fields, or over half the view) and rarely needed. A 2 or 3 field password section stays open.
+- Choose defaults that cover the common case, so the user reaches the result with the fewest clicks.
+- A kind of message always appears in the same place, and an error appears where it applies (next to the field or action that caused it). It never overlaps other content and is never missing for a failing state.
+- Error messages say what happened in the user's terms and what to do next. Internal details go to the log.
+
+**Accessibility** (WCAG 2.2 AA)
+
+- Hover, focus, active, and disabled states exist for every control, in the same style across controls.
+- Text contrast is at least 4.5:1. Large text (24px, or 18.5px bold), icons, and control borders are at least 3:1.
+- Every action works by keyboard. Focus order follows visual order, and the focus ring is always visible.
+- Every input has a visible label tied to it. Icon-only buttons have an accessible name.
+
+**Platform**
+
+- Follow the host platform's conventions: Fluent 2 on Windows, Apple HIG on macOS and iOS, Material on Android, GNOME HIG on Linux, and the project's design system on the web. This covers dialog button order (the primary button is leftmost on Windows and rightmost on macOS), system font, control sizes, title bar, and shortcuts.
+
+**Stability**
+
+- Reserve space for content that loads: a fixed frame, and placeholders at the final size.
+- A loading skeleton matches the loaded UI: same frame, slot sizes, alignment edges, spacing, and radii, so the swap changes content only and nothing moves (zero layout shift). Compare the two layout boxes in the Skeleton check of `testing.md`.
+- A failed or offline dependency leaves the frame intact and shows an inline message in its slot. Never use optimistic UI: show a state only after the real backend result.
+- Show a window or view only after its first real frame is ready.
+- A transition changes content inside a stable frame. Each frame the user sees is either the old state or the new one.
+- Every action gives feedback within 400ms: a pressed state first, then progress.

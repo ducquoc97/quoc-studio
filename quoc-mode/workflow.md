@@ -38,7 +38,8 @@ List only the passes that apply to the change. Do not write n/a for the others. 
 
 - Before the real test, apply `session-retro`, so its commit lands before the head is tested and reviewed. The PR body carries its `Retro:` line.
 - Do not use CI. Every session runs the `real-test` skill before it opens or merges a PR.
-- For any change a user can see (app, web, or TUI), also use the `ui` skill.
+- For any change a user can see (app, web, or TUI), also use the `ui` skill. The PR body carries real-app screenshots, before and after, for each changed screen and state (see `ui` step 7). The grader checks they exist and match the claims.
+- `gh` cannot upload images. Commit them to an orphan branch `pr-assets` (never to the task branch or `main`) and link `https://github.com/<owner>/<repo>/blob/<sha>/<path>?raw=true` in the PR body.
 - For a code, architecture, or flow change, the PR body carries a mermaid flow diagram of the changed flow, drawn with the `flow-diagram` skill and derived from the code; give the grader the diagram before the real test so it checks it matches. Docs, config, and other non-flow changes add none.
 - Open the PR only after the real test, then post the grader's verdict unedited as a PR comment, in the format `real-test` defines.
 - Before merge, a fresh reviewer, not the author, uses the review role's model and effort as resolved by `models.md`, including its skill exception and exact custom rule. The reviewer posts a PR comment whose first line is `REVIEW <head SHA> <model>`, then each finding with its fix. Fix every finding. After a findings-only fix commit, the reviewer posts a new `REVIEW` line for the new head. Any other new commit needs a full review again. A missing review or a reviewer that does not match the resolved choice blocks the merge. Only the user can approve an exception in writing on the PR. Then the agent ends as `blocked`, because the merge is the user's step, and the user merges.

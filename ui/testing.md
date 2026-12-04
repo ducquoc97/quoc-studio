@@ -20,6 +20,9 @@ Run the checks in a script and read only its text summary.
   - text contrast below 4.5:1, or below 3:1 for large text, icons, and control borders
   - inputs or buttons without an accessible name
   - more than one solid primary-colored button per page or per region
+  - at scroll top and scroll bottom of each scrollable screen (one screenshot each), a self-contained component or text line whose box crosses the visible edge
+  - in each error state, the message not in its defined place next to what caused it, or its box intersecting another element
+- **Skeleton**: for each loading skeleton, compare its layout boxes with the loaded UI's. Every box's position and size must match, and the swap must shift nothing (zero layout shift). Any difference is a finding.
 - **Keyboard**: press Tab through the screen. Every control is reached in visual order with a visible focus ring, and Enter or Space activates it.
 - **Errors**: record console errors and page errors, and the app's own log.
 - **Flicker**: record load and each transition with CDP `Page.startScreencast`. It sends a timestamped frame only when the screen changes. A frame that stays on screen for less than 200ms before a visible change is flicker. Do not use repeated `screenshot()` calls, because they capture only about 8 frames per second and miss short flashes.
