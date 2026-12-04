@@ -52,7 +52,9 @@ run_agent() {
 }
 
 # The agent's own word is not enough. The PR must belong to the repo in $dir, be merged,
-# and its latest verdict comment must have the first line "PASS <SHA>" naming its head.
+# and its latest verdict comment must have the first line "PASS <SHA>" naming its head, and
+# its latest review comment must have the first line "REVIEW <SHA> <model>" naming its head.
+# The script cannot judge model strength; that stays with the reviewer and the user.
 verify_merged() {
   local repo num
   repo=$(cd "$dir" && gh repo view --json nameWithOwner --jq .nameWithOwner) || return 1
@@ -64,7 +66,9 @@ verify_merged() {
   gh pr view "$num" -R "$repo" --json state,headRefOid,comments | jq -e '
     .headRefOid as $head
     | ([.comments[].body | split("\n")[0] | select(test("^(PASS|FAIL) [0-9a-f]{7,40}$"))] | last) as $verdict
-    | .state == "MERGED" and $verdict != null
+    | ([.comments[].body | split("\n")[0] | select(test("^REVIEW [0-9a-f]{7,40} [^ ]+"))] | last) as $review
+    | .state == "MERGED" and $verdict != null and $review != null
+      and ($head | startswith($review | split(" ")[1]))
       and ($verdict | startswith("PASS "))
       and ($head | startswith($verdict | split(" ")[1]))
   ' >/dev/null
@@ -77,7 +81,7 @@ Before you exit, append what you did and the exact next step to the log.
 When the run ends, overwrite $state/status with one line:
 - merged <PR URL>, after the PR merged with a PASS at its head and the After merge steps finished
 - best-effort <PR URL>, when no PASS is possible and the PR says why
-- blocked <reason>, when the next step is a release or another irreversible action
+- blocked <reason>, when the next step is a release, another irreversible action, or a merge the user must make for an approved exception
 Otherwise leave it as running. A fresh agent continues from the log."
 
   run_agent "$prompt" || printf '\niteration %d: agent exited with status %d\n' "$i" "$?" >>"$state/log.md"

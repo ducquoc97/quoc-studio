@@ -19,6 +19,7 @@ To check a claimed gain only, run steps 1 and 3.2 to 3.4 on the claim and skip t
 
 ## Steps
 
+0. **Check the runtime.** Run this after step 1 has frozen the workload and the correctness gate, and before any tuning. Compare the candidate runtimes, engines, models, or settings on the frozen workload, and pick the fastest one that passes the correctness gate. Tuning a slow runtime gains little. Done when the choice and its numbers are recorded.
 1. **Freeze the test.** Fix the workload, inputs, seeds, hardware, metric, and correctness gate. Include setup and output work. Where they apply, include cold and warm runs and the tail (p95, p99) as well as the average. Mark any that do not apply `n/a: <reason>`. Measure the baseline. Done when the baseline can be repeated and the gate passes on it.
 2. **Profile every step.** Time each step with a profiler or timers. Write a table of step, time, and share of the total. Shares are of the measured end-to-end total. Done when the table is written.
 3. **Take the slowest step** that has not reached its stop point, and loop:

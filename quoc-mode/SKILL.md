@@ -15,6 +15,7 @@ Starting any agent, whether a subagent or a headless run → the first line of i
 
 - Before the plan → **production-gaps**.
 - Giving work to a subagent or headless agent → **delegate**.
+- A change to something that runs, before merge → **probe-issue**.
 - Reviewing code before merge → **implicit-state**.
 - A speed, latency, throughput, memory, or cost task, or a claimed gain → **optimize-performance**.
 - Before opening or merging a PR → **real-test**.
@@ -34,10 +35,10 @@ Run unattended. Install missing tools and fix broken environments yourself. Stop
 
 ## Run to the end
 
-- **Done** is one of three states. `merged`: the PR merged with a `PASS` at its head, and the After merge steps finished. `best-effort`: the PR is open and says why no `PASS` is possible. `blocked`: the next step is a release or another irreversible action. "Implemented", "tests pass", and "PR opened" are not done.
+- **Done** is one of three states. `merged`: the PR merged with a posted review and a `PASS` at its head, and the After merge steps finished. `best-effort`: the PR is open and says why no `PASS` is possible. `blocked`: the next step is a release, another irreversible action, or a merge the user must make for an approved exception. "Implemented", "tests pass", and "PR opened" are not done.
 - Never end a turn before done. A returning subagent, a green test, and an open PR are inputs to the next step, not a reply to the user. Never reply "not done yet" while a step can still run.
 - Delegate with the `delegate` skill. Give the agent the whole pipeline to done, or keep the remaining steps and run them in the same turn. The brief opens with the `worker.md` line from this skill and states which done state ends the agent's work.
-- When the harness has no `/goal` or `/loop`, or the work may outlive one turn, start it with `run-to-done.sh --agent codex --brief task.md --dir <repo>` from this folder. It reruns a fresh headless agent from a progress log until the status is done. It accepts `merged` only when GitHub shows a merged PR in that repo whose latest verdict comment is `PASS` for its head SHA. Resume a stopped run with `--state <dir>`.
+- When the harness has no `/goal` or `/loop`, or the work may outlive one turn, start it with `run-to-done.sh --agent codex --brief task.md --dir <repo>` from this folder. It reruns a fresh headless agent from a progress log until the status is done. It accepts `merged` only when GitHub shows a merged PR in that repo whose latest verdict comment is `PASS` for its head SHA and whose latest `REVIEW` comment names that head SHA. Resume a stopped run with `--state <dir>`.
 
 ## Before the plan
 
@@ -51,16 +52,18 @@ In the plan, list each pass, or mark it `n/a: <reason>`. Fix every finding.
 2. **Simplify**: use a library instead of handwritten code, such as `to_csv` instead of a custom CSV writer. Delete tests and scripts that no longer guard anything.
 3. **Correctness**: check for bugs, edge cases, and best practices.
 4. **Implicit state**: use the `implicit-state` skill on every changed function.
-5. **Performance**: use the `optimize-performance` skill when the change claims a gain or the task is about speed, latency, throughput, memory, or cost.
-6. **Security**: run the `security-review` agent.
-7. **Regression**: when a problem survived two fix attempts, add a test for it and report the problem and the test.
+5. **Probe**: use the `probe-issue` skill on every change to something that runs.
+6. **Performance**: use the `optimize-performance` skill when the change claims a gain or the task is about speed, latency, throughput, memory, or cost.
+7. **Security**: run the `security-review` agent.
+8. **Regression**: when a problem survived two fix attempts, add a test for it and report the problem and the test.
 
 ## Verify and ship
 
 - Do not use CI. Every session runs the `real-test` skill before it opens or merges a PR.
 - For any change a user can see (app, web, or TUI), also use the `ui` skill.
 - Open the PR only after the real test, then post the grader's verdict unedited as a PR comment, in the format `real-test` defines.
-- Merge only when the latest verdict comment is `PASS` for the current head SHA. Without that `PASS`, the PR is best-effort: never merge it, and move on.
+- Before merge, a fresh reviewer, not the author, on the heaviest model the harness offers (Opus on Claude Code, Sol or Astra on Codex) reviews the PR. It posts a PR comment whose first line is `REVIEW <head SHA> <model>`, then each finding with its fix. Fix every finding. After a findings-only fix commit, the reviewer posts a new `REVIEW` line for the new head. Any other new commit needs a full review again. No review, or a lighter model, blocks the merge. Only the user can approve an exception, in writing on the PR. Then the agent ends as `blocked`, because the merge is the user's step, and the user merges.
+- Merge only when the latest `REVIEW` comment names the current head SHA and the latest verdict comment is `PASS` for it. Without that `PASS`, the PR is best-effort: never merge it, and move on.
 
 ## After merge
 
