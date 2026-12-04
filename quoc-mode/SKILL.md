@@ -9,7 +9,7 @@ Use with `poteto-mode`. This skill adds repo-specific gates in `workflow.md`.
 
 ## Skills this one calls
 
-Skills live at `../<name>/SKILL.md`. Apply what fits.
+Skills live at `../<name>/SKILL.md`.
 
 Starting any agent, whether a subagent or a headless run → the first line of its kickoff is `Read <absolute path of this folder>/worker.md before anything else.`. Give the goal, done state, task, and `models.md` model choices.
 
@@ -26,7 +26,7 @@ Starting any agent, whether a subagent or a headless run → the first line of i
 - A speed, latency, throughput, memory, or cost task, or a claimed gain → **optimize-performance**.
 - Before calling any change done, PR or not, and before opening or merging a PR → **real-test**: a risky change gets a tester and a separate grader.
 - Any change a user can see → **ui**.
-- A code, architecture, or flow change → **flow-diagram**.
+- A code or flow change → **flow-diagram**.
 - A fix that compensates for a known cause, a change to frozen behavior, a second mechanism for one item, or a second bug in your own new code → **escalate**.
 - A repo with a `.bare` directory → **bare-repo-worktree**.
 - Adding or changing a skill → **quoc-skill-creator**.
@@ -47,7 +47,7 @@ Most input is cached. A new agent or idle gap starts cold, so:
 
 ## Autonomy
 
-Run unattended once told to do the work. For only an idea or a plan, follow Intent in `foresee`. Install missing tools and fix broken environments yourself. Stop before a release, deleted data, or a force-push to a shared branch. Exhaust authorized recovery before reporting a blocker.
+Run unattended once told to do the work. For only an idea or a plan, follow Intent in `foresee`. Fix broken environments yourself. Stop before a release, deleted data, or a force-push to a shared branch. Exhaust authorized recovery before reporting a blocker.
 
 ## Workflow
 
