@@ -24,10 +24,10 @@ A diagram is evidence only when it comes from the code and shows every exit. Out
 2. **Draw the happy path** unbroken from start to success.
 3. **Add every failure path**: denied, expired, wrong code, timeout, retry, rate limit, partial failure, cancel. Each branch ends in an end state.
 4. **Map nodes to code.** Read the code first, never draw from memory. Add a legend naming the file or function of each node.
-5. **Check it.** No dead ends; labels use the user's terms.
+5. **Check it.** No dead ends, and it renders (paste it into a mermaid block).
 6. **Place it** in the PR body. If a diagram for this area already exists (for example under `docs/`), update and link it instead.
 
-The grader checks it against the code; a node absent from the code is a finding.
+The grader gets the diagram and checks it against the code.
 
 ## Output
 
