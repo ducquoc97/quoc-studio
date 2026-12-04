@@ -34,6 +34,10 @@ On every screen you touch, fix each `rules.md` violation without asking, even wh
    Proposed: <frozen changes for the user to decide> | none
    ```
 
+## Vietnamese copy
+
+Vietnamese UI text follows `copy-vi.md` in this folder.
+
 ## Rules
 
 The rules live in `rules.md` in this folder: consistency, layout, flow, accessibility, platform, and stability. Step 3 reads each touched screen against every line.
