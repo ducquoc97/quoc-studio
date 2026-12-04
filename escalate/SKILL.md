@@ -45,7 +45,7 @@ An unknown cause is a reason to ask the advisor, not a reason to skip it.
 
 ## Advisor
 
-The advisor is a fresh, read-only subagent spawned with the harness's own subagent tool, such as `spawn_agent` in Codex, `Agent` in Claude Code, or `task` in Copilot CLI. Start it without your conversation history (in Codex, `fork_turns: "none"`), so it judges the brief and not your reasoning. It gets file pointers instead of pasted code, and it does not edit. Leave the model unset so the harness picks it. Always pass the reasoning effort, because an unset effort inherits yours. Pick it by the item's difficulty:
+The advisor is a fresh, read-only subagent spawned with the harness's own subagent tool, such as `spawn_agent` in Codex, `Agent` in Claude Code, or `task` in Copilot CLI. Start it without your conversation history (in Codex, `fork_turns: "none"`), so it judges the brief and not your reasoning. It gets file pointers instead of pasted code, and it does not edit. Under `quoc-mode`, use the review row of its `models.md`, including effort. Otherwise leave the model unset and pick effort by the item's difficulty:
 
 | Item | Effort |
 |---|---|
@@ -53,4 +53,4 @@ The advisor is a fresh, read-only subagent spawned with the harness's own subage
 | Backend, data, concurrency, security, or math | `high` |
 | Research, or a cause still `unknown` after two attempts | `xhigh` |
 
-If the advisor and your plan still disagree after one round, ask a second advisor one effort level higher. Follow the advisor when the two agree.
+If the advisor and your plan still disagree after one round, ask a second advisor. Outside `quoc-mode`, raise effort one level. Follow the advisor when the two agree.

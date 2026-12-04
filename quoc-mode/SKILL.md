@@ -11,7 +11,7 @@ Use with `poteto-mode`. This skill adds only the gates below.
 
 Each skill stands alone. Sibling skills live at `../<name>/SKILL.md` from this file. Read a skill in full before you apply it. In your final report, name each skill that shaped a decision and the choice it changed. Name only skills you read this session.
 
-Starting any agent, whether a subagent or a headless run → the first line of its kickoff is `Read <absolute path of this folder>/worker.md before anything else.`. Keep the rest of the kickoff to the goal, the done state, and the task.
+Starting any agent, whether a subagent or a headless run → the first line of its kickoff is `Read <absolute path of this folder>/worker.md before anything else.`. Give the goal, done state, task, and model choices from `models.md` in this folder. Pick the agent's model and effort from those choices.
 
 - At the start of any task, plan, or design, and before reporting done → **foresee**.
 - Before the plan → **production-gaps**.
