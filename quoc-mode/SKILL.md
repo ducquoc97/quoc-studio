@@ -13,7 +13,9 @@ Each skill stands alone. Sibling skills live at `../<name>/SKILL.md` from this f
 
 Starting any agent, whether a subagent or a headless run → the first line of its kickoff is `Read <absolute path of this folder>/worker.md before anything else.`. Keep the rest of the kickoff to the goal, the done state, and the task.
 
+- At the start of any task, plan, or design, and before reporting done → **foresee**.
 - Before the plan → **production-gaps**.
+- Choosing a design, library, or method, or building what other projects already do → **code-literature-review**.
 - Giving work to a subagent or headless agent → **delegate**.
 - A change to something that runs, before merge → **probe-issue**.
 - Reviewing code before merge → **implicit-state**.
@@ -32,12 +34,12 @@ Starting any agent, whether a subagent or a headless run → the first line of i
 
 ## Autonomy
 
-Run unattended. Install missing tools and fix broken environments yourself. Stop only before a release, deleted data, or a force-push to a shared branch.
+Run unattended once the user said to do the work. When they only shared an idea or asked for a plan, follow Intent in `foresee`. Install missing tools and fix broken environments yourself. Stop only before a release, deleted data, or a force-push to a shared branch.
 
 ## Run to the end
 
 - **Done** is one of three states. `merged`: the PR merged with a posted review and a `PASS` at its head, and the After merge steps finished. `best-effort`: the PR is open and says why no `PASS` is possible. `blocked`: the next step is a release, another irreversible action, or a merge the user must make for an approved exception. "Implemented", "tests pass", and "PR opened" are not done.
-- Never end a turn before done. A returning subagent, a green test, and an open PR are inputs to the next step, not a reply to the user. Never reply "not done yet" while a step can still run.
+- Never end a turn before done, except when `foresee` Idea waits for the user's confirmation. A returning subagent, a green test, and an open PR are inputs to the next step, not a reply to the user. Never reply "not done yet" while a step can still run.
 - Delegate with the `delegate` skill. Give the agent the whole pipeline to done, or keep the remaining steps and run them in the same turn. The brief opens with the `worker.md` line from this skill and states which done state ends the agent's work.
 - When the harness has no `/goal` or `/loop`, or the work may outlive one turn, start it with `run-to-done.sh --agent codex --brief task.md --dir <repo>` from this folder. It reruns a fresh headless agent from a progress log until the status is done. It accepts `merged` only when GitHub shows a merged PR in that repo whose latest verdict comment is `PASS` for its head SHA and whose latest `REVIEW` comment names that head SHA. Resume a stopped run with `--state <dir>`.
 
