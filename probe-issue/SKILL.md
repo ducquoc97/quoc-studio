@@ -5,14 +5,14 @@ description: Run the changed artifact for real, compare it with a baseline, and 
 
 # Probe issue
 
-Code that passes its tests can still start slowly, leak, break an old input, or look wrong. Run it and look, before you decide the change is fine.
+Passing tests do not rule out slow starts, leaks, broken old inputs, or a wrong look. Run it and look.
 
 ## Terms
 
 - **Artifact**: the thing the user runs or reads, such as an app, service, CLI, model, library, or document.
 - **Baseline**: the same artifact on the base branch, the last known good version, or the written spec.
 - **Probe**: one controlled run that observes one property of the artifact.
-- **Baseline for a new artifact**: with no earlier version, the written spec or the user's limits. With neither, record the absolute values and mark them `n/a: no baseline`.
+- **Baseline for a new artifact**: the written spec or the user's limits. With neither, record absolute values as `n/a: no baseline`.
 - **Anomaly**: a probe result outside the tolerance in the table, a new error or warning, or a visible difference from the baseline that the change did not intend.
 
 ## Steps
@@ -29,6 +29,8 @@ Code that passes its tests can still start slowly, leak, break an old input, or 
 | Area | Probe | Tolerance | Hand off to |
 |---|---|---|---|
 | Speed | Start-up and idle time where they exist, and the latency or throughput of the main operation | Over 10% slower | **optimize-performance** |
+| Build time | Cold and warm build time | Over 10% slower | **optimize-performance** |
+| API slower than baseline | p50 and p95 of correct responses | Over 10% slower | **optimize-performance** |
 | Memory and resources | Peak and steady memory, CPU, disk, and open files over repeated runs | Over 10% more, or any steady growth | **optimize-performance** |
 | Correctness | Outputs on frozen inputs, edge inputs, empty and very large input | Any difference not intended | the `diagnosing-bugs` skill |
 | Reliability | Restart, kill mid-run, repeat, run two at once, lose a dependency | Any crash, hang, or corrupt data | the `diagnosing-bugs` skill, plus **implicit-state** when the failure depends on order, timing, or environment |
@@ -37,4 +39,4 @@ Code that passes its tests can still start slowly, leak, break an old input, or 
 | UI | Every changed screen and state | Any item the `ui` skill lists | **ui** |
 | Compatibility | Other OS, version, or configuration that is supported | Any new failure | the `diagnosing-bugs` skill, then **real-test** on the other target |
 
-To add an area, add a row with its probe, tolerance, and the skill that fixes it.
+To add an area, add a row: probe, tolerance, fixing skill.
