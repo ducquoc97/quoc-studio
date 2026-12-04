@@ -25,6 +25,7 @@ Starting any agent, whether a subagent or a headless run → the first line of i
 - A fix that compensates for a known cause, or a change to frozen behavior → **escalate**.
 - A repo with a `.bare` directory → **bare-repo-worktree**.
 - Adding or changing a skill → **quoc-skill-creator**.
+- Start of a task (look up known fixes), and before the real test of every PR (it records only after 3 or more failed attempts) → **session-retro**.
 
 ## Terms
 
@@ -62,6 +63,7 @@ In the plan, list each pass, or mark it `n/a: <reason>`. Fix every finding.
 
 ## Verify and ship
 
+- Before the real test, apply `session-retro`, so its commit lands before the head is tested and reviewed. The PR body carries its `Retro:` line.
 - Do not use CI. Every session runs the `real-test` skill before it opens or merges a PR.
 - For any change a user can see (app, web, or TUI), also use the `ui` skill.
 - Open the PR only after the real test, then post the grader's verdict unedited as a PR comment, in the format `real-test` defines.
