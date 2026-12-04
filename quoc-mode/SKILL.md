@@ -9,9 +9,9 @@ Use with `poteto-mode`. This skill adds repo-specific gates in `workflow.md`.
 
 ## Skills this one calls
 
-Each skill stands alone. Sibling skills live at `../<name>/SKILL.md` from this file. Apply what fits; skip what does not.
+Sibling skills live at `../<name>/SKILL.md` from this file. Apply what fits; skip what does not.
 
-Starting any agent, whether a subagent or a headless run → the first line of its kickoff is `Read <absolute path of this folder>/worker.md before anything else.`. Give the goal, done state, task, and model choices from `models.md` in this folder. Pick the agent's model and effort from those choices.
+Starting any agent, whether a subagent or a headless run → the first line of its kickoff is `Read <absolute path of this folder>/worker.md before anything else.`. Give the goal, done state, task, and model choices from `models.md` in this folder.
 
 - At the start of an idea or large task, and before reporting it done → **foresee** (skip for small changes).
 - To set the model mode for this conversation and its future Quoc and Pstack agents, the user can invoke `$setup-quoc-mode [budget|cheap|heavy|custom]`; it does not change the active parent model.
