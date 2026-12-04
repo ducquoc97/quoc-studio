@@ -1,6 +1,6 @@
 ---
 name: foresee
-description: Surface what the user has not seen yet, such as edge cases, the rest of the job, settled best practice, and directions that age better. Use at the start of any task, idea, plan, or design, and again before reporting work done.
+description: Surface what the user has not seen yet: edge cases, the rest of the job, settled practice. Use for an idea, plan, or large task, and before reporting it done. Skip for small changes.
 ---
 
 # Foresee
@@ -9,7 +9,7 @@ The user sees part of the problem. See the rest before it costs them: the case t
 
 ## Intent
 
-Read what the user wants before step 1.
+Read what the user wants before step 1. For a small change (docs, config, a typo, a one-line fix), skip this skill; think briefly and build.
 
 - **Idea**: the user drafts an idea, asks how, whether, or which, or asks for a plan. Run steps 1-4, then reply in under 250 words with one recommended approach in a few bullets and the Foresee block, and ask the user to confirm it. Build nothing until they do.
 - **Go**: the user says to do it, or confirms a plan. Before building, review the plan against the lenses one or two times, improve it, and fill the block's Review line, then build it to done without asking. Only Ask items wait for the user, and only the work that depends on them.
@@ -26,7 +26,7 @@ Read what the user wants before step 1.
    - **Do**: the user's outcome needs it, and it is reversible. Add it to the plan.
    - **Ask**: it changes product behavior, data, cost, or compatibility, or it picks a direction. Ask the user with the options and your recommendation, and continue independent work meanwhile.
    - **Note**: it is real but outside the outcome. Keep it for the report.
-4. **Show it.** Put this block at the top of your plan or first reply, before the work. Keep only findings that change a decision. Done when the block is posted.
+4. **Show it.** Only for Idea intent or a large task, put this block at the top of your plan or first reply. Never write it for a small change. Keep only findings that change a decision. Done when the block is posted.
 
    ```
    Foresee

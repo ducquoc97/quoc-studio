@@ -18,11 +18,11 @@ Code that passes its tests can still start slowly, leak, break an old input, or 
 ## Steps
 
 1. **Fix the artifact and the baseline.** Exercise both the way the user does (run, call, render, apply, or evaluate) with the same inputs and settings. Keep the host the same, except for the Compatibility area. A change that cannot affect anything the user runs or reads, such as a code comment, is `n/a: <reason>`. Done when both can be exercised.
-2. **Pick probes.** From the table below, choose each area the change could affect. Write the list before running. Done when every area is chosen or marked `n/a: <reason>`.
-3. **Run each probe** on the baseline and on the changed artifact, at least 3 times each for any numeric property. Record both in a table. Done when every chosen probe has both results.
+2. **Pick probes.** From the table below, choose only the areas the change can affect, and list them before running. Do not list the others. Done when the list is written.
+3. **Run each probe** on the baseline and on the changed artifact, once each, and 3 times only for a numeric property that matters to the change. Record both in a table. Done when every chosen probe has both results.
 4. **Judge.** Mark an anomaly using the tolerance column. A user's own limit replaces it. Done when every probe has a verdict.
 5. **Hand off each anomaly** to the skill in the last column. Probe again after the fix. Done when each anomaly is fixed and probes clean, or is reported. An anomaly the change intends, or that cannot be fixed, goes in the report and is never hidden.
-6. **Report** with a table: probe, baseline, changed, verdict, and what was done. Say which areas were not probed.
+6. **Report** with a table: probe, baseline, changed, verdict, and what was done.
 
 ## Probes
 

@@ -2,7 +2,7 @@
 
 ## Run to the end
 
-- **Done** is one of three states. `merged`: the PR merged with a posted review and a `PASS` at its head, and the After merge steps finished. `best-effort`: the PR is open and says why no `PASS` is possible. `blocked`: progress requires a release, another irreversible action, a merge the user must make for an approved exception, or a verified external constraint no authorized recovery can resolve. "Implemented", "tests pass", and "PR opened" are not done.
+- **Done** is one of three states. `merged`: the PR merged with a posted review and a `PASS` covering its head, and the After merge steps finished. `best-effort`: the PR is open and says why no `PASS` is possible. `blocked`: progress requires a release, another irreversible action, a merge the user must make for an approved exception, or a verified external constraint no authorized recovery can resolve. "Implemented", "tests pass", and "PR opened" are not done.
 - Never end a turn before done, except when `foresee` Idea waits for the user's confirmation. A returning subagent, a green test, and an open PR are inputs to the next step, not a reply to the user. Never reply "not done yet" while a step can still run.
 - Delegate with the `delegate` skill. Give the agent the whole pipeline to done, or keep the remaining steps and run them in the same turn. The brief opens with the `worker.md` line from this skill and states which done state ends the agent's work.
 - Keep the run going with the harness's own loop, and bound it. After 3 consecutive failures under unchanged conditions, stop repeating that approach. Before the fresh diagnosis, a work or review agent, except the merge-gate reviewer, takes the one model escalation step in `models.md`; that step does not reset this count. Use `delegate` for a fresh diagnosis when available, or diagnose directly if delegation is unavailable. Inspect the failure and assumptions, then try a materially different fix or verification route. Continue independent work and rerun the original check when the cause or conditions have changed; distinct fixes do not count as repetition. If no authorized route remains, report the evidence, attempted routes, and the exact external constraint. Never bypass a failed check or claim a `PASS` without evidence. Use the harness limit flag where one exists.
@@ -16,22 +16,23 @@
 
 - Before you report `merged`, run `gh pr view <n> --json state,headRefOid,comments`. Report `merged` only when `state` is `MERGED`, the last `REVIEW` comment's SHA (`gh` lists oldest first, so latest means last) is a prefix of `headRefOid`, and the latest comment starting `PASS` or `FAIL` is `PASS` with such a SHA. Otherwise the next step is not done: fix it, or end as `best-effort` or `blocked`.
 
+## Scale to risk
+
+Small changes (docs, one-line fixes, typos, and config that does not change behavior; never skills, AGENTS.md, gate rules, or behavior-changing config) skip `foresee` and `production-gaps`, and use ONE fresh verifier that runs the artifact and judges it (not the author) instead of a tester plus a grader (`real-test` has the details). For a small change only, a `PASS` also covers later findings-only or docs-only fix commits (see `real-test` step 6); the PR says so, and the reviewer still posts a `REVIEW` for the new head. Large or risky changes (behavior, data, security, concurrency, release) keep the full process. The hard gates never scale down: task branch, PR merge, no self-grading, a real run, protected user state, and a stop before release, deleted data, or force-push.
+
 ## Before the plan
 
-Use the `production-gaps` skill. The plan is ready when each material gap has a safeguard or an explicit unresolved decision. Carry selected safeguards and acceptance checks into review and verification.
+For a large or risky change, use the `production-gaps` skill. The plan is ready when each material gap has a safeguard or an explicit unresolved decision. Carry selected safeguards and acceptance checks into review and verification.
 
 ## Review passes
 
-In the plan, list each pass, or mark it `n/a: <reason>`. Fix every finding.
+List only the passes that apply to the change. Do not write n/a for the others. Fix every finding.
 
-1. **Architecture**: split overloaded files and modules, remove module hell, and keep features easy to add, change, and remove.
-2. **Simplify**: use a library instead of handwritten code, such as `to_csv` instead of a custom CSV writer. Delete tests and scripts that no longer guard anything.
-3. **Correctness**: check for bugs, edge cases, and best practices.
-4. **Implicit state**: use the `implicit-state` skill on every changed function.
-5. **Probe**: use the `probe-issue` skill on every change to something that runs.
-6. **Performance**: use the `optimize-performance` skill when the change claims a gain or the task is about speed, latency, throughput, memory, or cost.
-7. **Security**: run the `security-review` agent.
-8. **Regression**: when a problem survived two fix attempts, add a test for it and report the problem and the test.
+1. **Design**: split overloaded files and modules, keep features easy to add, change, and remove. Use a library instead of handwritten code. Delete tests and scripts that no longer guard anything.
+2. **Correctness**: bugs, edge cases, and best practices. Use `implicit-state` on changed functions when behavior depends on order, timing, or environment.
+3. **Probe and real test**: run the changed artifact with `probe-issue` for anything that runs. The real test covers this; do not run the same check twice. Use `optimize-performance` when the change claims a gain.
+4. **Security**: run the `security-review` agent when the change touches access, secrets, or untrusted input.
+5. **Regression**: when a problem survived two fix attempts, add a test for it and report the problem and the test.
 
 ## Verify and ship
 

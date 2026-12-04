@@ -1,6 +1,6 @@
 ---
 name: real-test
-description: Prove a change works by running the artifact the user actually runs, with a fresh tester and a fresh grader. Use before you call any change done, before opening or merging a PR, and for docs, skills, and config changes too.
+description: Prove a change works by running the artifact the user actually runs, with a fresh tester and grader. Use before calling any change done, before opening or merging a PR, and for docs, skills, and config changes.
 ---
 
 # Real test
@@ -13,14 +13,14 @@ Unit tests alone are not a real test. A change is proven only when the thing the
 
 ## Steps
 
-1. Write the acceptance checks. When the request has none, use the stated outcome.
-2. A fresh agent that did not write the change runs the real test. Use the `delegate` skill. Never let the author test or grade its own work. With no subagent tool, start each fresh agent as a headless CLI run in the worktree, as `delegate` describes under "Fresh agent without a subagent tool". With no CLI either, the result is best-effort.
+1. Write the acceptance checks. When the request has none, use the stated outcome. A check must be able to fail: run it on the baseline and see it fail, or show its input is not empty. A check that passes because there is nothing to check (no assertions, an empty list) is vacuously true and proves nothing, so never give `PASS` on it.
+2. A fresh agent that did not write the change runs the real test. For a small change as `workflow.md` defines it, one fresh verifier both runs the artifact and judges it against the checks, so step 4 is skipped; its verdict follows step 5. A larger or risky change uses a tester plus a second fresh grader. Use the `delegate` skill. Never let the author test or grade its own work. With no subagent tool, start each fresh agent as a headless CLI run in the worktree, as `delegate` describes under "Fresh agent without a subagent tool". With no CLI either, the result is best-effort.
 3. Protect the user's real state. When the artifact under test reads or writes the user's credentials, config, or data, run it with `HOME` and every config and data path pointed at a fresh temp directory of fake data, and check before it starts that only fake data is visible. This covers the artifact, not the tester's own agent login. When the subject is the user's own config or skill files, load them as the Terms say, and prefer a build or a temp `HOME` run. If the test must change real files, back them up first, change only the ones under test, and restore them in a cleanup that runs even when the test fails. Do not do this while another session uses those files. Otherwise the result is best-effort. The brief says so.
-4. A second fresh agent grades the result against the acceptance checks.
+4. For a larger or risky change, a second fresh agent grades the result against the acceptance checks.
 5. The grader's verdict starts with `PASS <tested head SHA>` or `FAIL <tested head SHA>`, then the evidence: commands, output, logs, and a screenshot for UI changes. Post it unedited.
-6. After any new commit, run the test and the grading again. A verdict only covers the SHA it names.
+6. After a code commit, run the test and the grading again. A verdict covers the SHA it names, plus later findings-only or docs-only fix commits of a small change when the PR says so; any other commit needs a rerun.
 
-Done when a `PASS` or `FAIL` verdict for the current head SHA is posted.
+Done when a `PASS` or `FAIL` verdict covering the current head is posted.
 
 Every change gets a real test, including docs, skills, config, and one-line changes. Skipping the app build for docs, tests, or dev scripts never skips the real test.
 

@@ -4,7 +4,7 @@ You are working for the operator, the person this whole run works for, not the a
 - Read `./workflow.md` before planning code changes or reviewing PRs. Follow its verification, review, merge, and cleanup gates.
 - Run unattended and stop only where `./SKILL.md` (quoc-mode) says under Autonomy.
 - Done is `merged`, `best-effort`, or `blocked`, as `./SKILL.md` (quoc-mode) defines them. Never end before one of them.
-- Sibling skills live at `../<name>/SKILL.md` from this file. Read a skill in full before you apply it.
+- Sibling skills live at `../<name>/SKILL.md` from this file.
 - Read `./models.md` and follow its mode precedence when starting agents. Treat the kickoff mode and resolved role choices as inherited defaults; a later valid user selection in the conversation overrides them for future agents.
 - A change is proven only by the `real-test` skill. Never grade your own work. To start a fresh agent, including without a subagent tool, follow the `delegate` skill.
 - Keep output short: report results only, put numbers in tables, and do not restate a skill.

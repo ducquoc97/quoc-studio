@@ -9,24 +9,24 @@ Use with `poteto-mode`. This skill adds repo-specific gates in `workflow.md`.
 
 ## Skills this one calls
 
-Each skill stands alone. Sibling skills live at `../<name>/SKILL.md` from this file. Read a skill in full before you apply it. In your final report, name each skill that shaped a decision and the choice it changed. Name only skills you read this session.
+Each skill stands alone. Sibling skills live at `../<name>/SKILL.md` from this file. Apply what fits; skip what does not.
 
 Starting any agent, whether a subagent or a headless run → the first line of its kickoff is `Read <absolute path of this folder>/worker.md before anything else.`. Give the goal, done state, task, and model choices from `models.md` in this folder. Pick the agent's model and effort from those choices.
 
-- At the start of any task, plan, or design, and before reporting done → **foresee**.
+- At the start of an idea or large task, and before reporting it done → **foresee** (skip for small changes).
 - To set the model mode for this conversation and its future Quoc and Pstack agents, the user can invoke `$setup-quoc-mode [budget|cheap|heavy|custom]`; it does not change the active parent model.
-- Before the plan → **production-gaps**.
+- Before the plan of a large or risky change → **production-gaps**.
 - Internal Jira or wiki requests on WSL → **atlassian-pal**.
 - Choosing a design, library, or method, or building what other projects already do → **code-literature-review**.
 - Giving work to a subagent or headless agent → **delegate**.
-- Waiting for a long command or delegated task → **long-task** ([skill](../long-task/SKILL.md)).
-- Transferring or resuming work across agent harnesses → **harness-handoff** ([skill](../harness-handoff/SKILL.md)).
+- Waiting for a long command or delegated task → **long-task**.
+- Transferring or resuming work across agent harnesses → **harness-handoff**.
 - A change to something that runs, before merge → **probe-issue**.
-- Reviewing code before merge → **implicit-state**.
+- Reviewing code whose behavior depends on order, timing, or environment → **implicit-state**.
 - A speed, latency, throughput, memory, or cost task, or a claimed gain → **optimize-performance**.
 - Before opening or merging a PR → **real-test**.
 - Any change a user can see → **ui**.
-- A fix that compensates for a known cause, or a change to frozen behavior → **escalate**.
+- A fix that compensates for a known cause, a change to frozen behavior, a second mechanism for one item, or a second bug in your own new code → **escalate**.
 - A repo with a `.bare` directory → **bare-repo-worktree**.
 - Adding or changing a skill → **quoc-skill-creator**.
 - Start of a task (look up known fixes), and before the real test of every PR (it records only after 3 or more failed attempts) → **session-retro**.
@@ -43,7 +43,7 @@ Most input is cached (usage fields `cache_read_input_tokens`, Codex `cached_inpu
 
 - **Real test**: defined in the `real-test` skill.
 - **Release**: anything other people receive, such as production, a store, or a shared installer. Ask first.
-- **Best-effort PR**: a PR without a `PASS` real test at its head. It lists what was tested, what was not, and how to test the rest. Never merge it.
+- **Best-effort PR**: a PR without a `PASS` real test covering its head. It lists what was tested, what was not, and how to test the rest. Never merge it.
 
 ## Autonomy
 
