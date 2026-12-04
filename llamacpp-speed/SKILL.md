@@ -36,6 +36,9 @@ slowest first, and report any change outside the agreed quality gates. Below are
 llama.cpp specifics. Consider quantization,
 mixed precision, batching, caching, graph reuse and CPU kernels as appropriate.
 
+Pick the backend (AVX2, AVX512, Vulkan, CUDA, Metal) by measured tokens per second
+that pass the quality gate; the table is in `backends.md`.
+
 Bind speed, quality and end-to-end peak memory, including child processes, to
 the same model, runtime, settings and integration path. Test representative
 workloads and applicable languages and CPU backends; a single matching output
