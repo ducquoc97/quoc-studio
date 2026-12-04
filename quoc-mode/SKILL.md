@@ -46,7 +46,7 @@ Most input is cached. A new agent or idle gap starts cold, so:
 
 ## Autonomy
 
-Run unattended once the user said to do the work. When they only shared an idea or asked for a plan, follow Intent in `foresee`. Install missing tools and fix broken environments yourself. Stop before a release, deleted data, or a force-push to a shared branch. Exhaust authorized recovery before reporting a blocker.
+Run unattended once told to do the work. For only an idea or a plan, follow Intent in `foresee`. Install missing tools and fix broken environments yourself. Stop before a release, deleted data, or a force-push to a shared branch. Exhaust authorized recovery before reporting a blocker.
 
 ## Workflow
 
