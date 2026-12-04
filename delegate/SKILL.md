@@ -16,7 +16,7 @@ Delegate only independent work, a side task that should not block you, or a read
 1. Start with `Read <absolute path>/worker.md before anything else.` when the skill you run under has a `worker.md`, for example `quoc-mode`. Otherwise start with `Read <absolute path of the skill or doc the agent must follow>`.
 2. State the goal and the **done state** that ends the agent's work. Give the whole path to done, not one step of it.
 3. Say what you ruled out, which files and docs to read, and the scope limit. Do not hand over your hypothesis as fact.
-4. Name the output you want: a branch, a commit, a report, or a verdict.
+4. Name the output you want: a branch, a commit, a report, or a verdict, and its length limit. List the paths to read, and never paste file contents into the brief.
 
 Done when the brief names the done state and the output.
 

@@ -22,6 +22,7 @@ Starting any agent, whether a subagent or a headless run → the first line of i
 - Any change a user can see → **ui**.
 - A fix that compensates for a known cause, or a change to frozen behavior → **escalate**.
 - A repo with a `.bare` directory → **bare-repo-worktree**.
+- Adding or changing a skill → **quoc-skill-creator**.
 
 ## Terms
 
