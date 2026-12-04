@@ -35,14 +35,23 @@ Starting any agent, whether a subagent or a headless run → the first line of i
 
 ## Autonomy
 
-Run unattended once the user said to do the work. When they only shared an idea or asked for a plan, follow Intent in `foresee`. Install missing tools and fix broken environments yourself. Stop only before a release, deleted data, or a force-push to a shared branch.
+Run unattended once the user said to do the work. When they only shared an idea or asked for a plan, follow Intent in `foresee`. Install missing tools and fix broken environments yourself. Stop only before a release, deleted data, or a force-push to a shared branch, or after 3 failed attempts at the same step (see Run to the end).
 
 ## Run to the end
 
-- **Done** is one of three states. `merged`: the PR merged with a posted review and a `PASS` at its head, and the After merge steps finished. `best-effort`: the PR is open and says why no `PASS` is possible. `blocked`: the next step is a release, another irreversible action, or a merge the user must make for an approved exception. "Implemented", "tests pass", and "PR opened" are not done.
+- **Done** is one of three states. `merged`: the PR merged with a posted review and a `PASS` at its head, and the After merge steps finished. `best-effort`: the PR is open and says why no `PASS` is possible. `blocked`: the next step is a release, another irreversible action, a merge the user must make for an approved exception, or 3 failed attempts at the same step. "Implemented", "tests pass", and "PR opened" are not done.
 - Never end a turn before done, except when `foresee` Idea waits for the user's confirmation. A returning subagent, a green test, and an open PR are inputs to the next step, not a reply to the user. Never reply "not done yet" while a step can still run.
 - Delegate with the `delegate` skill. Give the agent the whole pipeline to done, or keep the remaining steps and run them in the same turn. The brief opens with the `worker.md` line from this skill and states which done state ends the agent's work.
-- When the harness has no `/goal` or `/loop`, or the work may outlive one turn, start it with `run-to-done.sh --agent codex --brief task.md --dir <repo>` from this folder. It reruns a fresh headless agent from a progress log until the status is done. It accepts `merged` only when GitHub shows a merged PR in that repo whose latest verdict comment is `PASS` for its head SHA and whose latest `REVIEW` comment names that head SHA. Resume a stopped run with `--state <dir>`.
+- Keep the run going with the harness's own loop, and bound it. Always stop as `blocked` after 3 failed attempts at the same step (the same command or the same failing check), and also use the harness limit flag where one exists.
+
+  | Harness | Loop | Bound |
+  |---|---|---|
+  | Codex | `/goal <task>` | the 3-attempt cap |
+  | Claude Code | `/goal <task>` (use `/loop` only for polling something external) | the 3-attempt cap |
+  | Copilot | `--autopilot` | `--max-autopilot-continues 10` and `--max-ai-credits <n>`, plus the 3-attempt cap |
+  | Other | its own loop, if any | its turn or cost limit, plus the 3-attempt cap |
+
+- Before you report `merged`, run `gh pr view <n> --json state,headRefOid,comments`. Report `merged` only when `state` is `MERGED`, the last `REVIEW` comment's SHA (`gh` lists oldest first, so latest means last) is a prefix of `headRefOid`, and the latest comment starting `PASS` or `FAIL` is `PASS` with such a SHA. Otherwise the next step is not done: fix it, or end as `best-effort` or `blocked`.
 
 ## Before the plan
 
