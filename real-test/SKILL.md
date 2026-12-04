@@ -5,7 +5,7 @@ description: Prove a change works by running the artifact the user actually runs
 
 # Real test
 
-Unit tests alone are not a real test. A change is proven only when the thing the user runs was run.
+Unit tests alone are not a real test.
 
 ## Terms
 
@@ -22,7 +22,7 @@ Unit tests alone are not a real test. A change is proven only when the thing the
 
 Done when a `PASS` or `FAIL` verdict covering the current head is posted.
 
-Every change gets a real test, including docs, skills, config, and one-line changes. Skipping the app build for docs, tests, or dev scripts never skips the real test.
+Every change gets a real test by a fresh verifier before you call it done, with or without a PR. Your own grep is not one. This covers docs, skills, config, and one-line changes.
 
 ## When no real test can run
 
