@@ -18,25 +18,28 @@ Three roles. **Work**: author, tester, research, and other work. **Review**: ord
 | cheap | grade | `sonnet`, xhigh | `sol`, medium |
 | custom | each | the user names model and effort per role | same |
 
-Delegate escalation uses the first model for up to three unsuccessful attempts, then resolves the listed escalation model using the preset routing below. Apply this chain to the same role and task. If a resolved escalation has the same model and effort as the failed stage, do not retry it; report escalation unavailable when no distinct eligible pair remains. In `custom`, follow the user's exact choices and do not invent an escalation model.
+Escalation applies to **work** and **review** roles only; **grade** stays fixed. Start on the role's row above. After 3 unsuccessful attempts at the same task, run the next attempt on the escalation pair below, resolved with the preset routing that follows. This is the model-level step of the 3-attempt cap in `workflow.md`: if it fails too, or no distinct pair remains (same model and effort as the failed stage, or none eligible by the priority order below), stop and follow `workflow.md` for a fresh diagnosis and report escalation unavailable. Escalation is the one allowed exception to "never stronger than the row names for work". In `custom`, follow the user's exact choices and do not invent an escalation model.
 
-| Mode | Claude Code delegate | Codex delegate |
+| Mode | Claude Code escalation | Codex escalation |
 |---|---|---|
-| budget | `opus`, medium, then `fable`, medium after 3 unsuccessful attempts | `sol`, medium, then `astra`, medium after 3 unsuccessful attempts |
-| cheap | `opus`, medium, then `fable`, medium after 3 unsuccessful attempts | `sol`, medium, then `astra`, medium after 3 unsuccessful attempts |
-| heavy | `fable`, xhigh, then `fable`, max after 3 unsuccessful attempts | `sol`, xhigh, then `astra`, max after 3 unsuccessful attempts |
+| budget, cheap | `fable`, medium | `astra`, medium |
+| heavy | `fable`, max | `astra`, max |
 
 Pstack role lookup uses the same mode and role rows. Map `feature, refactoring`, `bug-fix`, `perf-issue`, `hillclimb`, `judgment and prose`, `arena runners`, and `swarm workers` to **work**. Map `arena cross-judge pool` and `interrogate reviewers` to **review**. Map a real-test grader to **grade**. When Quoc mode is active, pass the resolved model and effort explicitly and let this mapping override both model and effort from the separate Pstack settings file. Preserve each panel's configured number of seats. Arena's cross-judge requires a verified parent vendor and a different, verified candidate vendor. If either vendor is unknown, including an unresolved Cursor Auto parent, or no eligible model is available in the selected review row, skip the judge and report why instead of falling back to a Pstack default. Outside Quoc mode, Pstack settings continue to apply.
 
-For presets on harnesses other than Claude Code and Codex, resolve each role in this order: use the Claude Code choice when the harness exposes that model and effort; otherwise use the Codex choice when exposed; otherwise use the harness's native mode mapping. Apply this priority to each delegate escalation stage, and require the exact model and effort pair to be available. For Devin, use its mode-specific family and effort below; during heavy delegate escalation, require the same family at max. For other harnesses, if no native mapping is listed or its mapped pair is unavailable, use the harness's best model at the selected mode's level and requested effort; report the role blocked if none fit. Do not choose a globally strongest model from another level. This priority applies to Cursor, Copilot, OpenCode, and Devin. Cursor uses the Claude Code choice when exposed, including when the parent is Auto. For arena cross-judges, still require a verified parent vendor and a different verified candidate vendor.
+For presets on harnesses other than Claude Code and Codex, resolve each role in this order: use the Claude Code choice when the harness exposes that model and effort; otherwise use the Codex choice when exposed; otherwise use the harness's native mode mapping. Apply this priority to each escalation stage, and require the exact model and effort pair to be available. For Devin, use its mode-specific family and effort below; during heavy escalation, require the same family at max. For other harnesses, if no native mapping is listed or its mapped pair is unavailable, use the harness's best model in the same tier as the role's row (for example, the row's Haiku or Luna tier means the cheapest tier) at the requested effort; report the role blocked if none fit. Do not choose a globally strongest model from another level. This priority applies to Cursor, Copilot, OpenCode, and Devin. Cursor uses the Claude Code choice when exposed, including when the parent is Auto. For arena cross-judges, still require a verified parent vendor and a different verified candidate vendor.
 
-For Devin, select the highest exposed revision in the named family that supports the listed effort. For cheap, use the role's requested effort when exposed; otherwise use Devin's documented default. Check model and effort availability in the active product and account using the [Devin model catalog](https://docs.devin.ai/desktop/models#swe-2-swe-grep-swe-check). If the required pair is unavailable, use Devin's best model at the selected mode's level and requested effort; report the role blocked if none fit.
+For Devin, select the highest exposed revision in the named family that supports the listed effort. Check model and effort availability in the active product and account using the [Devin model catalog](https://docs.devin.ai/desktop/models#swe-2-swe-grep-swe-check). If the required pair is unavailable, use Devin's best model in the same tier as the role's row at the requested effort; report the role blocked if none fit. Ignore speed-priced variants such as Ultrafast and Lightning unless the user names them.
 
-| Mode | Devin model | Effort |
-|---|---|---|
-| cheap | `SWE-1` family | role's effort when exposed; otherwise Devin's documented default |
-| budget | `SWE-2` family | medium |
-| heavy | `SWE-2` family | xhigh |
+| Mode | Role | Devin model | Effort |
+|---|---|---|---|
+| budget | work, review | `SWE-2` family | medium |
+| budget, heavy | grade | `SWE-1` family | role's effort when exposed; otherwise Devin's documented default |
+| cheap | work | `SWE-1` family | role's effort when exposed; otherwise Devin's documented default |
+| cheap | review | `SWE-2` family | medium |
+| cheap | grade | `SWE-2` family | xhigh |
+| heavy | work | `SWE-2` family | medium |
+| heavy | review | `SWE-2` family | xhigh |
 
 The protected merge-gate reviewer follows the selected mode's review role and the routing in this document. In `custom`, use the user's exact review model and effort. If the resolved reviewer cannot launch, do not merge.
 
