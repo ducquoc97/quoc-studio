@@ -1,6 +1,6 @@
 ---
 name: probe-issue
-description: Run the changed artifact for real, compare it with a baseline, and find anything abnormal in any area, such as speed, memory, correctness, reliability, security, UI, cost, or compatibility. Use when reviewing a change to something that runs, before merge, and when a user reports "it feels wrong" without a cause.
+description: Run the changed artifact for real, compare it with a baseline, and find anything abnormal in speed, memory, correctness, reliability, security, UI, cost, or compatibility. Use when reviewing a change to something that runs, before merge, or when a user reports "it feels wrong".
 ---
 
 # Probe issue

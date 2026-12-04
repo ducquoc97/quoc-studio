@@ -18,7 +18,7 @@ Unit tests alone are not a real test.
 3. Protect the user's real state. When the artifact under test reads or writes the user's credentials, config, or data, run it with `HOME` and every config and data path pointed at a fresh temp directory of fake data, and check before it starts that only fake data is visible. This covers the artifact, not the tester's own agent login. When the subject is the user's own config or skill files, load them as the Terms say, and prefer a build or a temp `HOME` run. If the test must change real files, back them up first, change only the ones under test, and restore them in a cleanup that runs even when the test fails. Do not do this while another session uses those files. Otherwise the result is best-effort. The brief says so.
 4. For a larger or risky change, a second fresh agent grades the result against the acceptance checks.
 5. The grader's verdict starts with `PASS <tested head SHA>` or `FAIL <tested head SHA>`, then the evidence: commands, output, logs, and a screenshot for UI changes. Post it unedited.
-6. After a code commit, run the test and the grading again. A verdict covers the SHA it names, plus later findings-only or docs-only fix commits of a small change when the PR says so; any other commit needs a rerun.
+6. After a code commit, run the test and the grading again. A verdict covers the SHA it names, plus, for a small change when the PR says so, later fix commits that touch only docs, comments, or wording; any other commit needs a rerun.
 
 Done when a `PASS` or `FAIL` verdict covering the current head is posted.
 

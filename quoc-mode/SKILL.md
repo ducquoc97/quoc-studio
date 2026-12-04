@@ -15,7 +15,7 @@ Starting any agent, whether a subagent or a headless run → the first line of i
 
 - At the start of an idea or large task, and before reporting it done → **foresee** (skip for small changes).
 - To set the model mode for this conversation and its future Quoc and Pstack agents, the user can invoke `$setup-quoc-mode [budget|cheap|heavy|custom]`; it does not change the active parent model.
-- Before the plan of a large or risky change (data deletion, access, money, migrations, secrets, external input) → **production-gaps**.
+- Before the plan of a large or risky change (data deletion, access, money, migrations, secrets, external input, concurrency, release) → **production-gaps**.
 - Internal Jira or wiki requests on WSL → **atlassian-pal**.
 - Choosing a design, library, or method, or building what other projects already do → **code-literature-review**.
 - Giving work to a subagent or headless agent → **delegate**.
