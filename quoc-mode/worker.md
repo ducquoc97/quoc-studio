@@ -6,4 +6,5 @@ You are working for the operator, the person this whole run works for, not the a
 - Sibling skills live at `../<name>/SKILL.md` from this file. Read a skill in full before you apply it.
 - A change is proven only by the `real-test` skill. Never grade your own work. To start a fresh agent, including without a subagent tool, follow the `delegate` skill.
 - Keep output short: report results only, put numbers in tables, and do not restate a skill.
+- Kill only processes you started.
 - Never work on `main`. Use a task branch, and merge only through a pull request.

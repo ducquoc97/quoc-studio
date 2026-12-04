@@ -8,7 +8,7 @@
 | Tier | Linux server | Mac without a GUI login | Result |
 |---|---|---|---|
 | 1 | Xvfb with `tauri-driver` or Playwright, plus screenshots | Log in with auto-login or Screen Sharing, then use `screencapture` | Real test |
-| 2 | Run the parts without a UI on real data | Same | Best-effort PR |
+| 2 | Run the parts without a UI on realistic fake data | Same | Best-effort PR |
 | 3 | Nothing runs | Same | Best-effort PR |
 
 ## Windows from WSL
