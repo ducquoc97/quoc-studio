@@ -31,12 +31,10 @@ make a decision. Limit tool output and inspect detailed logs only when needed.
 
 ## Experiment loop
 
-Profile the end-to-end path. Test one hypothesis at a time, starting with the
-slowest measured stage; move on if it cannot be improved. Consider quantization,
+Use the `optimize-performance` skill (`../optimize-performance/SKILL.md`) for the loop: profile each step, work the
+slowest first, and report any change outside the agreed quality gates. Below are the
+llama.cpp specifics. Consider quantization,
 mixed precision, batching, caching, graph reuse and CPU kernels as appropriate.
-Compare repeated interleaved baseline and candidate runs with identical inputs,
-resource limits and host conditions. Track aggregate and tail latency separately.
-Confirm the changed source and binary were actually rebuilt and executed.
 
 Bind speed, quality and end-to-end peak memory, including child processes, to
 the same model, runtime, settings and integration path. Test representative

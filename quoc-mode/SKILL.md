@@ -16,6 +16,7 @@ Starting any agent, whether a subagent or a headless run → the first line of i
 - Before the plan → **production-gaps**.
 - Giving work to a subagent or headless agent → **delegate**.
 - Reviewing code before merge → **implicit-state**.
+- A speed, latency, throughput, memory, or cost task, or a claimed gain → **optimize-performance**.
 - Before opening or merging a PR → **real-test**.
 - Any change a user can see → **ui**.
 - A fix that compensates for a known cause, or a change to frozen behavior → **escalate**.
@@ -50,7 +51,7 @@ In the plan, list each pass, or mark it `n/a: <reason>`. Fix every finding.
 2. **Simplify**: use a library instead of handwritten code, such as `to_csv` instead of a custom CSV writer. Delete tests and scripts that no longer guard anything.
 3. **Correctness**: check for bugs, edge cases, and best practices.
 4. **Implicit state**: use the `implicit-state` skill on every changed function.
-5. **Performance**: measure before you claim a gain.
+5. **Performance**: use the `optimize-performance` skill when the change claims a gain or the task is about speed, latency, throughput, memory, or cost.
 6. **Security**: run the `security-review` agent.
 7. **Regression**: when a problem survived two fix attempts, add a test for it and report the problem and the test.
 
