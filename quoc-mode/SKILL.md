@@ -26,6 +26,7 @@ Starting any agent, whether a subagent or a headless run → the first line of i
 - A speed, latency, throughput, memory, or cost task, or a claimed gain → **optimize-performance**.
 - Before calling any change done, PR or not, and before opening or merging a PR → **real-test**: a risky change gets a tester and a separate grader.
 - Any change a user can see → **ui**.
+- A code, architecture, or flow change → **flow-diagram**.
 - A fix that compensates for a known cause, a change to frozen behavior, a second mechanism for one item, or a second bug in your own new code → **escalate**.
 - A repo with a `.bare` directory → **bare-repo-worktree**.
 - Adding or changing a skill → **quoc-skill-creator**.
