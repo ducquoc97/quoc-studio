@@ -15,6 +15,7 @@ Starting any agent, whether a subagent or a headless run → the first line of i
 
 - At the start of any task, plan, or design, and before reporting done → **foresee**.
 - Before the plan → **production-gaps**.
+- Internal Jira or wiki requests on WSL → **atlassian-pal**.
 - Choosing a design, library, or method, or building what other projects already do → **code-literature-review**.
 - Giving work to a subagent or headless agent → **delegate**.
 - Waiting for a long command or delegated task → **long-task** ([skill](../long-task/SKILL.md)).
