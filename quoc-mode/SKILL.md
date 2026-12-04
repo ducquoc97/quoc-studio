@@ -24,7 +24,7 @@ Starting any agent, whether a subagent or a headless run → the first line of i
 - A change to something that runs, before merge → **probe-issue**.
 - Reviewing code whose behavior depends on order, timing, or environment → **implicit-state**.
 - A speed, latency, throughput, memory, or cost task, or a claimed gain → **optimize-performance**.
-- Before calling any change done, PR or not, and before opening or merging a PR → **real-test**: a risky change gets a tester and a separate grader; your own check is never the test.
+- Before calling any change done, PR or not, and before opening or merging a PR → **real-test**: a risky change gets a tester and a separate grader.
 - Any change a user can see → **ui**.
 - A fix that compensates for a known cause, a change to frozen behavior, a second mechanism for one item, or a second bug in your own new code → **escalate**.
 - A repo with a `.bare` directory → **bare-repo-worktree**.
@@ -50,7 +50,7 @@ Run unattended once the user said to do the work. When they only shared an idea 
 
 ## Workflow
 
-Before planning a code change or reviewing a PR, read `workflow.md` and follow its planning, review, verification, merge, and cleanup gates.
+Before planning a code change or reviewing a PR, read `workflow.md` and follow its gates. Before you call a change done, start a fresh agent to test it; saying "I tested it myself" means not done.
 
 ## Report
 
