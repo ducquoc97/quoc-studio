@@ -34,9 +34,9 @@ On every screen you touch, fix each `rules.md` violation without asking, even wh
    Proposed: <frozen changes for the user to decide> | none
    ```
 
-## Vietnamese copy
+## Copy
 
-Vietnamese UI text follows `copy-vi.md` in this folder.
+UI text or a report in Vietnamese or English follows `copy.md` in this folder.
 
 ## Rules
 
