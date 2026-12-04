@@ -1,6 +1,6 @@
 ---
 name: probe-issue
-description: Run the changed artifact for real, compare it with a baseline, and find anything abnormal in speed, memory, correctness, reliability, security, UI, cost, or compatibility. Use when reviewing a change to something that runs, before merge, or when a user reports "it feels wrong".
+description: Run the changed artifact for real, compare it with a baseline, and find anything abnormal in speed, memory, correctness, reliability, security, UI, cost, or compatibility. Use before merge for a change to something that runs, or when something "feels wrong".
 ---
 
 # Probe issue
@@ -17,7 +17,7 @@ Code that passes its tests can still start slowly, leak, break an old input, or 
 
 ## Steps
 
-1. **Fix the artifact and the baseline.** Exercise both the way the user does (run, call, render, apply, or evaluate) with the same inputs and settings. Keep the host the same, except for the Compatibility area. A change that cannot affect anything the user runs or reads, such as a code comment, is `n/a: <reason>`. Done when both can be exercised.
+1. **Fix the artifact and the baseline.** Exercise both the way the user does (run, call, render, apply, or evaluate) with the same inputs and settings. Keep the host the same, except for the Compatibility area. A change that cannot affect anything the user runs or reads, such as a code comment, needs no probe; say why in one line. Done when both can be exercised.
 2. **Pick probes.** From the table below, choose only the areas the change can affect, and list them before running. Do not list the others. Done when the list is written.
 3. **Run each probe** on the baseline and on the changed artifact, once each, and 3 times only for a numeric property that matters to the change. Record both in a table. Done when every chosen probe has both results.
 4. **Judge.** Mark an anomaly using the tolerance column. A user's own limit replaces it. Done when every probe has a verdict.
