@@ -1,0 +1,15 @@
+---
+name: long-task
+description: Run and wait for long builds, tests, and other commands without repeated progress checks or redundant status updates. Use when a task depends on a long-running process or a delegated agent.
+---
+
+# Long task
+
+Preserve the command's actual exit status and resume the dependent work when it completes. A timeout from a wait tool means the task may still be running.
+
+1. **Choose an owner.** Give an independent long task to one agent when delegation is available and useful; otherwise own it locally. Record the exact command, working directory, log location, and the next step. Start it once. Done when one owner has the process handle or session ID.
+2. **Wait for the process.** Prefer a tool that waits for process termination and returns its exit status. Redirect verbose output to a task-specific log, without hiding the command's status. Use the longest wait allowed by the current harness. If it yields a live session, wait on that same session again. In Codex code mode, follow [code-mode.md](code-mode.md) to keep session waits inside one cell. Do not rerun the command, inspect the log, or send unchanged progress updates on a routine timeout. Done when the process exits, is cancelled, or the wait mechanism fails.
+3. **Wait for an agent.** While the owner works, do independent work. When its result is needed, use the harness's agent-completion wait with the longest allowed timeout. A routine timeout is not completion: wait again. Ask for status only when there is evidence of a problem or a decision is needed. Done when the owner's final result arrives or its failure is established.
+4. **Resolve.** On exit, inspect the result and the relevant log, then report the exit status and artifact or failure. Continue dependent work only on success. If the session disappears, the agent fails, or the outcome cannot be verified, report it as unknown and inspect the process and log before any retry. Respect cancellation and any higher-priority progress, timeout, or safety instructions. Done when the next step has a verified outcome or a concrete blocker.
+
+The harness may impose bounded waits or wake the model on timeout. This workflow reduces redundant checks; it cannot promise silent or event-driven waiting where the harness does not support it.

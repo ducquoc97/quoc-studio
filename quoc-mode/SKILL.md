@@ -17,6 +17,7 @@ Starting any agent, whether a subagent or a headless run → the first line of i
 - Before the plan → **production-gaps**.
 - Choosing a design, library, or method, or building what other projects already do → **code-literature-review**.
 - Giving work to a subagent or headless agent → **delegate**.
+- Waiting for a long command or delegated task → **long-task** ([skill](../long-task/SKILL.md)).
 - Transferring or resuming work across agent harnesses → **harness-handoff** ([skill](../harness-handoff/SKILL.md)).
 - A change to something that runs, before merge → **probe-issue**.
 - Reviewing code before merge → **implicit-state**.
