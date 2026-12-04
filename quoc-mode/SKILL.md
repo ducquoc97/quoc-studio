@@ -14,6 +14,7 @@ Each skill stands alone. Sibling skills live at `../<name>/SKILL.md` from this f
 Starting any agent, whether a subagent or a headless run → the first line of its kickoff is `Read <absolute path of this folder>/worker.md before anything else.`. Give the goal, done state, task, and model choices from `models.md` in this folder. Pick the agent's model and effort from those choices.
 
 - At the start of any task, plan, or design, and before reporting done → **foresee**.
+- To set the model mode for this conversation and its future Quoc and Pstack agents, the user can invoke `$setup-quoc-mode [budget|cheap|heavy|custom]`; it does not change the active parent model.
 - Before the plan → **production-gaps**.
 - Internal Jira or wiki requests on WSL → **atlassian-pal**.
 - Choosing a design, library, or method, or building what other projects already do → **code-literature-review**.

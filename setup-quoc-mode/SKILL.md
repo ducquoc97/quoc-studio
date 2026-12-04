@@ -1,0 +1,18 @@
+---
+name: setup-quoc-mode
+description: Set the model mode for this conversation. Omitting the mode selects budget.
+disable-model-invocation: true
+---
+
+# Set this conversation's Quoc mode
+
+Read `../quoc-mode/models.md` and use it as the single source for role models.
+
+1. Resolve the requested mode as `budget`, `cheap`, `heavy`, or `custom`. With no argument, select `budget` without asking. For an unsupported value, report the supported modes and leave the current selection unchanged.
+2. Set the selected mode for this conversation only. Do not rewrite shared settings or change another session. A later explicit mode replaces the current one for future agent launches. Existing agents keep their assigned models. A new conversation starts in `budget` unless the user selects another mode there.
+3. For every Quoc or Pstack agent started after this setup, resolve its role through `models.md` and include the model and effort in its kickoff. Carry the selected mode and resolved model and effort for every role into continuation summaries so they survive compaction, including the user's exact `custom` choices.
+4. Report the selected mode, its work/review/grade mapping, and the parent model and effort as exposed by the harness. If the parent is Auto or either value is unknown, report that state without guessing. Use the selected mode's work row as the parent recommendation, label it as a recommendation, and give the harness control to switch it. Never claim this skill changed the active parent.
+
+## Output
+
+Report the selected mode, that it applies to this conversation's future agents, and the observed or unknown parent model and effort. If the mode is `custom` and required role choices are missing, ask only for those choices.
