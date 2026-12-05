@@ -43,10 +43,11 @@ New agents and idle gaps start cold:
 
 - Optional release workflow optimization: ci-release.
 - Performance: hot paths, builds, CI, APIs, pages, UI actions, models: optimize-performance.
-- Flow: a code, architecture, or flow change goes to flow-diagram.
-- UI: anything a user sees goes to ui.
+- Security: auth, permissions, input, secrets, deps, CI → security-check.
+- Flow: code, architecture, or flow changes: flow-diagram.
+- UI: anything a user sees: ui.
 - Copy: UI text and reports follow ui/copy.md, including its Check.
-- New skill: adding or changing a skill goes to quoc-skill-creator.
+- New skill: adding or changing one: quoc-skill-creator.
 
 ## Terms
 

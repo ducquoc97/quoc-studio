@@ -31,7 +31,7 @@ List only the passes that apply to the change. Do not write n/a for the others. 
 1. **Design**: split overloaded files and modules, keep features easy to add, change, and remove. Use a library instead of handwritten code. Delete tests and scripts that no longer guard anything.
 2. **Correctness**: bugs, edge cases, and best practices. Use `implicit-state` on changed functions when behavior depends on order, timing, or environment.
 3. **Probe and real test**: run the changed artifact with `probe-issue` for anything that runs. The real test covers this; do not run the same check twice. Use `optimize-performance` when the change claims a gain.
-4. **Security**: run the `security-review` agent when the change touches access, secrets, or untrusted input.
+4. **Security**: use `security-check` for auth, permissions, external input, secrets, dependencies, CI, or agents; run the `security-review` agent when the change touches access, secrets, or untrusted input.
 5. **Regression**: when a problem survived two fix attempts, add a test for it and report the problem and the test.
 
 ## Review rounds
