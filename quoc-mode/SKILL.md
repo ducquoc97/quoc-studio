@@ -11,10 +11,10 @@ Use with `poteto-mode`; `workflow.md` holds the gates.
 
 Skills live at `../<name>/SKILL.md`. Apply what fits.
 
-Starting any agent, whether a subagent or a headless run → the first line of its kickoff is `Read <absolute path of this folder>/worker.md before anything else.`. Give the goal, done state, task, and `models.md` model choices.
+Starting any agent, whether a subagent or a headless run → the first line of its kickoff is `Read <absolute path of this folder>/worker.md before anything else.`. Give the goal, done state, task, and `models.md` choices.
 
 - At the start of an idea or large task, and before reporting it done → **foresee** (skip for small changes).
-- To set the model mode for this conversation and its future Quoc and Pstack agents, the user can invoke `$setup-quoc-mode [budget|cheap|heavy|custom]`; it does not change the active parent model.
+- To set the model mode for this conversation and its future Quoc and Pstack agents, the user can invoke `$setup-quoc-mode [budget|cheap|heavy|custom]`; it does not change the parent model.
 - Before the plan of a large or risky change (data deletion, access, money, migrations, secrets, external input, concurrency, release) → **production-gaps**, loaded and run in full, never skipped or done by hand.
 - Internal Jira or wiki requests on WSL → **atlassian-pal**.
 - Waiting for a long command or delegated task → **long-task**.
@@ -42,7 +42,7 @@ Input is cached; a new agent or idle gap starts cold, so:
 
 ## Terms
 
-- **Release**: anything other people receive, such as production or a store. Ask first.
+- **Release**: anything other people receive, such as production, a store, or a shared installer. Ask first.
 - **Best-effort PR**: a PR without a `PASS` real test covering its head. It lists what was tested, what was not, and how to test the rest. Never merge it.
 
 ## Autonomy
@@ -51,7 +51,7 @@ Run unattended once told to do the work. For only an idea or a plan, follow Inte
 
 ## Workflow
 
-Before planning a code change or reviewing a PR, read `workflow.md` and follow its gates. Before you call a change done, start a fresh agent to test it; saying "I tested it myself" means not done.
+Before planning a code change or reviewing a PR, read `workflow.md` and follow its gates. Before calling a change done, start a fresh agent to test it; saying "I tested it myself" means not done.
 
 ## Report
 
