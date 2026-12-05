@@ -7,13 +7,13 @@ description: Profile each step of a program, then speed up the slowest step as f
 
 Measure first, change one thing at a time, protect correctness. Rules and report: `details.md`. Area targets: `areas.md`.
 
-Only verifying an existing claim? Run steps 1 and 2 on its supplied setup and reference, then compare its candidate and reference as in `details.md`. Confirm each ran; report claim, gain, and gate without changing either.
+Verifying an existing claim? Run steps 1 and 2 on its supplied setup and reference, then compare its candidate and reference as in `details.md`. Confirm each ran; report claim, gain, and gate without changing either.
 
 ## Steps
 
 1. **Pick dimensions**: time, memory, size, cost, result quality, scaling. Pick the primary metric and direction; set guard limits for other applicable dimensions. Mark unaffected ones `n/a: <reason>`. Ask about unknown hardware, workload, or budget.
-2. **Freeze the test**: workload, inputs, seeds, hardware, metrics, guard limits, correctness gate, setup and output work. Include cold and warm runs and p95 and p99 where applicable; otherwise mark `n/a: <reason>`. Confirm correctness before optimizing; measure a repeatable baseline that passes the gate.
-3. **Check runtime and profile**: run the runtime check in `details.md`, then profile every step. Rank by impact; show shares only for additive metrics.
+2. **Freeze the test**: workload, inputs, seeds, hardware, metrics, guard limits, correctness gate, setup and output work. Include cold and warm runs and latency p95 and p99 where applicable; otherwise mark `n/a: <reason>`. Confirm correctness before optimizing; measure a repeatable baseline that passes the gate.
+3. **Profile and check runtime**: profile every original step, then run the runtime check (`details.md`). Reprofile after a runtime change. Rank by impact; show shares only for additive metrics.
 4. **Loop on the highest-impact step** not at its stop point:
    1. One hypothesis, one change.
    2. Rebuild and confirm the changed code ran.
