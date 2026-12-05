@@ -18,7 +18,7 @@ A skill is a general framework: steps that fit any area, with the area-specific 
    - **Run cost.** No benchmark runs. Cut duplicated rules, restating examples, and steps that never change the result.
 
    Done when both word counts and the line count are within budget and the body names its output shape.
-6. **Ship it** under `quoc-mode`. Brief the reviewer to stay read-only and answer in at most 250 words. Write the description and body word counts in the PR. Done when the review and `real-test` pass and the PR shows them.
+6. **Ship it** under `quoc-mode`, with the tester, reviewer, and grader in `cheap` mode (`../quoc-mode/models.md`) whatever the conversation mode, unless the user names another mode for this task. Brief the reviewer to stay read-only and answer in at most 250 words. Write the description and body word counts in the PR. Done when the review and `real-test` pass and the PR shows them.
 
 ## Report
 
