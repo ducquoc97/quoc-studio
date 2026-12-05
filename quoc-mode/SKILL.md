@@ -9,7 +9,7 @@ Use with `poteto-mode`; `workflow.md` has the gates.
 
 ## Skills this one calls
 
-Skills: `../<name>/SKILL.md`. Apply what fits.
+Skills: `../<name>/SKILL.md`.
 
 Starting any agent (subagent or headless) → its kickoff's first line is `Read <absolute path of this folder>/worker.md before anything else.`, then goal, done state, task, and `models.md` choices.
 
@@ -20,7 +20,8 @@ Starting any agent (subagent or headless) → its kickoff's first line is `Read 
 - Waiting on a long command or delegated task → **long-task**.
 - A speed, latency, throughput, memory, or cost task, or a claimed gain → **optimize-performance**.
 - Slow builds, installs, tests, or cold starts across worktrees → **build-speed**.
-- Choosing a design, library, or method, or building what others already do → **code-literature-review**.
+- Choosing a library or method, or building what others already do → **code-literature-review**.
+- Choosing a runtime, model, or design, or a platform bug with several fixes → **decision-gate**.
 - Handing work to another agent → **delegate**.
 - Moving work across harnesses → **harness-handoff**.
 - A change to something that runs, before merge → **probe-issue**.
@@ -40,9 +41,8 @@ New agents and idle gaps start cold:
 
 ## Lenses
 
-- Performance: hot paths, builds, CI, APIs, pages, UI actions, models: optimize-performance.
 - Optional release workflow optimization: ci-release.
-- Security: changes to input, access, secrets, or money go to production-gaps.
+- Performance: hot paths, builds, CI, APIs, pages, UI actions, models: optimize-performance.
 - Flow: a code, architecture, or flow change goes to flow-diagram.
 - UI: anything a user sees goes to ui.
 - Copy: UI text and reports follow ui/copy.md, including its Check.
