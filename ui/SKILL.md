@@ -27,6 +27,7 @@ On every screen you touch, fix each `rules.md` violation without asking, even wh
    Keyboard: <screens tabbed through>, focus order ok | <problem>
    Backend: <each action triggered>: <real result seen>
    Measure: findings before <count by kind>, after <count by kind>
+   Flicker: <transitions recorded>: <frames flagged> | none
    Skeleton: <each skeleton compared, boxes match | n/a>
    Screenshots: <PR body links, before and after | n/a>
    Fixed: <each rule violation fixed>

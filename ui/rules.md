@@ -15,8 +15,8 @@ Read each touched screen against each line. Lines with a measurable limit are te
 - Icons and text align by eye (optical alignment), not only by coordinates. An intended optical offset of 1 to 2px is kept with a written reason.
 - Nested corners: inner radius = max(0, outer radius minus padding).
 - Digits that change use tabular (equal-width) numerals, so columns do not jitter.
-- Long text ellipsizes and never breaks the frame. The full text shows on hover and on keyboard focus (in a TUI, in a status line). Adding that tooltip is polish.
-- Content sits in a centered column with a readable maximum width and even whitespace around it. It never stretches edge to edge on a wide window.
+- Long text ellipsizes and never breaks the frame. The full text shows on hover where there is a pointer, on keyboard focus, and on long press on touch (in a TUI, in a status line). Adding that tooltip is polish.
+- Content sits in a centered column with a readable maximum width and even whitespace around it. For reading and form content it never stretches edge to edge on a wide window; tables, editors, canvases, multi-pane layouts, mobile, and TUIs follow their platform.
 - Spacing follows hierarchy: the gap between groups is larger than the gap between rows, which is larger than the gap inside a row.
 - Related items share a card or section. In each row, the label (with an optional short muted hint) sits on one side and its control on the other, so labels form one edge and controls form another.
 - Rows of one kind share one height and padding, and controls of one kind share one width.
@@ -35,8 +35,8 @@ Read each touched screen against each line. Lines with a measurable limit are te
 **Accessibility** (WCAG 2.2 AA)
 
 - Focus, active, and disabled states, and hover where the platform has a pointer, exist for every control, in the same style across controls.
-- Text contrast is at least 4.5:1. Large text (24px, or 18.5px bold), icons, and control borders are at least 3:1.
-- Every action works by keyboard. Focus order follows visual order, and the focus ring is always visible.
+- Text contrast is at least 4.5:1. Large text (24px, or 18.66px bold), icons, and control borders are at least 3:1.
+- Every action works by keyboard. Focus order follows visual order, and the focus ring is always visible when focus came from the keyboard.
 - Every input has a visible label tied to it. Icon-only buttons have an accessible name.
 
 **Platform**
