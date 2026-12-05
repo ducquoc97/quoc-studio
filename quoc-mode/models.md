@@ -1,6 +1,6 @@
 # Model modes
 
-Resolve mode in this order: the latest valid user selection in this conversation, the inherited mode in the kickoff, then `budget` when Quoc mode is active. Skill work resolves to `cheap` unless the user names a mode. Do not ask when no mode is specified. Keep inherited `custom` role choices; ask only for missing ones. Put the mode and the resolved model and effort for every role in each kickoff, so agents continue without history.
+Exception, applied first: the tester, reviewer, and grader of a change under `home/.agents/skills` use `cheap`, over the conversation and kickoff modes, unless the user names a mode for that skill task. Otherwise resolve mode in this order: the latest valid user selection in this conversation, the inherited mode in the kickoff, then `budget` when Quoc mode is active. Do not ask when no mode is specified. Keep inherited `custom` role choices; ask only for missing ones. Put the mode and the resolved model and effort for every role in each kickoff, so agents continue without history.
 
 A mode change mid-task applies to agents started afterward; running agents keep their model. In Codex this table configures child agents only; use `/model <model> --reasoning=<level>` to change the current chat.
 
