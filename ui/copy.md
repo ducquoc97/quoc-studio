@@ -1,6 +1,6 @@
 # Copy
 
-Use for UI text or a report in Vietnamese or English. It builds on the global "plain technical language" rule in `AGENTS.md` and does not repeat it. It covers word choice and tone only; length and structure follow `AGENTS.md` and `worker.md`.
+Use for UI text or a report in Vietnamese or English. It builds on the global "plain technical language" rule in `AGENTS.md` and does not repeat it. It covers word choice and tone only; length and structure follow `AGENTS.md` and, when quoc-mode is active, `../quoc-mode/worker.md`.
 
 ## Both languages
 
@@ -27,4 +27,4 @@ Goal: natural, premium Vietnamese, not machine translation.
 
 ## Check
 
-Before you commit UI text or send a report, reread every string against "Both languages" and fix it. Check each Vietnamese string against the Vietnamese section too. English strings are checked only against "Both languages". Search the user-visible Vietnamese strings, not code, for "Vui lòng", "Quý khách", "tiến hành", "!", and any VND amount without ₫. The `real-test` grader, or the single verifier for a small change, checks 10 UI strings (or all if fewer), split about evenly across the languages the change uses. The author puts "sample strings against ui/copy.md" in its kickoff. For a report, the reviewer checks it.
+Before you commit UI text or send a report, reread every string against "Both languages" and fix it. Check each Vietnamese string against the Vietnamese section too. English strings are checked only against "Both languages". Search all user-visible strings, not code, for "!". Search the Vietnamese ones for "Vui lòng", "Quý khách", "tiến hành", and any VND amount without ₫. The `real-test` grader, or the single verifier for a small change, checks 10 UI strings (or all if fewer), split about evenly across the languages the change uses. The author puts "sample 10 strings against ~/.agents/skills/ui/copy.md" in that agent's kickoff. For a report, the reviewer checks it.
