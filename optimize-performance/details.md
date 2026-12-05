@@ -18,7 +18,7 @@ After profiling the gate-passing original baseline, after runtime selection, and
 
 ## Profiling
 
-Before runtime selection, write a table of each original step and its measured primary metric. For additive metrics, include each step’s share of the measured end-to-end total; omit shares for non-additive metrics. Profiling is done when the table is written. Reprofile the selected runtime if it changes.
+Before runtime selection, measure each original step with a profiler, timers, or metric-appropriate instrumentation; write a table of each step and its measured primary metric. For additive metrics, include each step’s share of the measured end-to-end total; omit shares for non-additive metrics. For non-additive metrics, measure each step’s effect on the end-to-end metric, such as with a trace or controlled single-step comparison on the frozen workload, and rank by that effect. If attribution cannot be isolated, record it as unmeasured and do not rank it as proven. Profiling is done when the table is written. Reprofile the selected runtime if it changes.
 
 ## Runtime check (after original profiling, before tuning)
 
@@ -26,7 +26,7 @@ Compare each candidate runtime, engine, model, or setting against the same curre
 
 ## Baselines
 
-Keep the original baseline profile, measurements, and outputs for the final before-and-after report and correctness gate. After selecting a runtime or keeping a change, compare subsequent candidates against that last accepted version. Keep the original inputs, output tolerance, and guard limits frozen to prevent drift.
+Keep the original baseline profile, measurements, and outputs for the final before-and-after report and correctness gate. Resolve relative guard limits against the original baseline at freeze and keep those thresholds fixed. After selecting a runtime or keeping a change, compare subsequent candidates against that last accepted version. Keep the original inputs, output tolerance, and guard limits frozen to prevent drift.
 
 ## Changes that would alter results
 
