@@ -13,18 +13,19 @@ For every screen in the inventory, trigger every state for real: default, loadin
 Run the checks in a script and read only its text summary.
 
 - **Measure**: read sizes and positions from the rendered UI, not from screenshots or CSS: element boxes and computed styles on the web, the UI tree on native, and character columns in a TUI. Check a small and a large window, plus each theme. In a TUI the unit is one character cell: buttons in one row must match in size, stacked items whose left edges differ by exactly 1 cell are a finding, the scale is 1 cell, radius does not apply, a visible label serves as the accessible name, and contrast is measured against a named default palette. Each item below is a finding to fix, or to keep with a written reason:
-  - content clipped by its box (except single-line ellipsized text, which the ellipsis item below checks, and a scroll region's content past the edge it scrolls toward, which the scroll item below checks), or sibling boxes that overlap (except scrolled content under a sticky header or footer at the edge it continues past, which the scroll item below checks)
-  - buttons in one row whose width or height differ by more than 1px
+  - content clipped by its box (except single-line ellipsized text, which the ellipsis item below checks, and a scroll region's content past the edge it scrolls toward, which the scroll item below checks), or sibling boxes that overlap (except a tooltip, menu, or dialog shown above the content, and scrolled content under a sticky header or footer at the edge it continues past, which the scroll item below checks)
+  - buttons in one group whose width or height differ by more than 1px
   - stacked items whose left edges differ by 1 to 6px, unless a written optical offset of 1 to 2px
   - gaps up to 64px that are off the spacing scale, or neighboring gaps that differ by more than 0 but less than one scale step
   - text contrast below 4.5:1, or below 3:1 for large text, icons, and control borders (disabled controls and decorative content exempt)
   - inputs or buttons without an accessible name
-  - more than one solid primary-colored button per page or per region
+  - more than one solid primary-colored button per page, dialog, or region
   - at scroll top, any box cut at the top edge or hidden under a sticky header; at scroll bottom, the last component not ending fully inside the view with its padding, or hidden under a sticky footer
   - in each error and notice state, the message not in its defined place, an error not next to the field or action that caused it, or its box intersecting another element
   - a concentric nested box (fills its outer box's corner with uniform padding) whose inner radius differs from max(0, outer radius minus padding), or changing digits not in tabular numerals (`font-variant-numeric: tabular-nums` on the web, the platform's tabular-digit feature on native; a TUI's monospace font passes)
   - body text or a message cut by ellipsis, or single-line text cut by ellipsis whose full text does not show on hover (with a pointer), focus, or long press (touch); in a TUI, the status line
   - the same slots at different sizes or edges between the states of one screen at the same window size and theme (state parity)
+  - a collapsed section with fewer than 5 fields whose expanded height is under half the view
   - a control missing a focus, active, or disabled style, or a hover style where the platform has a pointer
 - **Skeleton**: for each loading skeleton, compare its layout boxes with the loaded UI's. The frame and slot boxes, their edges, spacing, and radii must match, and the swap must shift nothing (zero layout shift). Text and row boxes inside a slot may differ in width and count. Any other difference is a finding.
 - **Keyboard**: press Tab through the screen (on macOS, first turn on Keyboard navigation; on mobile, attach a hardware keyboard to the emulator; on iOS, also turn on Full Keyboard Access). Every control is reached in visual order with a visible focus ring, and Enter or Space activates it.
