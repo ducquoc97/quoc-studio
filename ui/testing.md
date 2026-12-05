@@ -12,7 +12,7 @@ For every screen in the inventory, trigger every state for real: default, loadin
 
 Run the checks in a script and read only its text summary.
 
-- **Measure**: read sizes and positions from the rendered UI, not from screenshots or CSS: element boxes and computed styles on the web, the UI tree on native, and character columns in a TUI. Check a small and a large window, plus each theme. In a TUI the unit is one character cell: any difference is a finding, the scale is 1 cell, radius does not apply, a visible label serves as the accessible name, and contrast is measured against a named default palette. Each item below is a finding to fix, or to keep with a written reason:
+- **Measure**: read sizes and positions from the rendered UI, not from screenshots or CSS: element boxes and computed styles on the web, the UI tree on native, and character columns in a TUI. Check a small and a large window, plus each theme. In a TUI the unit is one character cell: buttons in one row must match in size, stacked items whose left edges differ by exactly 1 cell are a finding, the scale is 1 cell, radius does not apply, a visible label serves as the accessible name, and contrast is measured against a named default palette. Each item below is a finding to fix, or to keep with a written reason:
   - content clipped by its box, or sibling boxes that overlap
   - buttons in one row whose width or height differ by more than 1px
   - stacked items whose left edges differ by 1 to 6px, unless a written optical offset of 1 to 2px
@@ -26,7 +26,7 @@ Run the checks in a script and read only its text summary.
   - text whose box is cut by ellipsis whose full text does not show on hover (with a pointer), focus, or long press (touch); in a TUI, the status line
   - the same slots at different sizes or edges between the states of one screen (state parity)
   - a control missing a focus, active, or disabled style, or a hover style where the platform has a pointer
-- **Skeleton**: for each loading skeleton, compare its layout boxes with the loaded UI's. Every box's position and size must match, and the swap must shift nothing (zero layout shift). Any difference is a finding.
+- **Skeleton**: for each loading skeleton, compare its layout boxes with the loaded UI's. The frame and slot boxes, their edges, spacing, and radii must match, and the swap must shift nothing (zero layout shift). Text and row boxes inside a slot may differ in width and count. Any other difference is a finding.
 - **Keyboard**: press Tab through the screen (on macOS, first turn on Keyboard navigation; on mobile, attach a hardware keyboard to the emulator). Every control is reached in visual order with a visible focus ring, and Enter or Space activates it.
 - **Errors**: record console errors and page errors, and the app's own log.
 - **Flicker**: record load and each transition with CDP `Page.startScreencast`. It sends a timestamped frame only when the screen changes. A frame that stays on screen for less than 200ms before a visible change is flicker, unless it is the declared pressed, loading, or progress state or part of a declared animation. Where CDP is unavailable, use a 60 fps screen recording (`screencapture -v`, `adb shell screenrecord`, `xcrun simctl io recordVideo`, `ffmpeg x11grab`; `asciinema rec` for a TUI). Do not use repeated `screenshot()` calls, because they capture only about 8 frames per second and miss short flashes.
