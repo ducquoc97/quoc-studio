@@ -5,15 +5,15 @@ description: Use when builds, installs, or cold starts are slow across git workt
 
 # Build speed across worktrees
 
-Each worktree is a fresh checkout, so it repeats work that one shared copy could do. Find the repeats, share them safely, and prove the gain.
+Find repeated work across fresh worktrees, share it safely, and prove the gain.
 
 ## Steps
 
-1. **Baseline.** Time a cold build (empty caches, new worktree) and a warm build (second run, no change) with `/usr/bin/time -v` or the tool's own timing. Run each 3 times and keep the median. Use `../optimize-performance/SKILL.md` for the method. Done when a table shows cold and warm seconds and disk used per worktree.
+1. **Baseline.** Time the first build in a new worktree with the existing shared caches, then a second build without changes, using `/usr/bin/time -v` or the tool's timing. Run 3 trials with fresh worktrees and the same initial shared-cache state; keep the median. Preserve or restore that state between trials without disrupting other users. Measure a globally cold build with empty caches separately if needed. Use `../optimize-performance/SKILL.md` for the method. Done when a table shows first and warm build seconds, local disk per worktree, and shared disk counted once.
 2. **Find duplicates.** For one worktree, list size by directory (`du -sh * .[!.]* | sort -h`), then classify each large item as build output, dependency store, environment, or data. Done when each large item has a class and a size.
 3. **Share per class.** Pick the row below. Prefer a cache keyed by content (safe to share) over a shared output directory (unsafe if two builds run at once). Done when each large item is shared, or has a stated reason it cannot be.
 4. **Guard against corruption.** Never let two worktrees write the same mutable path at once. Share read-only or content-addressed stores; give each worktree its own output unless the tool locks. Use hardlinks or reflinks only on one filesystem, and never edit a linked file in place. Done when two parallel builds in two worktrees both pass.
-5. **Remeasure.** Repeat step 1 on a new worktree. Done when the table shows before and after for cold, warm, and disk, and the tests still pass.
+5. **Remeasure.** Repeat step 1, restoring a consistent cache state for each trial. Populate new shared caches as before a typical new worktree, and report the before and after cache states. Compare equal numbers of worktrees, counting local and shared storage together when claiming total disk savings. Account for hardlinks and reflinks when measuring physical disk use. Done when the table shows before and after for first build, warm build, local disk, shared disk, and total disk, and the tests still pass.
 
 ## Toolchain rows
 
@@ -26,8 +26,8 @@ Each worktree is a fresh checkout, so it repeats work that one shared copy could
 | Go | build and module cache | default `GOCACHE` and `GOMODCACHE` are already shared | Safe by design; check they are not set per worktree |
 | Nix | `/nix/store` | already shared; use a binary cache | Per-worktree `result` links only |
 | Data, models | large downloads | symlink to one read-only copy, or reflink copy | Writers must copy first; symlink only read-only data |
-| Env files | `.env`, secrets | symlink to one file or generate per worktree | Never commit; keep ports unique per worktree |
+| Env files | `.env`, secrets | read-only shared inputs and generated local files or overrides | Never commit secrets; keep writable files and ports per worktree |
 
 ## Output
 
-Report a table of cold, warm, and disk before and after, the shared items, and the parallel-build check, in a few lines.
+Report a table of first and warm build times, local and shared disk, and total disk before and after. State the initial cache conditions, shared items, worktree count, and parallel-build check.

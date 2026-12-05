@@ -11,7 +11,7 @@ Use with `poteto-mode`; `workflow.md` holds the gates.
 
 Skills live at `../<name>/SKILL.md`. Apply what fits.
 
-Starting any agent, whether a subagent or a headless run → the first line of its kickoff is `Read <absolute path of this folder>/worker.md before anything else.`. Give the goal, done state, task, and `models.md` choices.
+Starting any agent → begin its kickoff with `Read <absolute path of this folder>/worker.md before anything else.`. Give the goal, done state, task, and `models.md` choices.
 
 - At the start of an idea or large task, and before reporting it done → **foresee** (skip for small changes).
 - To set the model mode for this conversation and its future Quoc and Pstack agents, the user can invoke `$setup-quoc-mode [budget|cheap|heavy|custom]`; it does not change the parent model.
@@ -24,6 +24,7 @@ Starting any agent, whether a subagent or a headless run → the first line of i
 - A change to something that runs, before merge → **probe-issue**.
 - Reviewing code whose behavior depends on order, timing, or environment → **implicit-state**.
 - A speed, latency, throughput, memory, or cost task, or a claimed gain → **optimize-performance**.
+- Slow builds or installs across worktrees → **build-speed**.
 - Before calling any change done, PR or not, and before opening or merging a PR → **real-test**: a risky change gets a tester and a separate grader.
 - Any change a user can see → **ui**.
 - A code, architecture, or flow change → **flow-diagram**.
