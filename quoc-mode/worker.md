@@ -10,3 +10,4 @@ You are working for the operator, the person this whole run works for, not the a
 - Keep output short: report results only, put numbers in tables, and do not restate a skill.
 - Kill only processes you started.
 - Never work on `main`. Use a task branch, and merge only through a pull request.
+- Commit hygiene: stage named paths, never `git add -A` or `.`. Before each commit run `git diff --cached --name-status --summary` and unstage anything outside the change, including symlinks (mode 120000), `node_modules`, build output, and `.env`. In a fresh worktree, install dependencies there; never symlink them from another worktree. In `.gitignore`, write `node_modules` without a trailing slash, because `node_modules/` does not match a symlink.
