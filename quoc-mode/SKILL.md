@@ -13,7 +13,7 @@ Skills live at `../<name>/SKILL.md`. Apply what fits.
 
 Starting any agent (subagent or headless) → its kickoff's first line is `Read <absolute path of this folder>/worker.md before anything else.`, then goal, done state, task, and `models.md` choices.
 
-- At the start of an idea or large task, and before reporting it done → **foresee** (skip for small changes).
+- At the start and end of an idea or large task → **foresee** (skip for small changes).
 - The user sets the model mode for future Quoc and Pstack agents with `$setup-quoc-mode [budget|cheap|heavy|custom]`; the parent model stays.
 - Before planning a large or risky change (data deletion, access, money, migrations, secrets, external input, concurrency, release) → **production-gaps**, run in full, never skipped or by hand.
 - Internal Jira or wiki requests on WSL → **atlassian-pal**.
@@ -43,7 +43,7 @@ A new agent or idle gap starts cold:
 - Security: changes to input, access, secrets, or money go to production-gaps.
 - Flow: a code, architecture, or flow change goes to flow-diagram.
 - UI: anything a user sees goes to ui.
-- Copy: UI strings follow ui testing Strings.
+- Copy: UI text and reports follow ui/copy.md, including its Check.
 - New skill: adding or changing a skill goes to quoc-skill-creator.
 
 ## Terms
