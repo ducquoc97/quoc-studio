@@ -13,30 +13,30 @@ Skills: `../<name>/SKILL.md`. Apply what fits.
 
 Starting any agent (subagent or headless) → its kickoff's first line is `Read <absolute path of this folder>/worker.md before anything else.`, then goal, done state, task, and `models.md` choices.
 
-- At the start and end of ideas or large tasks → **foresee** (skip for small changes).
-- The user sets the model mode for future Quoc and Pstack agents with `$setup-quoc-mode [budget|cheap|heavy|custom]`; the parent model stays.
+- At the start and end of an idea or large task → **foresee** (skip for small changes).
+- The user sets future Quoc and Pstack agent mode with `$setup-quoc-mode [budget|cheap|heavy|custom]`; the parent model stays.
 - Before planning a large or risky change (data deletion, access, money, migrations, secrets, external input, concurrency, release) → **production-gaps**, run in full, never skipped or by hand.
 - Internal Jira or wiki requests on WSL → **atlassian-pal**.
-- Long commands or delegated tasks → **long-task**.
+- Waiting on a long command or delegated task → **long-task**.
 - A speed, latency, throughput, memory, or cost task, or a claimed gain → **optimize-performance**.
 - Slow builds, installs, tests, or cold starts across worktrees → **build-speed**.
 - Choosing a design, library, or method, or building what others already do → **code-literature-review**.
 - Handing work to another agent → **delegate**.
 - Moving work across harnesses → **harness-handoff**.
-- Before merging a change to something that runs → **probe-issue**.
+- A change to something that runs, before merge → **probe-issue**.
 - Code whose behavior depends on order, timing, or environment → **implicit-state**.
-- Before calling any change done, PR or not, and before opening or merging a PR → **real-test**: a risky change gets a tester and a separate grader.
+- Before calling any change done, and before opening or merging a PR → **real-test**: a risky change gets a tester and a separate grader.
 - A fix compensating for a known cause, a change to frozen behavior, a second mechanism for one item, or a second bug in your new code → **escalate**.
-- A `.bare` repo → **bare-repo-worktree**.
+- A repo with a `.bare` directory → **bare-repo-worktree**.
 - Task start (look up fixes), and before every PR's real test (it records only after 3 or more failed attempts) → **session-retro**.
 
 ## Cache
 
-A new agent or idle gap starts cold:
+New agents and idle gaps start cold:
 
 - Kickoff: fixed text first (`worker.md` line, mode, model), task last, no timestamps or SHAs.
 - Keep one model and effort per role per task, except escalation, the `models.md` skill exception, or a new user mode; the parent never switches model mid-task.
-- Prefer one agent for the pipeline; reviewer and grader stay fresh, the author never grades.
+- Prefer one pipeline agent; reviewer and grader stay fresh, the author never grades.
 
 ## Lenses
 
