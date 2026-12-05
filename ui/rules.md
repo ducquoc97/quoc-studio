@@ -47,6 +47,7 @@ Every line is checkable. Read each touched screen against each line.
 
 - Reserve space for content that loads: a fixed frame, and placeholders at the final size.
 - A loading skeleton matches the loaded UI: same frame, slot sizes, alignment edges, spacing, and radii, so the swap changes content only and nothing moves (zero layout shift). Compare the two layout boxes in the Skeleton check of `testing.md`.
+- State parity: every state of a screen (loading, empty, error, loaded) fills the same slots with the same sizes and alignment edges.
 - A failed or offline dependency leaves the frame intact and shows an inline message in its slot. Never use optimistic UI: show a state only after the real backend result.
 - Show a window or view only after its first real frame is ready.
 - A transition changes content inside a stable frame. Each frame the user sees is either the old state or the new one.
