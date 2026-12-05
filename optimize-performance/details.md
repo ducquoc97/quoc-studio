@@ -8,13 +8,13 @@
 - **Dimension**: what you measure and optimize, such as time, memory, or cost.
 - **Stop point** for a step: no untried idea remains, 3 changes in a row failed the keep rule or were reverted, or the next idea is both **complex** and **small**. Complex means a new dependency, an architecture change, unsafe code, or a clear loss of readability. Small means the next idea is expected to save less than 5% of the end-to-end metric. A user's own limits replace these defaults.
 
-## Loop rules
+## Acceptance rule
 
-Use the primary dimension to rank steps and judge gains. Set and check tolerances for each other applicable dimension so a gain does not hide a regression. Try cheap and simple ideas first. Compare on the same inputs, resource limits, and host. Keep a change only if the median gain beats the baseline spread. Record why each reverted change failed. Step 2 is done when the baseline repeats and the gate passes on it.
+On the same inputs, resource limits, and host, accept a candidate only if the correctness gate passes, the median improvement in the primary metric beats baseline spread, all guard limits pass, and applicable p95 and p99 do not worsen. Mark inapplicable tails `n/a: <reason>`. Try cheap and simple ideas first. Record why each rejected change failed.
 
-## Runtime check (after step 2, before step 3)
+## Runtime check (after step 2, before profiling or tuning)
 
-Compare candidate runtimes, engines, models, or settings on the frozen workload and pick the fastest that passes the correctness gate. Tuning a slow runtime gains little. Done when the choice and its numbers are recorded.
+Compare candidate runtimes, engines, models, or settings on the frozen workload using the acceptance rule. Select the best passing candidate by the primary metric and direction; retain the baseline if none passes. Record the choice and measurements.
 
 ## Changes that would alter results
 
