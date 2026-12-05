@@ -42,7 +42,7 @@ New agents and idle gaps start cold:
 ## Lenses
 
 - Optional release workflow optimization: ci-release.
-- Security: changes to input, access, secrets, or money go to production-gaps.
+- Performance: hot paths, builds, CI, APIs, pages, UI actions, models: optimize-performance.
 - Flow: a code, architecture, or flow change goes to flow-diagram.
 - UI: anything a user sees goes to ui.
 - Copy: UI text and reports follow ui/copy.md, including its Check.
