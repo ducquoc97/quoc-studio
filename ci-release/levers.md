@@ -10,4 +10,3 @@
 | Timeouts | `timeout-minutes` on every job, about 2 times the median | A hung job otherwise bills for hours |
 | Shallow checkout | `fetch-depth: 1` unless the build reads history | Version tools often read tags |
 | Pin actions | By commit SHA, with least-privilege `permissions` | Unpinned actions can change under you |
-
