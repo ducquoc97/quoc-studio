@@ -10,7 +10,7 @@
 
 ## Comparison and acceptance
 
-For runtime selection, tuning, and claim checks, compare at least 5 interleaved runs each of the reference and candidate on the same inputs, resource limits, and host. Confirm each ran; for claim checks, use existing artifacts or isolated scratch builds and do not change the candidate or runtime in use. Report whether the gate, gain, guards, and tails pass without changing either version. Accept a candidate only if the correctness gate passes, the median improvement in the primary metric beats baseline spread, all guard limits pass, and applicable p95 and p99 do not worsen. Mark inapplicable tails `n/a: <reason>`. Try cheap and simple ideas first. Record why each rejected change failed.
+Record the average where applicable, alongside the median and tails. For runtime selection, tuning, and claim checks, compare at least 5 interleaved runs each of the reference and candidate on the same inputs, resource limits, and host. Confirm each ran; for claim checks, use existing artifacts or isolated scratch builds and do not change the candidate or runtime in use. Report whether the gate, gain, guards, and tails pass without changing either version. Accept a candidate only if the correctness gate passes, the median improvement in the primary metric beats baseline spread, all guard limits pass, and applicable p95 and p99 do not worsen. Mark inapplicable tails `n/a: <reason>`. Try cheap and simple ideas first. Record why each rejected change failed.
 
 ## Runtime check (after step 2, before profiling or tuning)
 

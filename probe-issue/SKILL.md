@@ -12,14 +12,14 @@ Passing tests do not rule out slow starts, leaks, broken old inputs, or a wrong 
 - **Artifact**: the thing the user runs or reads, such as an app, service, CLI, model, library, or document.
 - **Baseline**: the same artifact on the base branch, the last known good version, or the written spec.
 - **Probe**: one controlled run that observes one property of the artifact.
-- **Baseline for a new artifact**: the written spec or the user's limits. With neither, record absolute values as `n/a: no baseline`.
+- **Baseline for a new artifact**: the written spec or the user's limits. With neither, record measured values and mark the baseline `n/a: no baseline`.
 - **Anomaly**: a probe result outside the tolerance in the table, a new error or warning, or a visible difference from the baseline that the change did not intend.
 
 ## Steps
 
-1. **Fix the artifact and the baseline.** Exercise both the way the user does (run, call, render, apply, or evaluate) with the same inputs and settings. Keep the host the same, except for Compatibility. A change that cannot affect anything the user runs or reads, such as a code comment, needs no probe; say why in one line. Done when both can be exercised.
-2. **Pick probes.** From the table below, choose only the areas the change can affect, and list them before running. Do not list the others. Done when the list is written.
-3. **Run each probe** on the baseline and on the changed artifact, once each, and 3 times only for a numeric property that matters to the change. Record both in a table. Done when every chosen probe has both results.
+1. **Fix the artifact and the baseline.** Exercise both the way the user does (run, call, render, apply, or evaluate) with the same inputs and settings. Keep the host the same, except for Compatibility. A change that cannot affect anything the user runs or reads, such as a code comment, needs no probe; say why in one line. Done when available artifacts can be exercised.
+2. **Pick probes.** List only affected areas from the table before running. Do not list the others. Done when listed.
+3. **Run each probe** on the changed artifact and any available baseline, once each, and 3 times only for a numeric property that matters to the change. Record results in a table. Done when every chosen probe has results.
 4. **Judge.** Mark an anomaly using the tolerance column. A user's own limit replaces it. Done when every probe has a verdict.
 5. **Hand off each anomaly** to the skill in the last column. Probe again after the fix. Done when each anomaly is fixed and probes clean, or is reported. An anomaly the change intends, or that cannot be fixed, goes in the report and is never hidden.
 6. **Report** with a table: probe, baseline, changed, verdict, and what was done.
