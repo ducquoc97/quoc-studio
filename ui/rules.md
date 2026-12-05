@@ -13,7 +13,7 @@ Read each touched screen against each line. Lines with a measurable limit are te
 
 - On a scrolling page, at scroll top nothing is cut or hidden under a sticky header at the top edge, and at scroll bottom the last component ends fully inside the view with its padding, not hidden under a sticky footer. Only the edge that content continues past may cut content.
 - Icons and text align by eye (optical alignment), not only by coordinates. An intended optical offset of 1 to 2px is kept with a written reason.
-- Nested corners: inner radius = max(0, outer radius minus padding).
+- Nested corners: where an inner box fills its outer box's corner with uniform padding (concentric corners), inner radius = max(0, outer radius minus padding).
 - Digits that change use tabular (equal-width) numerals, so columns do not jitter.
 - Long text ellipsizes and never breaks the frame. The full text shows on hover where there is a pointer, on keyboard focus, and on long press on touch (in a TUI, in a status line). Adding that tooltip is polish.
 - Content sits in a centered column with a readable maximum width and even whitespace around it. For reading and form content it never stretches edge to edge on a wide window; tables, editors, canvases, multi-pane layouts, mobile, and TUIs follow their platform.
@@ -35,7 +35,7 @@ Read each touched screen against each line. Lines with a measurable limit are te
 **Accessibility** (WCAG 2.2 AA)
 
 - Focus, active, and disabled states, and hover where the platform has a pointer, exist for every control, in the same style across controls.
-- Text contrast is at least 4.5:1; disabled controls and purely decorative text are exempt, as in WCAG 1.4.3. Large text (24px, or 18.66px bold), icons, and control borders are at least 3:1.
+- Text contrast is at least 4.5:1. Large text (24px, or 18.66px bold), icons, and control borders are at least 3:1. Disabled controls and purely decorative content are exempt from both limits, as in WCAG 1.4.3 and 1.4.11.
 - Every action works by keyboard. Focus order follows visual order, and the focus ring is always visible when focus came from the keyboard.
 - Every input has a visible label tied to it. Icon-only buttons have an accessible name.
 
@@ -47,7 +47,7 @@ Read each touched screen against each line. Lines with a measurable limit are te
 
 - Reserve space for content that loads: a fixed frame, and placeholders at the final size.
 - A loading skeleton matches the loaded UI: same frame, slot sizes, alignment edges, spacing, and radii, so the swap changes content only and nothing moves (zero layout shift). Compare the two layout boxes in the Skeleton check of `testing.md`.
-- State parity: every state of a screen (loading, empty, error, loaded) fills the same slots with the same sizes and alignment edges.
+- State parity: at the same window size and theme, every state of a screen (loading, empty, error, loaded) fills the same slots with the same sizes and alignment edges.
 - A failed or offline dependency leaves the frame intact and shows an inline message in its slot.
 - Never use optimistic UI: show a changed-data or success state only after the real backend result. Pressed, loading, and progress states are expected. Removing existing optimistic UI is a **Proposed** change.
 - Show a window or view only after its first real frame is ready.
