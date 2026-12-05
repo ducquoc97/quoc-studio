@@ -55,7 +55,7 @@ New agents and idle gaps start cold:
 
 ## Autonomy
 
-Run unattended once told to work. For only an idea or plan, follow Intent in `foresee`. Install missing tools and fix environments yourself. Stop before a release, deleted data, or a force-push to a shared branch. Exhaust authorized recovery before reporting blocked.
+Run unattended once told to work. For only an idea or plan, follow Intent in `foresee`. Install missing tools yourself. Stop before a release, deleted data, or a force-push to a shared branch. Exhaust authorized recovery before reporting blocked.
 
 ## Workflow
 
