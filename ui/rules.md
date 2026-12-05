@@ -11,7 +11,7 @@ Read each touched screen against each line. Lines with a measurable limit are te
 
 **Layout**
 
-- On a scrolling page, at scroll top nothing is cut or hidden under a sticky header at the top edge, and at scroll bottom the last component ends fully inside the view with its padding. Only the edge that content continues past may cut content.
+- On a scrolling page, at scroll top nothing is cut or hidden under a sticky header at the top edge, and at scroll bottom the last component ends fully inside the view with its padding, not hidden under a sticky footer. Only the edge that content continues past may cut content.
 - Icons and text align by eye (optical alignment), not only by coordinates. An intended optical offset of 1 to 2px is kept with a written reason.
 - Nested corners: inner radius = max(0, outer radius minus padding).
 - Digits that change use tabular (equal-width) numerals, so columns do not jitter.
@@ -34,7 +34,7 @@ Read each touched screen against each line. Lines with a measurable limit are te
 
 **Accessibility** (WCAG 2.2 AA)
 
-- Hover, focus, active, and disabled states exist for every control, in the same style across controls.
+- Focus, active, and disabled states, and hover where the platform has a pointer, exist for every control, in the same style across controls.
 - Text contrast is at least 4.5:1. Large text (24px, or 18.5px bold), icons, and control borders are at least 3:1.
 - Every action works by keyboard. Focus order follows visual order, and the focus ring is always visible.
 - Every input has a visible label tied to it. Icon-only buttons have an accessible name.

@@ -20,12 +20,12 @@ Run the checks in a script and read only its text summary.
   - text contrast below 4.5:1, or below 3:1 for large text, icons, and control borders
   - inputs or buttons without an accessible name
   - more than one solid primary-colored button per page or per region
-  - at scroll top, any box cut at the top edge or hidden under a sticky header; at scroll bottom, the last component not ending fully inside the view with its padding
+  - at scroll top, any box cut at the top edge or hidden under a sticky header; at scroll bottom, the last component not ending fully inside the view with its padding, or hidden under a sticky footer
   - in each error and notice state, the message not in its defined place next to what caused it, or its box intersecting another element
-  - a nested box whose inner radius differs from max(0, outer radius minus padding), or changing digits whose computed font-variant-numeric is not tabular-nums
+  - a nested box whose inner radius differs from max(0, outer radius minus padding), or changing digits not in tabular numerals (`font-variant-numeric: tabular-nums` on the web, the platform's tabular-digit feature on native; a TUI's monospace font passes)
   - text whose box is cut by ellipsis whose full text does not show on hover and focus (a tooltip, or the status line in a TUI)
   - the same slots at different sizes or edges between the states of one screen (state parity)
-  - a control missing a hover, focus, active, or disabled style
+  - a control missing a focus, active, or disabled style, or a hover style where the platform has a pointer
 - **Skeleton**: for each loading skeleton, compare its layout boxes with the loaded UI's. Every box's position and size must match, and the swap must shift nothing (zero layout shift). Any difference is a finding.
 - **Keyboard**: press Tab through the screen. Every control is reached in visual order with a visible focus ring, and Enter or Space activates it.
 - **Errors**: record console errors and page errors, and the app's own log.
@@ -42,7 +42,7 @@ Run the checks in a script and read only its text summary.
 ## Cost
 
 - Outside `ui` step 5, look only at screenshots of states that fail a check, downscaled to about 800px wide. Never look at frames one by one.
-- Save every screenshot to a file. Do not send passing ones to the model; the PR evidence above is for the grader and reviewers.
+- Save every screenshot to a file. Outside `ui` step 5 and the grader's evidence check, do not send passing ones to the model; the PR evidence above is for the grader and reviewers.
 - Report one line per state: `screen/state: pass` or `fail: <reason>`.
 
 ## Tools
