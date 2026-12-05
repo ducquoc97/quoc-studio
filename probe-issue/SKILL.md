@@ -18,7 +18,7 @@ Passing tests do not rule out slow starts, leaks, broken old inputs, or a wrong 
 ## Steps
 
 1. **Fix the artifact and the baseline.** Exercise both the way the user does (run, call, render, apply, or evaluate) with the same inputs and settings. Keep the host the same, except for Compatibility. A change that cannot affect anything the user runs or reads, such as a code comment, needs no probe; say why in one line. Done when both can be exercised.
-2. **Pick probes.** From the table below, choose only the areas the change can affect, and list them before running. Done when the list is written.
+2. **Pick probes.** From the table below, choose only the areas the change can affect, and list them before running. Do not list the others. Done when the list is written.
 3. **Run each probe** on the baseline and on the changed artifact, once each, and 3 times only for a numeric property that matters to the change. Record both in a table. Done when every chosen probe has both results.
 4. **Judge.** Mark an anomaly using the tolerance column. A user's own limit replaces it. Done when every probe has a verdict.
 5. **Hand off each anomaly** to the skill in the last column. Probe again after the fix. Done when each anomaly is fixed and probes clean, or is reported. An anomaly the change intends, or that cannot be fixed, goes in the report and is never hidden.
@@ -39,4 +39,4 @@ Passing tests do not rule out slow starts, leaks, broken old inputs, or a wrong 
 | UI | Every changed screen and state | Any item the `ui` skill lists | **ui** |
 | Compatibility | Other OS, version, or configuration that is supported | Any new failure | the `diagnosing-bugs` skill, then **real-test** on the other target |
 
-To add an area, add a row: probe, tolerance, fixing skill.
+To add an area, add a row.

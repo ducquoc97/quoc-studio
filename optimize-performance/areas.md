@@ -12,7 +12,7 @@ Measure Lighthouse SEO score, metadata, sitemap, structured data, server-rendere
 Measure robots rules, llms.txt, and whether content shows without JavaScript. Tool: curl, a no-JS fetch. No settled standard exists, so report findings, not a pass mark. Hand off to SEO.
 
 ## Backend
-Measure p50, p95, p99, throughput, N+1 queries. Tool: load generator, query log, profiler. Target: the user's SLO, else no regression against baseline. Hand off to the time and space complexity row.
+Measure p50, p95, p99, throughput, N+1 queries. Tool: load generator, query log, profiler. Target: the user's SLO, else within 10% of baseline. Hand off to the time and space complexity row.
 
 ## Time and space complexity
 Measure at n, 2n, 4n, 8n, fit the slope on a log-log plot, compare with the expected big-O. Tool: timers, memory profiler. Target: slope matches the expected order. Hand off to the code owner.
@@ -24,10 +24,10 @@ Measure samples per second, GPU use, time to target quality, peak memory. Tool: 
 Measure p95 latency, tokens per second, batch throughput, quality on a frozen set. Tool: benchmark script, profiler. Target: quality gate passes, then fastest. Hand off to `llamacpp-speed` for llama.cpp.
 
 ## Build and CI
-Measure cold and warm build time, cache hit rate, runner minutes. Tool: build timings, CI logs. Target: no regression against baseline. Hand off to the build-speed or ci-release skill when present.
+Measure cold and warm build time, cache hit rate, runner minutes. Tool: build timings, CI logs. Target: within 10% of baseline. Hand off to the code owner.
 
 ## UI action latency
-Measure click to feedback and click to real result. Tool: Playwright timestamps. Target: feedback under 100ms, real result under 400ms. Hand off to the `ui` skill.
+Measure click to feedback and click to real result. Tool: Playwright timestamps. Target: feedback within 400ms, with the pressed state first. Hand off to the `ui` skill.
 
 ## Memory
 Measure peak and steady memory over repeated runs, and growth. Tool: heap profiler, /usr/bin/time -v. Target: no steady growth, no more than 10% above baseline. Hand off to the code owner.

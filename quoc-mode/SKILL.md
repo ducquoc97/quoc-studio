@@ -5,7 +5,7 @@ description: Plan and review code changes with production gap discovery, referen
 
 # Quoc mode
 
-Use with `poteto-mode`; `workflow.md` holds the gates.
+Use with `poteto-mode`; `workflow.md` has the gates.
 
 ## Skills this one calls
 
@@ -15,44 +15,45 @@ Starting any agent (subagent or headless) → its kickoff's first line is `Read 
 
 - At the start of an idea or large task, and before reporting it done → **foresee** (skip for small changes).
 - The user sets the model mode for future Quoc and Pstack agents with `$setup-quoc-mode [budget|cheap|heavy|custom]`; the parent model stays.
-- Before planning a large or risky change (data deletion, access, money, migrations, secrets, external input, concurrency, release) → **production-gaps**, run in full, never by hand.
+- Before planning a risky change (data deletion, access, money, migrations, secrets, external input, concurrency, release) → **production-gaps**, run in full, never skipped or by hand.
 - Internal Jira or wiki requests on WSL → **atlassian-pal**.
 - Waiting on a long command or delegated task → **long-task**.
-- Choosing a design, library, or method, or building what other projects already do → **code-literature-review**.
-- Giving work to a subagent or headless agent → **delegate**.
-- Transferring or resuming work across agent harnesses → **harness-handoff**.
+- A speed, latency, throughput, memory, or cost task, or a claimed gain → **optimize-performance**.
+- Choosing a design, library, or method, or building what others already do → **code-literature-review**.
+- Handing work to another agent → **delegate**.
+- Moving work across harnesses → **harness-handoff**.
 - A change to something that runs, before merge → **probe-issue**.
-- Reviewing code whose behavior depends on order, timing, or environment → **implicit-state**.
+- Code whose behavior depends on order, timing, or environment → **implicit-state**.
 - Before calling any change done, PR or not, and before opening or merging a PR → **real-test**: a risky change gets a tester and a separate grader.
 - A fix compensating for a known cause, a change to frozen behavior, a second mechanism for one item, or a second bug in your new code → **escalate**.
 - A repo with a `.bare` directory → **bare-repo-worktree**.
-- Start of a task (look up fixes), and before every PR's real test (it records only after 3 or more failed attempts) → **session-retro**.
+- Task start (look up fixes), and before every PR's real test (it records only after 3 or more failed attempts) → **session-retro**.
 
 ## Cache
 
-A new agent or idle gap starts with a cold cache, so:
+A new agent or idle gap starts cold:
 
-- Kickoff: fixed text first (`worker.md` line, mode, model), task last. No timestamps or SHAs up top.
-- Keep one model and effort per role per task, except escalation, the `models.md` skill exception, or a new user mode.
-- Prefer one agent for the whole pipeline; reviewer and grader stay fresh, and the author never grades.
+- Kickoff: fixed text first (`worker.md` line, mode, model), task last, no timestamps or SHAs.
+- Keep one model and effort per role per task, except escalation, the `models.md` skill exception, or a new user mode; the parent never switches model mid-task.
+- Prefer one agent for the pipeline; reviewer and grader stay fresh, the author never grades.
 
 ## Lenses
 
-- Performance: hot path, build, CI, API, web page, UI action, or model changes go to optimize-performance.
+- Performance: changes to hot paths, builds, CI, APIs, pages, UI actions, or models: optimize-performance.
 - Security: changes to input, access, secrets, or money go to security-check.
 - Flow: a code, architecture, or flow change goes to flow-diagram.
 - UI: anything a user sees goes to ui.
-- Copy: UI strings follow ui testing, Strings.
+- Copy: UI strings follow ui testing Strings.
 - New skill: adding or changing a skill goes to quoc-skill-creator.
 
 ## Terms
 
 - **Release**: anything other people receive, such as production, a store, or a shared installer. Ask first.
-- **Best-effort PR**: a PR without a `PASS` real test covering its head. It lists what was tested, what was not, and how to test the rest. Never merge it.
+- **Best-effort PR**: a PR without a `PASS` real test on its head. It lists what was tested, what was not, and how to test the rest. Never merge it.
 
 ## Autonomy
 
-Run unattended once told to do the work. For only an idea or plan, follow Intent in `foresee`. Install missing tools and fix broken environments yourself. Stop before a release, deleted data, or a force-push to a shared branch. Exhaust authorized recovery before reporting a blocker.
+Run unattended once told to work. For only an idea or plan, follow Intent in `foresee`. Install missing tools and fix environments yourself. Stop before a release, deleted data, or a force-push to a shared branch. Exhaust authorized recovery before reporting blocked.
 
 ## Workflow
 
