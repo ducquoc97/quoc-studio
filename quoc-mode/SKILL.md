@@ -45,7 +45,7 @@ New agents and idle gaps start cold:
 - Performance: hot paths, builds, CI, APIs, pages, UI actions, models: optimize-performance.
 - Security: auth, permissions, input, secrets, deps, CI → security-check.
 - Flow: code, architecture, or flow changes: flow-diagram.
-- UI: anything a user sees: ui.
+- UI: anything users see: ui.
 - Copy: UI text and reports follow ui/copy.md, including its Check.
 - New skill: adding or changing one: quoc-skill-creator.
 
