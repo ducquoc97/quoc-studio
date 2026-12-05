@@ -1,6 +1,6 @@
 # UI rules
 
-Every line is checkable. Read each touched screen against each line.
+Read each touched screen against each line. Lines with a measurable limit are tested in `testing.md`; the rest are judged against the line.
 
 **Consistency**
 
@@ -11,11 +11,11 @@ Every line is checkable. Read each touched screen against each line.
 
 **Layout**
 
-- On a scrolling page, nothing the user sees before scrolling, or at the end of scroll, has a component or text line cut off at the view edge. Content ends inside the view, or a cut row is clearly a scroll continuation.
-- Icons and text align by eye (optical alignment), not only by coordinates.
-- Nested corners: inner radius = outer radius minus padding.
+- On a scrolling page, nothing the user sees before scrolling, or at the end of scroll, has a component or text line cut off at the view edge. Content ends inside the view, except a repeated list row, which may continue past the edge.
+- Icons and text align by eye (optical alignment), not only by coordinates. An intended optical offset of 1 to 2px is kept with a written reason.
+- Nested corners: inner radius = max(0, outer radius minus padding).
 - Digits that change use tabular (equal-width) numerals, so columns do not jitter.
-- Long text ellipsizes with a tooltip and never breaks the frame.
+- Long text ellipsizes and never breaks the frame. The full text shows on hover and on keyboard focus (in a TUI, in a status line). Adding that tooltip is polish.
 - Content sits in a centered column with a readable maximum width and even whitespace around it. It never stretches edge to edge on a wide window.
 - Spacing follows hierarchy: the gap between groups is larger than the gap between rows, which is larger than the gap inside a row.
 - Related items share a card or section. In each row, the label (with an optional short muted hint) sits on one side and its control on the other, so labels form one edge and controls form another.
@@ -29,7 +29,7 @@ Every line is checkable. Read each touched screen against each line.
 - Emphasis has levels. A page or dialog gets at most one strong highlight: the primary action, or one critical message when present. Each independent region (card, panel, widget) gets at most one light accent, such as bold text or a tinted color, never a solid primary button. A region never holds two highlights.
 - Show short content directly. Collapse a section only when it is long (about 5 or more fields, or over half the view) and rarely needed. A 2 or 3 field password section stays open.
 - Choose defaults that cover the common case, so the user reaches the result with the fewest clicks.
-- A kind of message always appears in the same place, and an error appears where it applies (next to the field or action that caused it). It never overlaps other content and is never missing for a failing state.
+- A kind of message always appears in the same place, and an error appears where it applies (next to the field or action that caused it, in a slot reserved in the frame so it shifts nothing). It never overlaps other content and is never missing for a failing state.
 - Error messages say what happened in the user's terms and what to do next. Internal details go to the log.
 
 **Accessibility** (WCAG 2.2 AA)
@@ -48,7 +48,8 @@ Every line is checkable. Read each touched screen against each line.
 - Reserve space for content that loads: a fixed frame, and placeholders at the final size.
 - A loading skeleton matches the loaded UI: same frame, slot sizes, alignment edges, spacing, and radii, so the swap changes content only and nothing moves (zero layout shift). Compare the two layout boxes in the Skeleton check of `testing.md`.
 - State parity: every state of a screen (loading, empty, error, loaded) fills the same slots with the same sizes and alignment edges.
-- A failed or offline dependency leaves the frame intact and shows an inline message in its slot. Never use optimistic UI: show a state only after the real backend result.
+- A failed or offline dependency leaves the frame intact and shows an inline message in its slot.
+- Never use optimistic UI: show a state only after the real backend result. Removing existing optimistic UI is a **Proposed** change.
 - Show a window or view only after its first real frame is ready.
 - A transition changes content inside a stable frame. Each frame the user sees is either the old state or the new one.
 - Every action gives feedback within 400ms: a pressed state first, then progress.

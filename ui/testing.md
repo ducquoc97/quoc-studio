@@ -15,23 +15,34 @@ Run the checks in a script and read only its text summary.
 - **Measure**: read sizes and positions from the rendered UI, not from screenshots or CSS: element boxes and computed styles on the web, the UI tree on native, and character columns in a TUI. Check a small and a large window, plus each theme. Each item below is a finding to fix, or to keep with a written reason:
   - content clipped by its box, or sibling boxes that overlap
   - buttons in one row whose width or height differ by more than 1px
-  - stacked items whose left edges differ by 1 to 6px
+  - stacked items whose left edges differ by 1 to 6px, unless a written optical offset of 1 to 2px
   - gaps up to 64px that are off the spacing scale, or neighboring gaps that differ by less than one scale step
   - text contrast below 4.5:1, or below 3:1 for large text, icons, and control borders
   - inputs or buttons without an accessible name
   - more than one solid primary-colored button per page or per region
-  - at scroll top and scroll bottom of each scrollable screen (one screenshot each), a self-contained component or text line whose box crosses the visible edge
-  - in each error state, the message not in its defined place next to what caused it, or its box intersecting another element
+  - at scroll top and scroll bottom of each scrollable screen, a component or text line whose box crosses the visible edge, except a repeated list row
+  - in each error and notice state, the message not in its defined place next to what caused it, or its box intersecting another element
+  - a nested box whose inner radius differs from max(0, outer radius minus padding), or changing digits whose computed font-variant-numeric is not tabular-nums
+  - text whose box is cut by ellipsis with no tooltip on hover and focus
+  - the same slots at different sizes or edges between the states of one screen (state parity)
+  - a control missing a hover, focus, active, or disabled style
 - **Skeleton**: for each loading skeleton, compare its layout boxes with the loaded UI's. Every box's position and size must match, and the swap must shift nothing (zero layout shift). Any difference is a finding.
 - **Keyboard**: press Tab through the screen. Every control is reached in visual order with a visible focus ring, and Enter or Space activates it.
 - **Errors**: record console errors and page errors, and the app's own log.
 - **Flicker**: record load and each transition with CDP `Page.startScreencast`. It sends a timestamped frame only when the screen changes. A frame that stays on screen for less than 200ms before a visible change is flicker. Do not use repeated `screenshot()` calls, because they capture only about 8 frames per second and miss short flashes.
 - **Error messages**: each one is visible and tells the user what to do next.
 
+## Evidence
+
+- The PR body carries before and after screenshots of each changed screen and state, plus scroll top and bottom for scrollable screens, and a short frame sequence or GIF for a transition or skeleton swap. In a TUI, a text capture of the screen counts.
+- `gh` cannot upload images. Commit them to the orphan branch `pr-assets`, append-only (never delete or force-push it, never commit them to the task branch or `main`). In a bare repo, add them through a separate worktree or git plumbing, never by switching branches in the control directory. Link `https://github.com/<owner>/<repo>/blob/<sha>/<path>?raw=true`.
+- In a private repo the blob link needs a signed-in browser. The grader reads the same files with `gh api repos/<owner>/<repo>/contents/<path>?ref=<sha>`.
+- Give the grader the links before the real test, so it checks the images exist and match the claims.
+
 ## Cost
 
 - Look only at screenshots of states that fail a check, downscaled to about 800px wide. Never look at frames one by one.
-- Save every screenshot to a file and attach it to the PR as evidence. Do not send screenshots to the model.
+- Save every screenshot to a file. Do not send passing ones to the model; the PR evidence below is for the grader and reviewers.
 - Report one line per state: `screen/state: pass` or `fail: <reason>`.
 
 ## Tools

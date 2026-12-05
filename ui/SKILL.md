@@ -19,7 +19,7 @@ On every screen you touch, fix each `rules.md` violation without asking, even wh
 4. **Build** the change and fix every violation from step 3.
 5. **Measure.** On every state of every touched screen, run the **Measure** check, and the **Skeleton** check where a skeleton exists, in `testing.md` over the whole screen and look at one screenshot. Fix each finding and measure again. Done when no finding remains without a written reason, and no screenshot shows anything you would still change.
 6. **Test the whole UI.** Run the full inventory from step 1 against the real app and its real backend, as `testing.md` describes. Press Tab through each screen. Trigger every backend action, such as Save, and wait for its real result. Done when every `screen/state` line passes.
-7. **Report.** Put real-app screenshots in the PR body, before and after, for each changed screen and state, plus scroll top and scroll bottom for scrollable screens. A one-frame flash cannot show in a still, so for a transition or skeleton-to-loaded swap add a short frame sequence or GIF. Host images on the orphan branch `pr-assets` and link `https://github.com/<owner>/<repo>/blob/<sha>/<path>?raw=true`, because `gh` cannot upload images. The grader checks they exist and match the claims. End your reply with this block, every line filled from a command you ran. A line you cannot fill means its step is unfinished: go back and run it.
+7. **Report.** Put the screenshots and any frame sequence or GIF that `testing.md` Evidence requires in the PR body. End your reply with this block, every line filled from a command you ran. A line you cannot fill means its step is unfinished: go back and run it.
 
    ```
    Inventory: <path of the inventory test>, <N> screen/state lines
@@ -27,6 +27,8 @@ On every screen you touch, fix each `rules.md` violation without asking, even wh
    Keyboard: <screens tabbed through>, focus order ok | <problem>
    Backend: <each action triggered>: <real result seen>
    Measure: findings before <count by kind>, after <count by kind>
+   Skeleton: <each skeleton compared, boxes match | n/a>
+   Screenshots: <PR body links, before and after | n/a>
    Fixed: <each rule violation fixed>
    Proposed: <frozen changes for the user to decide> | none
    ```
