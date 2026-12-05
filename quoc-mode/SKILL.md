@@ -11,10 +11,10 @@ Use with `poteto-mode`; `workflow.md` holds the gates.
 
 Skills live at `../<name>/SKILL.md`. Apply what fits.
 
-Starting any agent → begin its kickoff with `Read <absolute path of this folder>/worker.md before anything else.`. Give the goal, done state, task, and `models.md` choices.
+Starting any agent, whether a subagent or a headless run → the first line of its kickoff is `Read <absolute path of this folder>/worker.md before anything else.`. Give the goal, done state, task, and `models.md` choices.
 
 - At the start of an idea or large task, and before reporting it done → **foresee** (skip for small changes).
-- To set the model mode for this conversation and its future Quoc and Pstack agents, the user can invoke `$setup-quoc-mode [budget|cheap|heavy|custom]`; it does not change the parent model.
+- Set conversation and future agent mode with `$setup-quoc-mode [budget|cheap|heavy|custom]`; the parent model stays unchanged.
 - Before the plan of a large or risky change (data deletion, access, money, migrations, secrets, external input, concurrency, release) → **production-gaps**, loaded and run in full, never skipped or done by hand.
 - Internal Jira or wiki requests on WSL → **atlassian-pal**.
 - Waiting for a long command or delegated task → **long-task**.
