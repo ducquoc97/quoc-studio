@@ -11,7 +11,7 @@ Read each touched screen against each line. Lines with a measurable limit are te
 
 **Layout**
 
-- On a scrolling page, nothing the user sees before scrolling, or at the end of scroll, has a component or text line cut off at the view edge. Content ends inside the view, except a repeated list row, which may continue past the edge.
+- On a scrolling page, at scroll top nothing is cut or hidden under a sticky header at the top edge, and at scroll bottom the last component ends fully inside the view with its padding. Only the edge that content continues past may cut content.
 - Icons and text align by eye (optical alignment), not only by coordinates. An intended optical offset of 1 to 2px is kept with a written reason.
 - Nested corners: inner radius = max(0, outer radius minus padding).
 - Digits that change use tabular (equal-width) numerals, so columns do not jitter.
@@ -49,7 +49,7 @@ Read each touched screen against each line. Lines with a measurable limit are te
 - A loading skeleton matches the loaded UI: same frame, slot sizes, alignment edges, spacing, and radii, so the swap changes content only and nothing moves (zero layout shift). Compare the two layout boxes in the Skeleton check of `testing.md`.
 - State parity: every state of a screen (loading, empty, error, loaded) fills the same slots with the same sizes and alignment edges.
 - A failed or offline dependency leaves the frame intact and shows an inline message in its slot.
-- Never use optimistic UI: show a state only after the real backend result. Removing existing optimistic UI is a **Proposed** change.
+- Never use optimistic UI: show a changed-data or success state only after the real backend result. Pressed, loading, and progress states are expected. Removing existing optimistic UI is a **Proposed** change.
 - Show a window or view only after its first real frame is ready.
 - A transition changes content inside a stable frame. Each frame the user sees is either the old state or the new one.
 - Every action gives feedback within 400ms: a pressed state first, then progress.

@@ -20,10 +20,10 @@ Run the checks in a script and read only its text summary.
   - text contrast below 4.5:1, or below 3:1 for large text, icons, and control borders
   - inputs or buttons without an accessible name
   - more than one solid primary-colored button per page or per region
-  - at scroll top and scroll bottom of each scrollable screen, a component or text line whose box crosses the visible edge, except a repeated list row
+  - at scroll top, any box cut at the top edge or hidden under a sticky header; at scroll bottom, the last component not ending fully inside the view with its padding
   - in each error and notice state, the message not in its defined place next to what caused it, or its box intersecting another element
   - a nested box whose inner radius differs from max(0, outer radius minus padding), or changing digits whose computed font-variant-numeric is not tabular-nums
-  - text whose box is cut by ellipsis with no tooltip on hover and focus
+  - text whose box is cut by ellipsis whose full text does not show on hover and focus (a tooltip, or the status line in a TUI)
   - the same slots at different sizes or edges between the states of one screen (state parity)
   - a control missing a hover, focus, active, or disabled style
 - **Skeleton**: for each loading skeleton, compare its layout boxes with the loaded UI's. Every box's position and size must match, and the swap must shift nothing (zero layout shift). Any difference is a finding.
@@ -36,12 +36,12 @@ Run the checks in a script and read only its text summary.
 
 - The PR body carries before and after screenshots of each changed screen and state, plus scroll top and bottom for scrollable screens, and a short frame sequence or GIF for a transition or skeleton swap. In a TUI, a text capture of the screen counts.
 - `gh` cannot upload images. Commit them to the orphan branch `pr-assets`, append-only (never delete or force-push it, never commit them to the task branch or `main`). In a bare repo, add them through a separate worktree or git plumbing, never by switching branches in the control directory. Link `https://github.com/<owner>/<repo>/blob/<sha>/<path>?raw=true`.
-- In a private repo the blob link needs a signed-in browser. The grader reads the same files with `gh api repos/<owner>/<repo>/contents/<path>?ref=<sha>`.
+- In a private repo the blob link needs a signed-in browser. The grader reads the same files with `gh api -H "Accept: application/vnd.github.raw" "repos/<owner>/<repo>/contents/<path>?ref=<sha>" > <file>`. A grader screenshot in a verdict is linked from `pr-assets` the same way.
 - Give the grader the links before the real test, so it checks the images exist and match the claims.
 
 ## Cost
 
-- Look only at screenshots of states that fail a check, downscaled to about 800px wide. Never look at frames one by one.
+- Outside `ui` step 5, look only at screenshots of states that fail a check, downscaled to about 800px wide. Never look at frames one by one.
 - Save every screenshot to a file. Do not send passing ones to the model; the PR evidence above is for the grader and reviewers.
 - Report one line per state: `screen/state: pass` or `fail: <reason>`.
 
