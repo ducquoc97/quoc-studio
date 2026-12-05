@@ -36,8 +36,8 @@ List only the passes that apply to the change. Do not write n/a for the others. 
 
 ## Review rounds
 
-- **Blocker**: wrong or broken behavior, lost or leaked data, a failed acceptance check, or a contradiction a reader cannot resolve. An edge case with no shown failure, a style point, and a wording preference are `nit`.
-- The reviewer lists every finding in one pass, so later rounds do not surface new ones. Allow at most 2 fix rounds per PR. If blockers remain after round 2, stop spawning agents and ask the user with the open blockers and a recommendation.
+- **Blocker**: wrong or broken behavior, lost or leaked data, a failed acceptance check, or a contradiction a reader cannot resolve. Any unproven security, secret, access, or data-loss risk is also a `blocker`. Other edge cases with no shown failure, style points, and wording preferences are `nit`.
+- The reviewer lists every finding in one pass; later rounds report only findings in the fix diff. Allow at most 2 fix rounds per PR. If blockers remain after round 2, stop spawning agents and end as `blocked` with the open blockers and a recommendation for the user.
 
 ## Verify and ship
 
@@ -46,8 +46,8 @@ List only the passes that apply to the change. Do not write n/a for the others. 
 - For any change a user can see (app, web, or TUI), also use the `ui` skill. Its Evidence rules in `testing.md` set the PR screenshots and their hosting; give the grader the links before the real test.
 - For a code, architecture, or flow change, the PR body carries a mermaid flow diagram of the changed flow, drawn with the `flow-diagram` skill and derived from the code; give the grader the diagram before the real test so it checks it matches. Docs, config, and other non-flow changes add none.
 - Open the PR only after the real test, then post the grader's verdict unedited as a PR comment, in the format `real-test` defines.
-- Before merge, a fresh reviewer, not the author, uses the review role's model and effort as resolved by `models.md`, including its skill exception and exact custom rule. The reviewer posts a PR comment whose first line is `REVIEW <head SHA> <model>`, then every finding in one pass, each marked `blocker` or `nit`, with its fix. Fix every blocker; list each nit under Caveats in the PR. After a fix commit that only addresses findings, rerun the reviewer for the new head, not the real test. Rounds are capped in Review rounds. Any other new commit needs a full review again. A missing review or a reviewer that does not match the resolved choice blocks the merge. Only the user can approve an exception in writing on the PR. Then the agent ends as `blocked`, because the merge is the user's step, and the user merges.
-- Merge only when the latest `REVIEW` comment names the current head SHA and the latest verdict comment is `PASS` for it (or, for a small change, for an earlier head that `real-test` step 6 lets it cover). Without that `PASS`, never merge; continue authorized recovery and independent work before reporting a best-effort PR.
+- Before merge, a fresh reviewer, not the author, uses the review role's model and effort as resolved by `models.md`, including its skill exception and exact custom rule. The reviewer posts a PR comment whose first line is `REVIEW <head SHA> <model>`, then every finding in one pass, each marked `blocker` or `nit`, with its fix. Fix every blocker; list each nit under Caveats in the PR. After a fix commit that only addresses findings, rerun the reviewer for the new head; rerun the real test only if the fix changes behavior it exercised (`real-test` step 6). Rounds are capped in Review rounds. Any other new commit needs a full review again. A missing review or a reviewer that does not match the resolved choice blocks the merge. Only the user can approve an exception in writing on the PR. Then the agent ends as `blocked`, because the merge is the user's step, and the user merges.
+- Merge only when the latest `REVIEW` comment names the current head SHA and the latest verdict comment is `PASS` for it (or for an earlier head that `real-test` step 6 lets it cover). Without that `PASS`, never merge; continue authorized recovery and independent work before reporting a best-effort PR.
 
 ## After merge
 
