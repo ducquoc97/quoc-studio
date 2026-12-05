@@ -5,21 +5,25 @@ description: Decide big choices without babysitting. Use when choosing a design,
 
 # Decision gate
 
-Default: the agent decides. Ask the user rarely and once.
+The agent decides by default.
 
 ## Steps
 
-1. **Research.** Study how others solve it (`../code-literature-review/SKILL.md`). Try the top 2 or 3 options as spikes in a scratch worktree, never in the task branch. Done when each option has a spike result.
-2. **Cheap fix first.** If a cheap, easy-to-undo workaround exists, apply it now. Consider the rewrite only if the workaround is not enough.
+1. **Research.** Use `../code-literature-review/SKILL.md`. Spike the top 2 or 3 options in a scratch worktree, never the task branch.
+2. **Cheap fix first.** If a cheap, easy-to-undo workaround exists, apply it now. Rewrite only if it is not enough.
 3. **Decide.** If one option is clearly better, choose it and report `Decision: <choice> because <evidence>`. Do not ask.
 4. **Gate.** Stop and ask only when all three hold:
-   - It is hard to reverse or costly if wrong (runtime, model, data format, architecture).
-   - The options differ in outcome, not just as variants of one approach.
-   - Research and spikes still leave the evidence insufficient to choose.
+   - Hard to reverse or costly if wrong (runtime, model, data format, architecture).
+   - Options differ in outcome, not just as variants of one approach.
+   - Research and spikes still leave the evidence insufficient.
 
-   Otherwise pick the best-supported option, log the `Decision:` line, and continue.
-5. **Ask once.** At most 1 stop per task. Batch every open question into it, and keep doing independent work meanwhile. Give at most 3 options, each with its spike result, long-term cost, and risk, then a recommendation. Done when the question is posted and the independent work continues.
+   Otherwise pick the best-supported option, log the `Decision:` line, continue.
+5. **Ask once.** At most 1 stop per task. Batch every question into it and keep doing independent work. Give at most 3 options, each with spike result, long-term cost, and risk, then a recommendation.
+
+## Optimization runs
+
+Quantization, benchmarks, tuning, perf sweeps: do not ask first. Run to completion, report before and after numbers under the same conditions, and let the user pick. Never overwrite the original model, config, or data; write results elsewhere. Respect the user's time or cost limit, or state the limit used. If the run costs real money or changes data that cannot be restored, the Gate applies.
 
 ## Report
 
-One `Decision:` line per choice, plus the asked question if the gate fired. A frozen-behavior change still follows `../escalate/SKILL.md`.
+One `Decision:` line per choice, plus the question if the Gate fired. Changing frozen behavior follows `../escalate/SKILL.md`.
