@@ -15,7 +15,7 @@ Read each touched screen against each line. Lines with a measurable limit are te
 - Icons and text align by eye (optical alignment), not only by coordinates. An intended optical offset of 1 to 2px is kept with a written reason.
 - Nested corners: where an inner box fills its outer box's corner with uniform padding (concentric corners), inner radius = max(0, outer radius minus padding).
 - Digits that change use tabular (equal-width) numerals, so columns do not jitter.
-- Long text ellipsizes and never breaks the frame. The full text shows on hover where there is a pointer, on keyboard focus, and on long press on touch (in a TUI, in a status line). Adding that tooltip is polish.
+- Single-line text, such as labels, names, and table cells, ellipsizes and never breaks the frame. Body text and messages wrap inside their slot's reserved height. The full text shows on hover where there is a pointer, on keyboard focus, and on long press on touch (in a TUI, in a status line). Adding that tooltip is polish.
 - Content sits in a centered column with a readable maximum width and even whitespace around it. For reading and form content it never stretches edge to edge on a wide window; tables, editors, canvases, multi-pane layouts, mobile, and TUIs follow their platform.
 - Spacing follows hierarchy: the gap between groups is larger than the gap between rows, which is larger than the gap inside a row.
 - Related items share a card or section. In each row, the label (with an optional short muted hint) sits on one side and its control on the other, so labels form one edge and controls form another.
