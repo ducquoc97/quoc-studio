@@ -11,7 +11,7 @@ Find the area and read its row. A user's target replaces any reference.
 | Time and space complexity | n, 2n, 4n, 8n; log-log slope versus expected big-O | Timers, memory profiler | Expected order | Code owner |
 | ML training | Samples per second, GPU use, time to target quality, peak memory | Framework profiler, nvidia-smi | Same final quality in less time | ML inference row for quality gate |
 | ML inference | p95 latency, tokens per second, batch throughput, frozen-set quality | Benchmark script, profiler | Quality gate passes, then fastest | `llamacpp-speed` for llama.cpp |
-| Build and CI | Cold and warm build time, cache hit rate, runner minutes | Build timings, CI logs | No more than 10% slower than baseline | Code owner; `ci-release` for CI |
+| Build and CI | Cold and warm build time, cache hit rate, runner minutes | Build timings, CI logs | No more than 10% slower than baseline | Code owner. For optional release workflows, use `ci-release`. |
 | Worktree builds | Cold and warm build time, local and shared disk | Build timings, disk usage | Correctness gate passes and improvements meet the keep rule | `build-speed` |
 | UI action latency | Input to feedback and real result | Playwright or platform tools in `ui/testing.md` | Pressed state within 400ms; real result within user's target, else compare baseline | `ui` |
 | Memory | Peak and steady memory across runs, growth | Heap profiler, /usr/bin/time -v | No steady growth; no more than 10% above baseline | Code owner |
