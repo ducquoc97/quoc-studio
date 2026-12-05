@@ -13,7 +13,7 @@ For every screen in the inventory, trigger every state for real: default, loadin
 Run the checks in a script and read only its text summary.
 
 - **Measure**: read sizes and positions from the rendered UI, not from screenshots or CSS: element boxes and computed styles on the web, the UI tree on native, and character columns in a TUI. Check a small and a large window, plus each theme. In a TUI the unit is one character cell: buttons in one row must match in size, stacked items whose left edges differ by exactly 1 cell are a finding, the scale is 1 cell, radius does not apply, a visible label serves as the accessible name, and contrast is measured against a named default palette. Each item below is a finding to fix, or to keep with a written reason:
-  - content clipped by its box (except single-line ellipsized text, which the ellipsis item below checks, and a scroll region's content past the edge it scrolls toward, which the scroll item below checks), or sibling boxes that overlap
+  - content clipped by its box (except single-line ellipsized text, which the ellipsis item below checks, and a scroll region's content past the edge it scrolls toward, which the scroll item below checks), or sibling boxes that overlap (except scrolled content under a sticky header or footer at the edge it continues past, which the scroll item below checks)
   - buttons in one row whose width or height differ by more than 1px
   - stacked items whose left edges differ by 1 to 6px, unless a written optical offset of 1 to 2px
   - gaps up to 64px that are off the spacing scale, or neighboring gaps that differ by more than 0 but less than one scale step
