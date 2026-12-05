@@ -21,7 +21,7 @@ Each worktree is a fresh checkout, so it repeats work that one shared copy could
 |---|---|---|---|
 | Rust | `target/` | `sccache` as `RUSTC_WRAPPER`; shared `CARGO_HOME` | One `CARGO_TARGET_DIR` for all worktrees makes builds block on its lock and rebuild on flag changes |
 | C, C++ | object files | `ccache` (set `CCACHE_DIR`), `ccache -s` for hit rate | Absolute paths differ per worktree; set `CCACHE_BASEDIR` to the parent folder |
-| Node | `node_modules` | pnpm content store (hardlinks), or yarn/npm global cache | Do not symlink one `node_modules` into many worktrees; versions differ by branch |
+| Node | `node_modules` | pnpm content store (hardlinks), or yarn/npm global cache | Run the install inside each worktree; never symlink `node_modules` from another worktree (versions differ by branch) |
 | Python | virtualenv, wheels | `uv` cache (reflink or hardlink), shared pip cache | Editable installs point at one worktree; install per worktree |
 | Go | build and module cache | default `GOCACHE` and `GOMODCACHE` are already shared | Safe by design; check they are not set per worktree |
 | Nix | `/nix/store` | already shared; use a binary cache | Per-worktree `result` links only |
