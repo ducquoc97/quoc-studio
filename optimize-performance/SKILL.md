@@ -7,17 +7,17 @@ description: Profile each step of a program, then speed up the slowest step as f
 
 Measure first, change one thing at a time, and protect correctness. Rules and report: `details.md`. Area targets: `areas.md`.
 
-For a claimed gain, run steps 1, 2 (baseline only), and 4.2 to 4.4. If runtime selection itself is the claim, also run the runtime check. Report claim, gain, and gate result.
+Only verifying an existing claim? Compare its supplied candidate and reference as in `details.md`. Confirm each ran; report claim, gain, and gate result without changing either.
 
 ## Steps
 
 1. **Pick dimensions**: time, memory, size, cost, result quality, scaling. Pick the primary metric and direction; set guard limits for other applicable dimensions. Mark unaffected ones `n/a: <reason>`. Ask about unknown hardware, workload, or budget.
-2. **Freeze the test**: workload, inputs, seeds, hardware, metrics, guard limits, correctness gate, setup and output work. Include cold and warm runs and p95 and p99 where applicable; otherwise mark `n/a: <reason>`. Measure a repeatable baseline that passes the gate.
+2. **Freeze the test**: workload, inputs, seeds, hardware, metrics, guard limits, correctness gate, setup and output work. Include cold and warm runs and p95 and p99 where applicable; otherwise mark `n/a: <reason>`. Confirm correctness before optimizing; measure a repeatable baseline that passes the gate.
 3. **Check runtime and profile**: run the runtime check in `details.md`, then profile every step. Rank by impact evidence; include shares only for additive metrics.
 4. **Loop on the highest-impact step** not at its stop point:
    1. One hypothesis, one change.
    2. Rebuild and confirm the changed code ran.
-   3. Compare at least 5 interleaved runs each for baseline and candidate.
-   4. Apply the acceptance rule in `details.md`; otherwise revert and record why.
+   3. Compare candidate and baseline as in `details.md`.
+   4. Apply the acceptance rule; otherwise revert and record why.
 5. **Done rule**: measure every applicable dimension before and after. Stop when the user's target is met or every step reaches its stop point. After a step stops, reprofile and take the next step.
 6. **Report**: end with `Caveats` for anything not measured or optimized.

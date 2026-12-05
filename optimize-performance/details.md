@@ -8,13 +8,17 @@
 - **Dimension**: what you measure and optimize, such as time, memory, or cost.
 - **Stop point** for a step: no untried idea remains, 3 changes in a row failed the keep rule or were reverted, or the next idea is both **complex** and **small**. Complex means a new dependency, an architecture change, unsafe code, or a clear loss of readability. Small means the next idea is expected to save less than 5% of the end-to-end metric. A user's own limits replace these defaults.
 
-## Acceptance rule
+## Comparison and acceptance
 
-On the same inputs, resource limits, and host, accept a candidate only if the correctness gate passes, the median improvement in the primary metric beats baseline spread, all guard limits pass, and applicable p95 and p99 do not worsen. Mark inapplicable tails `n/a: <reason>`. Try cheap and simple ideas first. Record why each rejected change failed.
+For runtime selection, tuning, and claim checks, compare at least 5 interleaved runs each of the reference and candidate on the same inputs, resource limits, and host. Confirm each ran; for claim checks, use existing artifacts or isolated scratch builds and do not change the candidate or runtime in use. Report whether the gate, gain, guards, and tails pass without changing either version. Accept a candidate only if the correctness gate passes, the median improvement in the primary metric beats baseline spread, all guard limits pass, and applicable p95 and p99 do not worsen. Mark inapplicable tails `n/a: <reason>`. Try cheap and simple ideas first. Record why each rejected change failed.
 
 ## Runtime check (after step 2, before profiling or tuning)
 
-Compare candidate runtimes, engines, models, or settings on the frozen workload using the acceptance rule. Select the best passing candidate by the primary metric and direction; retain the baseline if none passes. Record the choice and measurements.
+Compare each candidate runtime, engine, model, or setting against the same current baseline on the frozen workload using the acceptance rule. Select the best passing candidate by the primary metric and direction; retain the baseline if none passes. Record the choice and measurements.
+
+## Baselines
+
+Keep the original baseline measurements and outputs for the final before-and-after report and correctness gate. After selecting a runtime or keeping a change, compare subsequent candidates against that last accepted version. Keep the original inputs, output tolerance, and guard limits frozen to prevent drift.
 
 ## Changes that would alter results
 
