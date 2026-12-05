@@ -15,7 +15,7 @@ Starting any agent (subagent or headless) → its kickoff's first line is `Read 
 
 - At the start of an idea or large task, and before reporting it done → **foresee** (skip for small changes).
 - The user sets the model mode for future Quoc and Pstack agents with `$setup-quoc-mode [budget|cheap|heavy|custom]`; the parent model stays.
-- Before planning a risky change (data deletion, access, money, migrations, secrets, external input, concurrency, release) → **production-gaps**, run in full, never skipped or by hand.
+- Before planning a large or risky change (data deletion, access, money, migrations, secrets, external input, concurrency, release) → **production-gaps**, run in full, never skipped or by hand.
 - Internal Jira or wiki requests on WSL → **atlassian-pal**.
 - Waiting on a long command or delegated task → **long-task**.
 - A speed, latency, throughput, memory, or cost task, or a claimed gain → **optimize-performance**.
@@ -40,7 +40,7 @@ A new agent or idle gap starts cold:
 ## Lenses
 
 - Performance: changes to hot paths, builds, CI, APIs, pages, UI actions, or models: optimize-performance.
-- Security: changes to input, access, secrets, or money go to security-check.
+- Security: changes to input, access, secrets, or money go to production-gaps.
 - Flow: a code, architecture, or flow change goes to flow-diagram.
 - UI: anything a user sees goes to ui.
 - Copy: UI strings follow ui testing Strings.

@@ -10,9 +10,9 @@
 
 ## Loop rules
 
-Try cheap and simple ideas first. Compare on the same inputs, resource limits, and host. Keep a change only if the median gain beats the baseline spread. Record why each reverted change failed. Step 2 is done when the baseline repeats and the gate passes on it.
+Use the primary dimension to rank steps and judge gains. Set and check tolerances for each other applicable dimension so a gain does not hide a regression. Try cheap and simple ideas first. Compare on the same inputs, resource limits, and host. Keep a change only if the median gain beats the baseline spread. Record why each reverted change failed. Step 2 is done when the baseline repeats and the gate passes on it.
 
-## Runtime check (before tuning)
+## Runtime check (after step 2, before step 3)
 
 Compare candidate runtimes, engines, models, or settings on the frozen workload and pick the fastest that passes the correctness gate. Tuning a slow runtime gains little. Done when the choice and its numbers are recorded.
 

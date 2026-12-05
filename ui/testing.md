@@ -28,7 +28,7 @@ Run the checks in a script and read only its text summary.
   - a collapsed section with fewer than 5 fields whose expanded height is under half the view
   - a control missing a focus, active, or disabled style, or a hover style where the platform has a pointer
 - **Skeleton**: for each loading skeleton, compare its layout boxes with the loaded UI's. The frame and slot boxes, their edges, spacing, and radii must match, and the swap must shift nothing (zero layout shift). Text and row boxes inside a slot may differ in width and count. Any other difference is a finding.
-- **Timing**: for each action, time click to feedback and click to real result. Report both. Feedback over 400ms is a finding.
+- **Timing**: for each action, time click to feedback and click to real result. Report both; see Flicker for the feedback threshold.
 - **Strings**: list every UI string (labels, buttons, errors). Flag the same concept worded differently, and errors written in different styles.
 - **Keyboard**: press Tab through the screen (on macOS, first turn on Keyboard navigation; on mobile, attach a hardware keyboard to the emulator; on iOS, also turn on Full Keyboard Access). Every control is reached in visual order with a visible focus ring, and Enter or Space activates it.
 - **Errors**: record console errors and page errors, and the app's own log.
