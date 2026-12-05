@@ -14,8 +14,8 @@ Three roles. **Work**: author, tester, research, other work. **Review**: indepen
 | cheap | review | `opus`, medium | `sol`, medium |
 | heavy | work | `opus`, medium | `sol`, medium |
 | heavy | review | `fable`, xhigh | `astra`, xhigh |
-| budget, heavy | grade | `sonnet`, xhigh | `terra`, xhigh |
-| cheap | grade | `sonnet`, xhigh | `sol`, medium |
+| budget, heavy | grade | `sonnet`, high | `terra`, high |
+| cheap | grade | `sonnet`, high | `sol`, high |
 | custom | each | the user names model and effort per role | same |
 
 Only Claude Code and Codex are routed. On another harness, use its best model in the same tier as the row. If no grade pair resolves, report grading blocked.
