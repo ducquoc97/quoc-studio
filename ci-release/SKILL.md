@@ -10,9 +10,9 @@ CI never runs for ordinary commits or pull requests. Verification before merge i
 ## Steps
 
 1. **Set the triggers.** Allow only `push` of a release or version tag (for example `v*`) and `workflow_dispatch`. Remove `pull_request` and branch `push` triggers. Done when no workflow file has any other trigger, shown by a grep of the `on:` blocks.
-2. **Measure the baseline.** From recent runs of the release or dispatch workflow, record cold-start time (queue to first build step), wall time, billed runner minutes and cost. Use `gh run list --json` and `gh run view --json` with `--jq` to keep output small. With fewer than 5 runs, trigger the missing runs by manual dispatch. Done when one table lists the baseline for each job.
-3. **Apply levers one at a time.** Take the biggest cost first and pick rows from the table below. Change one thing, then dispatch a run. Done when each kept lever has a before and after number.
-4. **Remeasure and gate.** Compare at least 5 runs each of before and after, on the same runner type. The gate is that the release artifact is identical or passes the same checks. Revert a lever that does not beat the baseline spread. Done when the report is written.
+2. **Measure the baseline.** From existing release or dispatch runs, record cold-start time (queue to first build step), wall time, billed runner minutes and cost. Use `gh run list --json` and `gh run view --json` with `--jq` to keep output small. Done when one table lists the available baseline for each job, or says why it is unavailable.
+3. **Apply levers one at a time.** Take the biggest cost first and pick rows from the table below. Measure locally where possible; do not trigger CI for verification. Done when each kept lever has a before and after number or an unmeasured caveat.
+4. **Remeasure and gate.** Compare available runs on the same runner type and report sample size and spread. The gate is that the release artifact is identical or passes the same checks. Do not claim a gain without evidence beyond the baseline spread. Done when the report is written.
 
 ## Levers
 
