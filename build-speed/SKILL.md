@@ -5,15 +5,15 @@ description: Use when builds, installs, or cold starts are slow across git workt
 
 # Build speed across worktrees
 
-Find repeated work across fresh worktrees, share it safely, and prove the gain.
+Find and safely share repeated work across worktrees; prove the gain.
 
 ## Steps
 
-1. **Baseline.** Record the slow operation and correctness gate. Use the same operation for first and warm runs, parallel checks, and remeasurement. Time a new worktree with existing shared caches, then repeat without changes. Follow `../optimize-performance/SKILL.md` for timing, comparison, and the keep rule. Restore consistent cache states for trials without disrupting others. Measure globally cold runs separately if needed. Done when the gate passes and a table shows first and warm seconds, local disk per worktree, and shared disk counted once.
-2. **Find duplicates.** List checkout sizes including hidden entries (`find . -mindepth 1 -maxdepth 1 -exec du -sh -- {} +`). Include outputs and stores outside the checkout. Classify each large item as build output, dependency store, environment, or data, and per-worktree or shared. Record class, scope, and size.
-3. **Share per class.** Pick the row below. Prefer content-keyed caches over shared outputs. Done when each item is shared or has a reason it cannot be.
-4. **Guard against corruption.** Never let two worktrees write the same mutable path at once. Share read-only or content-addressed stores; give each worktree its own output unless the tool locks. Use hardlinks or reflinks on one filesystem; never edit linked files in place. Run the operation and correctness gate in two worktrees in parallel, comparing each worktree's output with its own expected output. If the candidate writes a shared cache, also run both against the same initially empty, isolated cache. Done when required checks pass.
-5. **Remeasure.** Repeat step 1. Populate new shared caches as before a typical new worktree, and report before and after cache states. Compare equal worktree counts, counting local and shared storage for total savings. Account for hardlinks and reflinks in physical disk use. Done when the table shows before and after for first run, warm run, local disk, shared disk, and total disk, and the gate passes.
+1. **Baseline.** Record the operation and correctness gate. Use that operation throughout. Time a new worktree with existing shared caches, then repeat without changes. Follow `../optimize-performance/SKILL.md` for timing, comparison, and keep rule. Restore consistent cache states for trials without disrupting others. Measure globally cold runs separately if needed. Done when the gate passes and a table shows first and warm seconds, local disk per worktree, and shared disk counted once.
+2. **Find duplicates.** List checkout sizes, including hidden entries (`find . -mindepth 1 -maxdepth 1 -exec du -sh -- {} +`). Include outputs and stores outside the checkout. Classify each large item as build output, dependency store, environment, or data, and per-worktree or shared. Record class, scope, and size.
+3. **Share per class.** Pick the row below. Prefer content-keyed caches over shared outputs. Share each item or record why not.
+4. **Guard against corruption.** Do not share mutable paths without concurrency-safe tool support. Share read-only stores or writable stores with documented concurrent-writer support; content addressing alone is insufficient. Give each worktree its own output unless the tool locks. Use hardlinks or reflinks on one filesystem; never edit linked files. Run the operation and gate in two worktrees in parallel; compare each output with its expected output. If the candidate writes a shared cache, run both concurrently against the same absent key in an empty isolated cache with matching inputs and settings and separate outputs. Confirm the key with tool diagnostics when available; verify a cache hit from a fresh output directory. All checks must pass.
+5. **Remeasure.** Repeat step 1 with caches populated as before a typical new worktree. Report both cache states. Compare equal worktree counts, counting local and shared storage for total savings. Account for hardlinks and reflinks in physical disk use. The table must show before and after times and local, shared, and total disk; the gate must pass.
 
 ## Toolchain rows
 
