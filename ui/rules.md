@@ -51,5 +51,5 @@ Read each touched screen against each line. Lines with a measurable limit are te
 - A failed or offline dependency leaves the frame intact and shows an inline message in its slot.
 - Never use optimistic UI: show a changed-data or success state only after the real backend result. Pressed, loading, and progress states are expected. Removing existing optimistic UI is a **Proposed** change.
 - Show a window or view only after its first real frame is ready.
-- A transition changes content inside a stable frame. Each frame the user sees is the old state, a declared pressed, loading, or progress state, or the new one.
+- A transition changes content inside a stable frame. Each frame the user sees is the old state, a declared pressed, loading, or progress state, a frame of a declared animation, or the new one.
 - Every action gives feedback within 400ms: a pressed state first, then progress.

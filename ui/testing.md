@@ -21,9 +21,9 @@ Run the checks in a script and read only its text summary.
   - inputs or buttons without an accessible name
   - more than one solid primary-colored button per page or per region
   - at scroll top, any box cut at the top edge or hidden under a sticky header; at scroll bottom, the last component not ending fully inside the view with its padding, or hidden under a sticky footer
-  - in each error and notice state, the message not in its defined place next to what caused it, or its box intersecting another element
+  - in each error and notice state, the message not in its defined place, an error not next to the field or action that caused it, or its box intersecting another element
   - a concentric nested box (fills its outer box's corner with uniform padding) whose inner radius differs from max(0, outer radius minus padding), or changing digits not in tabular numerals (`font-variant-numeric: tabular-nums` on the web, the platform's tabular-digit feature on native; a TUI's monospace font passes)
-  - text whose box is cut by ellipsis whose full text does not show on hover (with a pointer), focus, or long press (touch); in a TUI, the status line
+  - body text or a message cut by ellipsis, or single-line text cut by ellipsis whose full text does not show on hover (with a pointer), focus, or long press (touch); in a TUI, the status line
   - the same slots at different sizes or edges between the states of one screen at the same window size and theme (state parity)
   - a control missing a focus, active, or disabled style, or a hover style where the platform has a pointer
 - **Skeleton**: for each loading skeleton, compare its layout boxes with the loaded UI's. The frame and slot boxes, their edges, spacing, and radii must match, and the swap must shift nothing (zero layout shift). Text and row boxes inside a slot may differ in width and count. Any other difference is a finding.
