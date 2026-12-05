@@ -10,7 +10,11 @@
 
 ## Comparison and acceptance
 
-Record the average where applicable, alongside the median and tails. Compute each variant’s latency tails from individual observations using the same workload and sampling method. With fewer than 20 observations for a variant, use its slowest observation for both tails and label it as a maximum, not a percentile. For runtime selection, tuning, and claim checks, compare at least 5 interleaved runs each of the reference and candidate on the same inputs, resource limits, and host. Confirm each ran; for claim checks, use existing artifacts or isolated scratch builds and do not change the candidate or runtime in use. Report whether the gate, gain, guards, and tails pass without changing either version. Accept a candidate only if the correctness gate passes, the median improvement in the primary metric beats baseline spread, all guard limits pass, and applicable latency p95 and p99 do not worsen. Mark inapplicable tails `n/a: <reason>`. Try cheap and simple ideas first. Record why each rejected change failed.
+Record the average where applicable, alongside the median and tails. Compute each variant’s latency tails from individual observations using the same workload and sampling method. If either variant has fewer than 20 observations, compare both maxima and label them as maxima; otherwise compare p95 and p99. For runtime selection, tuning, and claim checks, compare at least 5 interleaved runs each of the reference and candidate on the same inputs, resource limits, and host. Confirm each ran; for claim checks, use existing artifacts or isolated scratch builds and do not change the candidate or runtime in use. Report whether the gate, gain, guards, and tails pass without changing either version. Accept a candidate only if the correctness gate passes, the median improvement in the primary metric beats baseline spread, all guard limits pass, and the applicable latency tail comparison does not worsen. Mark inapplicable tails `n/a: <reason>`. Try cheap and simple ideas first. Record why each rejected change failed.
+
+## Profiling
+
+Before runtime selection, write a table of each original step and its measured primary metric. For additive metrics, include each step’s share of the measured end-to-end total; omit shares for non-additive metrics. Profiling is done when the table is written. Reprofile the selected runtime if it changes.
 
 ## Runtime check (after original profiling, before tuning)
 
