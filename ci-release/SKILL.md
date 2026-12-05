@@ -9,8 +9,8 @@ CI never runs for ordinary commits or pull requests. Verification before merge i
 
 ## Steps
 
-1. **Set the triggers.** Allow release events, `push` of release or version tags (for example `v*`), and `workflow_dispatch`; remove `pull_request` and branch `push` triggers. A reusable `workflow_call` is allowed only when every reachable caller follows the same rule. Parse YAML with a GitHub Actions-compatible parser and inspect the full caller graph, including called reusable workflows; check shorthand, arrays, mappings and filters. Done when every reachable trigger conforms or an unresolved external caller is reported.
-2. **Measure the baseline.** From existing release or dispatch runs, record queue and job timing with `gh run list` and `gh run view`; calculate cold start from queue to first build step and wall time. Obtain billed minutes and cost from available billing data; otherwise label estimates and assumptions, or mark them unmeasured. Done when one table lists the available baseline for each job and identifies missing data.
+1. **Set the triggers.** Allow `workflow_dispatch` and choose one automatic signal per release path: a `push` filtered to release or version tags (for example `v*`), or `release` with `types: [published]`. Remove `pull_request` and branch `push` triggers, and avoid overlapping signals across workflows doing the same release work. A reusable `workflow_call` is allowed only when every reachable caller follows the same rule. Parse YAML with a GitHub Actions-compatible parser and inspect the full caller graph, including called reusable workflows; check shorthand, arrays, mappings and filters. Done when every reachable trigger conforms or an unresolved external caller is reported.
+2. **Measure the baseline.** From existing release or dispatch runs, record run and job timing. For each job use REST job `created_at` to its first build step for cold start; do not substitute run creation time. Mark unavailable job timing unmeasured. Obtain billed minutes and cost from available billing data; otherwise label estimates and assumptions, or mark them unmeasured. Done when one table lists the available baseline for each job and identifies missing data.
 3. **Apply levers one at a time.** Take the biggest cost first and pick rows from the table below. Measure locally where possible; do not trigger CI for verification. Done when each kept lever has a before and after number or an unmeasured caveat.
 4. **Remeasure and gate.** Compare available runs on the same runner type and report sample size and spread. The gate is that the release artifact is identical or passes the same checks. Do not claim a gain without evidence beyond the baseline spread. Done when the report is written.
 
@@ -19,7 +19,7 @@ CI never runs for ordinary commits or pull requests. Verification before merge i
 | Lever | How | Watch for |
 |---|---|---|
 | Cache keys | Key on lockfile hash, add a restore-keys fallback, one cache per toolchain | A key that changes every run never hits |
-| Cancel superseded runs | Namespace the concurrency group by workflow and ref | Do not cancel a running release; GitHub may replace a pending run in the same group, so use distinct groups or an external queue when every release must run |
+| Cancel superseded runs | Group by workflow and ref, or shared publish target when workflows publish to the same target | Do not cancel a running release; GitHub's pending queue is bounded, so check overflow and use an external queue when every release must run |
 | Path filters | Only for dispatch inputs or reusable jobs that skip unchanged parts | Tags ignore path filters |
 | Minimal matrix | Keep only the OS and versions the release ships | Name every cut target in the report |
 | Prebuilt toolchain or container | Image with compilers and tools baked in, pinned by digest | Image pull time can exceed install time |

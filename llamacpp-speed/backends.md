@@ -1,6 +1,6 @@
 # Backend choice
 
-Detect the hardware first (`lscpu`, `nvidia-smi`, `vulkaninfo --summary`, `system_profiler SPDisplaysDataType`). Build one binary per candidate that exists. For CPU comparisons disable native tuning (`-DGGML_NATIVE=OFF`), explicitly configure each ISA flag for the pinned llama.cpp version, and verify every enabled ISA subset is supported by the CPU. For GPU runs record the selected device and verify from runtime logs that the intended layers are offloaded. Measure tokens per second on the frozen workload for each, then pick the fastest one that passes the quality gate. Ask the user when the hardware is unclear or a backend cannot be built.
+Detect the hardware first (`lscpu`, `nvidia-smi`, `vulkaninfo --summary`, `system_profiler SPDisplaysDataType`). Build one binary per candidate that exists. For CPU comparisons disable native tuning (`-DGGML_NATIVE=OFF`), explicitly configure each ISA flag for the pinned llama.cpp version, verify every enabled ISA subset is supported by the CPU, and force and verify CPU-only execution. For GPU runs record the selected device and verify from runtime logs that the intended layers are offloaded. Compare the frozen workload using its agreed primary metric, including end-to-end or audio latency where applicable; pick the fastest candidate that passes the quality gate. Ask the user when the hardware is unclear or a backend cannot be built.
 
 | Backend | Use when | Build flag | Check |
 |---|---|---|---|
