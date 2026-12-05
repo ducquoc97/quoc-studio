@@ -17,7 +17,7 @@ Run the checks in a script and read only its text summary.
   - buttons in one row whose width or height differ by more than 1px
   - stacked items whose left edges differ by 1 to 6px, unless a written optical offset of 1 to 2px
   - gaps up to 64px that are off the spacing scale, or neighboring gaps that differ by more than 0 but less than one scale step
-  - text contrast below 4.5:1, or below 3:1 for large text, icons, and control borders
+  - text contrast below 4.5:1 (disabled controls and decorative text exempt), or below 3:1 for large text, icons, and control borders
   - inputs or buttons without an accessible name
   - more than one solid primary-colored button per page or per region
   - at scroll top, any box cut at the top edge or hidden under a sticky header; at scroll bottom, the last component not ending fully inside the view with its padding, or hidden under a sticky footer
@@ -27,7 +27,7 @@ Run the checks in a script and read only its text summary.
   - the same slots at different sizes or edges between the states of one screen (state parity)
   - a control missing a focus, active, or disabled style, or a hover style where the platform has a pointer
 - **Skeleton**: for each loading skeleton, compare its layout boxes with the loaded UI's. The frame and slot boxes, their edges, spacing, and radii must match, and the swap must shift nothing (zero layout shift). Text and row boxes inside a slot may differ in width and count. Any other difference is a finding.
-- **Keyboard**: press Tab through the screen (on macOS, first turn on Keyboard navigation; on mobile, attach a hardware keyboard to the emulator). Every control is reached in visual order with a visible focus ring, and Enter or Space activates it.
+- **Keyboard**: press Tab through the screen (on macOS, first turn on Keyboard navigation; on mobile, attach a hardware keyboard to the emulator; on iOS, also turn on Full Keyboard Access). Every control is reached in visual order with a visible focus ring, and Enter or Space activates it.
 - **Errors**: record console errors and page errors, and the app's own log.
 - **Flicker**: record load and each transition with CDP `Page.startScreencast`. It sends a timestamped frame only when the screen changes. A frame that stays on screen for less than 200ms before a visible change is flicker, unless it is the declared pressed, loading, or progress state or part of a declared animation. Where CDP is unavailable, use a 60 fps screen recording (`screencapture -v`, `adb shell screenrecord`, `xcrun simctl io recordVideo`, `ffmpeg x11grab`; `asciinema rec` for a TUI). Do not use repeated `screenshot()` calls, because they capture only about 8 frames per second and miss short flashes.
 - **Error messages**: each one is visible and tells the user what to do next.

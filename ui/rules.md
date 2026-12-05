@@ -35,7 +35,7 @@ Read each touched screen against each line. Lines with a measurable limit are te
 **Accessibility** (WCAG 2.2 AA)
 
 - Focus, active, and disabled states, and hover where the platform has a pointer, exist for every control, in the same style across controls.
-- Text contrast is at least 4.5:1. Large text (24px, or 18.66px bold), icons, and control borders are at least 3:1.
+- Text contrast is at least 4.5:1; disabled controls and purely decorative text are exempt, as in WCAG 1.4.3. Large text (24px, or 18.66px bold), icons, and control borders are at least 3:1.
 - Every action works by keyboard. Focus order follows visual order, and the focus ring is always visible when focus came from the keyboard.
 - Every input has a visible label tied to it. Icon-only buttons have an accessible name.
 
@@ -51,5 +51,5 @@ Read each touched screen against each line. Lines with a measurable limit are te
 - A failed or offline dependency leaves the frame intact and shows an inline message in its slot.
 - Never use optimistic UI: show a changed-data or success state only after the real backend result. Pressed, loading, and progress states are expected. Removing existing optimistic UI is a **Proposed** change.
 - Show a window or view only after its first real frame is ready.
-- A transition changes content inside a stable frame. Each frame the user sees is either the old state or the new one.
+- A transition changes content inside a stable frame. Each frame the user sees is the old state, a declared pressed, loading, or progress state, or the new one.
 - Every action gives feedback within 400ms: a pressed state first, then progress.
