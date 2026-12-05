@@ -7,7 +7,7 @@ Use for UI text or a report in Vietnamese or English. It builds on the global "p
 - Prefer simple, everyday words. Use a harder word only when it is really needed or it is the exact technical term. This is a preference, not a banned-word list.
 - Write plain but not dumbed down. Keep the voice with concrete examples, varied sentence rhythm, and precision. Do not flatten the text into curt or robotic lines.
 - Never replace a precise term with a long paraphrase.
-- Use sentence case, no ALL CAPS, no exclamation marks, and a calm tone.
+- Use sentence case, no ALL CAPS words (acronyms such as API or VND stay as written), no exclamation marks, and a calm tone.
 - Buttons are verbs, such as "Lưu thay đổi" or "Save changes".
 - Errors say what happened in plain words, then the next step as an imperative: "Không lưu được. Kiểm tra kết nối mạng rồi thử lại."
 - Use one term per concept across the whole product. Reuse the term the product already uses. For a new concept, keep the English term only if users see it in English in their other tools, and record the choice in `CONTEXT.md` if one exists.
@@ -27,4 +27,4 @@ Goal: natural, premium Vietnamese, not machine translation.
 
 ## Check
 
-Before you commit UI text or send a report, reread every string against "Both languages" and fix it. Check each Vietnamese string against the Vietnamese section too. English strings are checked only against "Both languages". Search all user-visible strings, not code, for "!". Search the Vietnamese ones for "Vui lòng", "Quý khách", "tiến hành", and any VND amount without ₫. The `real-test` grader, or the single verifier for a small change, checks 10 UI strings (or all if fewer), split about evenly across the languages the change uses. The author puts "sample 10 strings against ~/.agents/skills/ui/copy.md" in that agent's kickoff. For a report, the reviewer checks it.
+Before you commit UI text or send a report, reread every string against "Both languages" and fix it. Check each Vietnamese string against the Vietnamese section too. English strings are checked only against "Both languages". Search all user-visible strings, not code, for "!". Search the Vietnamese ones for "Vui lòng", "Quý khách", "tiến hành", and any VND amount without ₫. The `real-test` grader, or the single verifier for a small change, checks 10 UI strings (or all if fewer), split about evenly across the languages the change uses. The author puts "sample 10 strings against ~/.agents/skills/ui/copy.md" in that agent's kickoff. For a report, the author rereads it against this Check before sending it; a PR reviewer checks report text only when the PR commits it.
