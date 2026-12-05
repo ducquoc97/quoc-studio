@@ -4,7 +4,7 @@ Read each touched screen against each line. Lines with a measurable limit are te
 
 **Consistency**
 
-- Use one spacing scale: the project's tokens, or multiples of 4px. The same relationship gets the same gap everywhere.
+- Use one spacing scale for gaps up to 64px: the project's tokens, or multiples of 4px. Larger gaps and the space left by centering are free. The same relationship gets the same gap everywhere.
 - Give each column one alignment edge. Labels, text, inputs, and buttons share left edges, and text in a row shares a baseline.
 - Buttons in one group have equal height and equal width, and the group aligns to the content edge. Buttons with the same role have the same size on every screen.
 - The same component keeps the same place and wording on every screen. The primary action sits in the same position everywhere.
