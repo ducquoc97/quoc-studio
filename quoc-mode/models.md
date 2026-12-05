@@ -1,6 +1,6 @@
 # Model modes
 
-Exception, applied first: for a change under `home/.agents/skills`, the tester and grader always use `cheap`, whatever mode is set. Its reviewer uses `cheap` over a `budget` or `heavy` mode, unless the user names a mode for that skill task; `custom` review choices still apply. Otherwise resolve mode in this order: the latest valid user selection in this conversation, the inherited mode in the kickoff, then `budget` when Quoc mode is active. Do not ask when no mode is specified. Keep inherited `custom` role choices; ask only for missing ones. Put the mode and the resolved model and effort for every role in each kickoff, so agents continue without history.
+Exception, applied first: for a change under `home/.agents/skills`, the tester and grader always use `cheap`, whatever mode is set. Its reviewer uses `cheap` over a `budget` or `heavy` mode, unless the user names a mode for that skill task; `custom` review choices still apply. Otherwise resolve mode in this order: the latest valid user selection in this conversation, the inherited mode in the kickoff, then `budget` when Quoc mode is active. Do not ask when no mode is specified. Keep inherited `custom` role choices; ask only for missing ones, never for the tester and grader of a skill change. Put the mode and the resolved model and effort for every role in each kickoff, so agents continue without history.
 
 A mode change mid-task applies to agents started afterward; running agents keep their model. In Codex this table configures child agents only; use `/model <model> --reasoning=<level>` to change the current chat.
 
@@ -31,7 +31,7 @@ Applies to **work** and **review** only; **grade** stays fixed. After 3 unsucces
 
 ## Custom
 
-Honor the user's exact model and effort per role. Report unavailable choices instead of substituting. The merge-gate reviewer uses the user's exact review pair; if it cannot launch, do not merge. Honor a full custom model ID. If no launch method supports a custom choice, report that role blocked.
+Honor the user's exact model and effort per role, except the tester and grader of a skill change, which use `cheap`. Report unavailable choices instead of substituting. The merge-gate reviewer uses the user's exact review pair; if it cannot launch, do not merge. Honor a full custom model ID. If no launch method supports a custom choice, report that role blocked.
 
 ## Pstack and launching
 

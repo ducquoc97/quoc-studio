@@ -36,7 +36,7 @@ Starting any agent, whether a subagent or a headless run → the first line of i
 Most input is cached. A new agent or idle gap starts cold, so:
 
 - Kickoff: fixed text first (`worker.md` line, mode, model), task last. No timestamps or SHAs up top.
-- Keep one model and effort per role per task, except the escalation step in `models.md` or a new user mode; the parent never switches its own model mid-task.
+- Keep one model and effort per role per task, except the escalation step or the skill exception in `models.md`, or a new user mode; the parent never switches its own model mid-task.
 - Prefer one agent for the whole pipeline, but the author never grades its own work; reviewer and grader stay fresh.
 
 ## Terms
