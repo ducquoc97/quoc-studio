@@ -3,36 +3,36 @@
 ## Run to the end
 
 - **Done** is one of three states. `merged`: the PR merged with a posted review and a `PASS` covering its head, and After merge finished. `best-effort`: the PR is open and says why no `PASS` exists. `blocked`: progress needs a release, an irreversible action, a user-only merge, or an external constraint no authorized recovery resolves.
-- Never end a turn before done, except when `foresee` Idea awaits confirmation. A subagent report, green test, or open PR is an input to the next step.
-- One budget per PR: 3 failed attempts under unchanged conditions, or 2 fix rounds (a failed local check, real test, or review each counts), whichever comes first. Then stop repeating. A work or review agent, except the merge-gate reviewer, takes the `models.md` escalation step once, resumed if possible. Then try one different route. If that fails, end `blocked` with evidence and a recommendation. Never claim `PASS` without evidence.
+- Never end a turn before done, except when `foresee` Idea awaits confirmation. A subagent report, green test, or open PR is only an input.
+- Two caps per PR. After 3 failed attempts under unchanged conditions, a work or review agent (not the merge-gate reviewer) takes the `models.md` escalation step once, resumed if possible, tries one different route; if that fails, end `blocked`. After 2 fix rounds (a failed check, test, or review each counts), end `blocked`, with evidence and a recommendation. Never claim an unproven `PASS`.
 - Loop with the harness's own (`/goal <task>`, Copilot `--autopilot`); set its turn or cost limit.
 - Before `merged`, run `gh pr view <n> --json state,headRefOid,comments`: require `MERGED`, and the last `REVIEW` and last verdict (`PASS`) naming the head, or a head `real-test` step 6 covers.
 
 ## Scale to risk
 
-Small changes (docs, typos, one-line fixes, config without behavior change; never skills, AGENTS.md, gate rules) skip `foresee` and `production-gaps` and use ONE fresh verifier. Its `PASS` also covers later docs, comment, or wording commits; each still needs a `REVIEW`. Risky changes (data deletion, access, money, migrations, secrets, external input, concurrency, release) run `production-gaps` in full; other behavior changes keep the full process. Never scaled down: task branch, PR merge, no self-grading, a fresh verifier's real run, protected user state, and a stop before release, deleted data, or force-push.
+Small changes (docs, typos, one-line fixes and config, both without behavior change; never skills, AGENTS.md, gate rules) skip `foresee` and `production-gaps` and use ONE fresh verifier. Its `PASS` covers later docs or wording commits; each needs a `REVIEW`. Risky changes (data deletion, access, money, migrations, secrets, external input, concurrency, release) run `production-gaps` in full; other behavior changes keep the full process. Never scaled down: task branch, PR merge, no self-grading, a fresh verifier's real run, protected user state, stops before release, deleted data, or force-push.
 
 ## Gate order
 
 Cheapest first.
 
-1. **Probe**: if the goal claims an outcome, run the cheapest experiment on the real target that could disprove it; if it does, end `blocked` with the numbers.
+1. **Probe**: if the goal claims an outcome, run the cheapest real-target experiment that could disprove it; if it does, end `blocked` with the numbers.
 2. **Local checks**: build, lint, tests.
 3. **Real test** on a committed head, after `session-retro` (it commits only when it records or drops an entry).
 4. **Review**: the whole diff once, then only the delta.
 
 ## Review
 
-- Cover design, correctness, security (`security-check`; the `security-review` agent for access, secrets, or untrusted input), and regression where they apply.
+- Cover design, correctness, security (`security-check`; `security-review` agent for access, secrets, untrusted input), and regression (a test for a problem that survived two fixes) where they apply.
 - **Blocker**: wrong behavior, lost or leaked data, a failed acceptance check, a contradiction, or an unproven security, access, or data-loss risk. Everything else is a `nit`.
 - The reviewer lists every finding in one pass, marked `blocker` or `nit` with its fix, and says whether the fix changes behavior the test exercised. Re-check a fix by resuming the same reviewer with the delta; start a new one only when it cannot resume.
 
 ## Verify and ship
 
 - No CI. Open the PR after `real-test`, then post the grader's verdict unedited. The PR carries the `Retro:` line, `ui` screenshots, and a `flow-diagram` diagram for flow changes.
-- Before merge, a non-author reviewer (resumed counts) on the `models.md` review model posts a comment starting `REVIEW <head SHA> <model>`. Fix every blocker; list nits under Caveats. After a findings-only fix, resume the reviewer; rerun the real test only if the fix changes behavior it exercised. No matching review blocks the merge; only the user can approve an exception.
+- Before merge, a non-author reviewer (resumed counts) on the `models.md` review model posts a comment starting `REVIEW <head SHA> <model>`. Fix every blocker; list nits under Caveats. After a findings-only fix, resume the reviewer; rerun the real test only if the fix changed behavior it exercised. No matching review blocks the merge; only the user can approve an exception in writing on the PR.
 - Merge only when the latest `REVIEW` and the latest `PASS` both name the current head (or a covered one).
 
 ## After merge
 
-Fast-forward local `main` (`git merge --ff-only`), confirm the installed skill path holds the change, remove the clean task worktree and branch.
+Fast-forward local `main` (`git merge --ff-only`), confirm the installed skill or config path holds the change, remove the clean task worktree and branch.

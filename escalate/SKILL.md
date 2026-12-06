@@ -23,7 +23,6 @@ Only these call the advisor. A /goal or a multi-item task is not a trigger by it
 - A review or test found a second bug in code you wrote this session.
 - One item has had two continuations without a `PASS`.
 
-
 ## Steps
 
 1. **Pin the ask.** Quote the user's words and list the behaviors they asked to change. Everything else is frozen.
