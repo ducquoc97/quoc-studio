@@ -16,9 +16,10 @@ Delegate only independent work, a side task that should not block you, or a read
 1. Start with `Read <absolute path>/worker.md before anything else.` when the skill you run under has a `worker.md`, for example `quoc-mode`. Otherwise start with `Read <absolute path of the skill or doc the agent must follow>`.
 2. State the goal and the **done state** that ends the agent's work. Give the whole path to done, not one step of it.
 3. Say what you ruled out, which files and docs to read, and the scope limit. Do not hand over your hypothesis as fact.
-4. Name the output you want: a branch, a commit, a report, or a verdict, and its length limit. List the paths to read, and never paste file contents into the brief.
+4. Tell the agent to message you only at its done state or when blocked, never for progress, because each message wakes you and costs a turn.
+5. Name the output you want: a branch, a commit, a report, or a verdict, and its length limit. List the paths to read, and never paste file contents into the brief.
 
-Done when the brief names the done state and the output.
+Done when the brief names the done state, the report rule, and the output.
 
 If you cannot write a clear brief, you do not understand the task well enough to delegate it.
 
@@ -30,4 +31,5 @@ Run a headless CLI in the worktree: `codex exec`, `claude -p`, `copilot -p`, or 
 
 - A report is an input to your next step, not the reply to the user. Read the diff and run the check yourself before you accept it.
 - Never let an agent grade its own work. Use a fresh agent that did not write the change.
-- A subagent that stops, crashes, or leaves uncommitted work is not a stop. Commit its work as WIP on its branch, then give a fresh agent the original brief, the branch, and its report, or finish the work yourself.
+- A subagent that stops, crashes, or leaves uncommitted work is not a stop. First resume the same agent with a follow-up message, since it keeps its context. Only if it cannot resume, commit its work as WIP on its branch, then give a fresh agent the original brief, the branch, and its report, or finish the work yourself.
+- To re-check a fix, resume the reviewer that found it with the delta. Do not start a new agent per round.

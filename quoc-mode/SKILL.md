@@ -56,11 +56,11 @@ New agents and idle gaps start cold:
 
 ## Autonomy
 
-Run unattended once told to work. For only an idea or plan, follow Intent in `foresee`. Install missing tools and fix environments. Stop before a release, deleted data, or a force-push to a shared branch. Exhaust authorized recovery before reporting blocked.
+Run unattended once told to work. For only an idea or plan, follow Intent in `foresee`. Install missing tools and fix environments. Stop before a release, deleted data, or a force-push to a shared branch. Exhaust authorized recovery before reporting blocked, except where `workflow.md` caps fix rounds or a probe disproves the goal.
 
 ## Workflow
 
-Before planning a change or reviewing a PR, read `workflow.md` and follow its gates. Before calling a change done, a fresh agent tests it; "I tested it myself" means not done.
+Before planning a change or reviewing a PR, read `workflow.md` and follow its gates.
 
 ## Report
 

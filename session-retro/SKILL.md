@@ -9,7 +9,7 @@ Turn a hard-won fix into something the next fresh session gets for free. Notes l
 
 ## Look up (start of a task)
 
-If the file exists, `grep '^## ' docs/agents/retro.md`, then print only the matching section with `awk -v a='<area>' '/^## /{p=($0=="## "a)} p' docs/agents/retro.md`. No match means read nothing more. Lookup only reads. Run an entry's check only if it is read-only, and when it fails, drop the entry during Record in the task worktree.
+If the file exists, `grep '^## ' docs/agents/retro.md`, then print only the matching section with `awk -v a='<area>' '/^## /{p=($0=="## "a)} p' docs/agents/retro.md`. No match means read nothing more. Look up again on the first environment error (missing library, toolchain, path, permission) and after every context compaction, because a long session loses its own notes. Lookup only reads. Run an entry's check only if it is read-only, and when it fails, drop the entry during Record in the task worktree.
 
 ## Record (before the real test, same PR)
 
