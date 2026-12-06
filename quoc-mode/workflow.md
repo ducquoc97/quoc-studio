@@ -4,7 +4,7 @@
 
 - **Done** is one of three states. `merged`: the PR merged with a posted review and a `PASS` covering its head, and After merge finished. `best-effort`: the PR is open and says why no `PASS` exists. `blocked`: progress needs a release, an irreversible action, a user-only merge, or an external constraint no authorized recovery resolves.
 - Never end a turn before done, except when `foresee` Idea awaits confirmation. A subagent report, green test, or open PR is an input to the next step.
-- One budget per PR: 3 failed attempts under unchanged conditions, or 2 fix rounds (a failed local check, real test, or review each counts), whichever comes first. Then stop repeating. A work or review agent, except the merge-gate reviewer, takes the `models.md` escalation step once, resumed if possible. Then try one materially different route. If that fails, end `blocked` with evidence and a recommendation. Never bypass a failed check or claim `PASS` without evidence.
+- One budget per PR: 3 failed attempts under unchanged conditions, or 2 fix rounds (a failed local check, real test, or review each counts), whichever comes first. Then stop repeating. A work or review agent, except the merge-gate reviewer, takes the `models.md` escalation step once, resumed if possible. Then try one different route. If that fails, end `blocked` with evidence and a recommendation. Never claim `PASS` without evidence.
 - Loop with the harness's own (`/goal <task>`, Copilot `--autopilot`); set its turn or cost limit.
 - Before `merged`, run `gh pr view <n> --json state,headRefOid,comments`: require `MERGED`, and the last `REVIEW` and last verdict (`PASS`) naming the head, or a head `real-test` step 6 covers.
 
@@ -23,7 +23,7 @@ Cheapest first.
 
 ## Review
 
-- Cover design, correctness, security (`security-check`), and regression where they apply.
+- Cover design, correctness, security (`security-check`; the `security-review` agent for access, secrets, or untrusted input), and regression where they apply.
 - **Blocker**: wrong behavior, lost or leaked data, a failed acceptance check, a contradiction, or an unproven security, access, or data-loss risk. Everything else is a `nit`.
 - The reviewer lists every finding in one pass, marked `blocker` or `nit` with its fix, and says whether the fix changes behavior the test exercised. Re-check a fix by resuming the same reviewer with the delta; start a new one only when it cannot resume.
 
@@ -35,4 +35,4 @@ Cheapest first.
 
 ## After merge
 
-Fast-forward local `main` with `git merge --ff-only`, confirm the installed skill path holds the change, and remove the clean task worktree and branch.
+Fast-forward local `main` (`git merge --ff-only`), confirm the installed skill path holds the change, remove the clean task worktree and branch.

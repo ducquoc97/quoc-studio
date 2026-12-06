@@ -13,6 +13,6 @@ Output: a table of area, status, evidence, severity. Areas live in `areas.md`.
 2. **Pick areas.** Check only the areas in `areas.md` the change touches. Mark the rest `n/a: <reason>`. Done when every area has a status.
 3. **Prove it.** For each touched area, attempt a real attack in the user's own test environment, never against outside systems or real data. For a fix or a newly introduced flaw, show the attack succeeds on the flawed version and fails after the fix. When no exploit is found, use a known vulnerable fixture or other positive control to show the check can fail. Done when each touched area has attack evidence or an explicit unverified reason.
 4. **Ask.** If compliance duties or the risk budget are unclear, ask the user if interactive; otherwise write the assumed duties in the PR Caveats and continue. Done when answered or the assumption is written.
-5. **Rate.** Severity follows `blocker` and `nit` in `../quoc-mode/workflow.md` Review rounds: an exploitable flaw, exposed secret or data, or a touched area without attack evidence is a `blocker`. Done when every finding has a severity.
+5. **Rate.** Severity follows `blocker` and `nit` in `../quoc-mode/workflow.md` Review: an exploitable flaw, exposed secret or data, or a touched area without attack evidence is a `blocker`. Done when every finding has a severity.
 
-The `security-review` agent is called from the Security pass in `../quoc-mode/workflow.md`. Do not duplicate it here.
+The `security-review` agent is called from Review in `../quoc-mode/workflow.md`. Do not duplicate it here.

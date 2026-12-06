@@ -32,4 +32,4 @@ Run a headless CLI in the worktree: `codex exec`, `claude -p`, `copilot -p`, or 
 - A report is an input to your next step, not the reply to the user. Read the diff and run the check yourself before you accept it.
 - Never let an agent grade its own work. Use a fresh agent that did not write the change.
 - A subagent that stops, crashes, or leaves uncommitted work: resume the same agent first. Only if it cannot, commit its work as WIP, then give a fresh agent the original brief, the branch, and its report, or finish it yourself.
-- Any re-check (reviewer, tester, grader, advisor) resumes the same agent with the delta, to reuse its cache. Start a new one only when it cannot resume, and then give it the whole brief. Fresh means not the author, not new on every round.
+- Any re-check (reviewer, tester, grader, advisor) resumes the same agent with the delta, to reuse its cache. Start a new one only when it cannot resume, and then give it the original brief plus a short summary and log paths. Fresh means not the author, not new on every round.
