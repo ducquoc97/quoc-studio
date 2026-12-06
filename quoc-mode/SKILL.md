@@ -37,7 +37,7 @@ New agents and idle gaps start cold:
 
 - Kickoff: fixed text first (`worker.md` line, mode, model), task last, no timestamps or SHAs.
 - Keep one model and effort per role per task, except escalation, the `models.md` skill exception, or a new user mode; the parent never switches model mid-task.
-- Prefer one pipeline agent; reviewer and grader stay fresh, the author never grades.
+- Prefer one pipeline agent. Re-check by resuming the same reviewer, tester, or grader; the author never grades.
 
 ## Lenses
 

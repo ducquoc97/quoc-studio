@@ -22,7 +22,7 @@ Only Claude Code and Codex are routed. On another harness, use its best model in
 
 ## Escalation
 
-Applies to **work** and **review** only; **grade** stays fixed. After 3 unsuccessful attempts at the same task, run the next attempt on the pair below. This is the model-level step of the 3-attempt cap in `workflow.md`. If it fails too, or the pair equals the failed stage's model and effort, follow `workflow.md` for a fresh diagnosis and report escalation unavailable. The merge-gate reviewer never escalates; if its resolved pair cannot launch, the merge is blocked. In `custom`, never invent an escalation model.
+Applies to **work** and **review** only; **grade** stays fixed. After 3 unsuccessful attempts at the same task, run the next attempt on the pair below, by resuming the agent on it when the harness allows, otherwise a new agent with a short summary and log paths. This is the model-level step of the 3-attempt cap in `workflow.md`. If it fails too, or the pair equals the failed stage's model and effort, follow the one-route rule in `workflow.md` and report escalation unavailable. The merge-gate reviewer never escalates; if its resolved pair cannot launch, the merge is blocked. In `custom`, never invent an escalation model.
 
 | Mode | Claude Code | Codex |
 |---|---|---|

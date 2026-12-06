@@ -5,7 +5,7 @@ description: Keep fixes at the cause and get a read-only second opinion from a f
 
 # Escalate
 
-Long runs fail in one shape. The cause is found early, then each fix adds **compensation**: code that covers, waits for, retries, or gates around the cause instead of removing it. Each review finds a race in that compensation and the next fix compensates again. A model inside its own plan cannot see this. A fresh advisor can.
+Long runs fail in one shape: the cause is found early, then each fix adds **compensation** around it instead of removing it, each review finds a race in that, and the next fix compensates again. A model inside its own plan cannot see this. A fresh advisor can.
 
 ## Terms
 
@@ -23,7 +23,6 @@ Only these call the advisor. A /goal or a multi-item task is not a trigger by it
 - A review or test found a second bug in code you wrote this session.
 - One item has had two continuations without a `PASS`.
 
-An unknown cause is a reason to ask, not to skip.
 
 ## Steps
 
@@ -39,4 +38,4 @@ For a task with several items, keep a short table of each item and its status (`
 
 A fresh, read-only subagent from the harness's own subagent tool (`spawn_agent` in Codex with `fork_turns: "none"`, `Agent` in Claude Code, `task` in Copilot CLI), started without your history so it judges the brief and not your reasoning. Give file pointers, not pasted code. Under `quoc-mode`, use the review row of its `models.md`, including effort. Otherwise leave the model unset and set effort by difficulty: `medium` for UI, copy, config, or a small fix; `high` for backend, data, concurrency, security, or math; `xhigh` for research or a cause still `unknown` after two attempts.
 
-If the advisor and your plan still disagree after one round, ask a second advisor. Follow the advisor when the two agree.
+If the advisor and your plan still disagree after one round, resume the same advisor with your evidence once, and ask a second, fresh one only if it still disagrees. Follow the advisor when the two agree.
