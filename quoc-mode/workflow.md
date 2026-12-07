@@ -35,6 +35,13 @@ Cheapest first.
 
 ## After merge
 
-Update local `main` in the main checkout (the main worktree, never a bare-repo control dir) with `git fetch origin`, then `git merge --ff-only origin/main`. Run it even when the tree has uncommitted changes: a fast-forward refuses only when incoming commits touch the same modified files, so unrelated dirty files do not block it. Never stash, reset, or discard the user's changes to make it work. If git refuses, report its exact message and the overlapping files, and do not call the step done. Report the local `main` SHA in the final report.
+Make the main worktree identical to upstream `main`. Do it only there: never in a bare-repo control dir, a task branch, or a worktree with local commits.
+
+1. `git fetch origin`, then `git merge --ff-only origin/main`. Unrelated dirty files do not block it.
+2. If git refuses because of overlapping local changes, run `git diff --stat`. If `flake.lock` or `nix/agent-sources.json` is listed, name the tool versions that would be downgraded and re-apply those pins after the merge.
+3. Save the changes with `git stash push -u -m <unique-tag>` (never the bare form, `--autostash`, or `rebase.autoStash`: the stash stack is shared). Merge, then `git stash apply <sha>`, finding the sha with `git stash list --format='%H %gs'`. On success, drop the entry by re-finding its tag.
+4. If the apply conflicts, upstream wins: `git reset --hard origin/main`, keep the stash entry, and report its tag and sha.
+
+Report the local `main` SHA in the final report.
 
 Then confirm the installed skill or config path holds the change, and remove the clean task worktree and branch.
