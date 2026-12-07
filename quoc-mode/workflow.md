@@ -35,12 +35,12 @@ Cheapest first.
 
 ## After merge
 
-Make the main worktree identical to upstream `main`. Do it only there: never in a bare-repo control dir, a task branch, or a worktree with local commits.
+Make the main worktree identical to upstream `main` (except re-applied pins). Do it only there: never in a bare-repo control dir, a task branch, or a worktree with local commits.
 
 1. `git fetch origin`, then `git merge --ff-only origin/main`. Unrelated dirty files do not block it.
-2. If git refuses because of overlapping local changes, run `git diff --stat`. If `flake.lock` or `nix/agent-sources.json` is listed, name the tool versions that would be downgraded and re-apply those pins after the merge.
-3. Save the changes with `git stash push -u -m <unique-tag>` (never the bare form, `--autostash`, or `rebase.autoStash`: the stash stack is shared). Merge, then `git stash apply <sha>`, finding the sha with `git stash list --format='%H %gs'`. On success, drop the entry by re-finding its tag.
-4. If the apply conflicts, upstream wins: `git reset --hard origin/main`, keep the stash entry, and report its tag and sha.
+2. If git refuses because local changes or untracked files overlap the incoming commits, run `git diff --stat`. If it says "Not possible to fast-forward" (local `main` diverged), report and stop.
+3. Save the changes with `git stash push -u -m <unique-tag>` (never the bare form, `--autostash`, or `rebase.autoStash`: the stash stack is shared). Merge, then `git stash apply <sha>`, finding the sha with `git stash list --format='%gd %H %gs'`. On success, drop the entry by re-finding its tag.
+4. If the apply conflicts, upstream wins: `git reset --hard origin/main`, keep the stash entry, and report its tag and sha, and any untracked files left behind (report them, do not delete). If `flake.lock` or `nix/agent-sources.json` was in the `git diff --stat`, name the tool versions the reset downgrades and restore those pins with `git checkout <sha> -- <file>`.
 
 Report the local `main` SHA in the final report.
 
