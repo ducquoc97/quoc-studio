@@ -35,4 +35,6 @@ Cheapest first.
 
 ## After merge
 
-Fast-forward local `main` (`git merge --ff-only`), confirm the installed skill or config path holds the change, remove the clean task worktree and branch.
+Update local `main` in the main checkout (the main worktree, never a bare-repo control dir) with `git fetch origin`, then `git merge --ff-only origin/main`. Run it even when the tree has uncommitted changes: a fast-forward refuses only when incoming commits touch the same modified files, so unrelated dirty files do not block it. Never stash, reset, or discard the user's changes to make it work. If git refuses, report its exact message and the overlapping files, and do not call the step done. Report the local `main` SHA in the final report.
+
+Then confirm the installed skill or config path holds the change, and remove the clean task worktree and branch.
