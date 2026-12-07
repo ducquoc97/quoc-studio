@@ -25,12 +25,12 @@ Cheapest first.
 
 - Cover design, correctness, security (`security-check`; `security-review` agent for access, secrets, untrusted input), and regression (a test for a problem that survived two fixes) where they apply.
 - **Blocker**: wrong behavior, lost or leaked data, a failed acceptance check, a contradiction, or an unproven security, access, or data-loss risk. Everything else is a `nit`.
-- The reviewer lists every finding in one pass, marked `blocker` or `nit` with its fix, and says whether the fix changes behavior the test exercised. Re-check a fix by resuming the same reviewer with the delta; start a new one only when it cannot resume.
+- The reviewer lists every finding in one pass, marked `blocker` or `nit` with its fix, and says whether the fix changes behavior the test exercised. Re-check a fix with the delta under the `delegate` resume limit.
 
 ## Verify and ship
 
 - No CI. Open the PR after `real-test`, then post the grader's verdict unedited. The PR carries the `Retro:` line, `ui` screenshots, and a `flow-diagram` diagram for flow changes.
-- Before merge, a non-author reviewer (resumed counts) on the `models.md` review model posts a comment starting `REVIEW <head SHA> <model>`. Fix every blocker; list nits under Caveats. After a findings-only fix, resume the reviewer; rerun the real test only if the fix changed behavior it exercised. No matching review blocks the merge; only the user can approve an exception in writing on the PR.
+- Before merge, a non-author reviewer (resumed counts) on the `models.md` review model posts a comment starting `REVIEW <head SHA> <model>`. Fix every blocker; list nits under Caveats. After a findings-only fix, re-check with the same reviewer if the `delegate` resume limit allows; rerun the real test only if the fix changed behavior it exercised. No matching review blocks the merge; only the user can approve an exception in writing on the PR.
 - Merge only when the latest `REVIEW` and the latest `PASS` both name the current head (or a covered one).
 
 ## After merge

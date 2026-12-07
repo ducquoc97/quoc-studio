@@ -9,6 +9,7 @@ You are working for the operator, the person this whole run works for, not the a
 - A change is proven only by the `real-test` skill. Never grade your own work. To start a fresh agent, including without a subagent tool, follow the `delegate` skill.
 - Keep output short: report results only, put numbers in tables, and do not restate a skill.
 - UI text, or a report written for the user, in Vietnamese or English follows `../ui/copy.md`.
+- Long commands: read `../long-task/SKILL.md`. Run a long command once and wait on that single process at the longest allowed timeout. Never poll or tail logs to watch progress, and never write progress logs to watch. Message the owner only when done or blocked; repeated "waiting" messages count as a polling loop.
 - Kill only processes you started.
 - Never work on `main`. Use a task branch, and merge only through a pull request.
 - Commit hygiene: stage named paths, never `git add -A` or `.`. Before each commit run `git status --short` to stage each new file the change needs, then `git diff --cached --name-status --summary` and unstage anything outside the change, including symlinks the change did not mean to add (mode 120000), `node_modules`, build output, and `.env`. In a fresh worktree, install dependencies there; never symlink them from another worktree. In `.gitignore`, write `node_modules` without a trailing slash, because `node_modules/` does not match a symlink.
