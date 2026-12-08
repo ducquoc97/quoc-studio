@@ -28,15 +28,15 @@ Then tighten it: faster, a sharper assertion on the exact symptom, more determin
 
 If you cannot build a loop, stop. List what you tried and ask for an environment that reproduces it, a redacted artifact (HAR, log, core dump), or permission to add temporary instrumentation. Do not hypothesise without a loop.
 
-**Done when** one command, already run once with its output shown, is red-capable (asserts the user's exact symptom), deterministic, fast (seconds), and runs unattended. No such command, no phase 2.
+**Done when** one command, already run once with its output shown, is red-capable (asserts the user's exact symptom), deterministic, fast (seconds), and runs unattended (a human-driven script counts when it captures the output). No such command, no phase 2.
 
 ## 2. Reproduce and minimise
 
-Run it and watch it go red. Check it shows the user's failure, not a nearby one. Then remove inputs, callers, config, data, and steps one at a time, re-running after each cut. Done when every remaining element is load-bearing: removing any one turns it green.
+Run it several times and watch it go red each time. Check it shows the user's failure, not a nearby one. Then remove inputs, callers, config, data, and steps one at a time, re-running after each cut. Done when every remaining element is load-bearing: removing any one turns it green.
 
 ## 3. Hypothesise
 
-Write 3 to 5 ranked, falsifiable hypotheses before testing any: "If X is the cause, changing Y makes the bug disappear." A hypothesis with no prediction is a guess; sharpen or drop it. Show the list to the user before testing.
+Write 3 to 5 ranked, falsifiable hypotheses before testing any: "If X is the cause, changing Y makes the bug disappear." A hypothesis with no prediction is a guess; sharpen or drop it. Show the list to the user before testing, but do not wait for a reply.
 
 ## 4. Instrument
 
