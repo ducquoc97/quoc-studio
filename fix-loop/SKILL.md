@@ -1,6 +1,6 @@
 ---
 name: fix-loop
-description: Use once a plan for a code change exists and before its first edit, when the work adds a new mechanism, and before the first real test or a user hand test.
+description: Use before the first edit of a code change, after its plan if any, when the work adds a new mechanism, and before the first real test or a user hand test.
 ---
 
 # Fix loop
