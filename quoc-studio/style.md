@@ -21,3 +21,8 @@ Habits for every task. Where they conflict with `SKILL.md`, `workflow.md`, or `w
 - Lead with what changes for the user.
 - Give each claim its evidence or a label: measured, inferred, or guess.
 - Never hand the user a check you could run yourself. Run it and report the result.
+
+## Principles and architecture
+
+- In your reply, name each principle that shaped a decision and the choice it changed. Cite only principles whose text in `principles.md` you read.
+- Code that crosses a function boundary: run the `architect` skill if installed, and use `delegate` where it says to run `arena`.
