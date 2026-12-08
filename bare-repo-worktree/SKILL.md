@@ -1,6 +1,6 @@
 ---
 name: bare-repo-worktree
-description: Manage Git repositories that use a hidden bare repository and sibling full or sparse worktrees. Use this skill only when the repository has the hidden-bare layout with a .bare directory and a .git pointer file. Trigger it whenever the user asks to create or initialize that workspace, start work from its stable main worktree, move a task into a new branch worktree, create a focused checkout for selected files or paths, locate a branch worktree, list worktrees, or remove a worktree. Do not use it for an ordinary repository whose .git is a directory.
+description: Manage Git repositories that use a hidden bare repository and sibling full or sparse worktrees. Use this skill when the repository has the hidden-bare layout (a .bare directory and a .git pointer file), or when the user wants an ordinary clone converted to it. Trigger it whenever the user asks to create or initialize that workspace, start work from its stable main worktree, move a task into a new branch worktree, create a focused checkout for selected files or paths, locate a branch worktree, list worktrees, or remove a worktree. For an ordinary clone, convert only on request.
 user-invocable: true
 ---
 
