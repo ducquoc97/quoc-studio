@@ -42,7 +42,6 @@ New agents and idle gaps start cold:
 ## Lenses
 
 - Optional release workflow optimization: ci-release.
-- Performance: hot paths, builds, CI, APIs, pages, UI actions, models: optimize-performance.
 - Security: auth, permissions, input, secrets, deps, CI → security-check.
 - Flow: code, architecture, or flow changes: flow-diagram.
 - UI: anything users see: ui.
@@ -60,7 +59,7 @@ Run unattended once told to work. For only an idea or plan, follow Intent in `fo
 
 ## Workflow
 
-Before planning a change or reviewing a PR, read `workflow.md` and follow its gates.
+Before planning a change or reviewing a PR, read `workflow.md` and follow its gates, its Rounds table, and its Brief step.
 
 ## Report
 

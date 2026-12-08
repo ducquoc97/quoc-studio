@@ -22,6 +22,7 @@ Only these call the advisor. A /goal or a multi-item task is not a trigger by it
 - The plan adds a second mechanism for the same item.
 - A review or test found a second bug in code you wrote this session.
 - One item has had two continuations without a `PASS`.
+- One PR has had two fix rounds, or a work agent proposed a design, interface, or naming.
 
 ## Steps
 

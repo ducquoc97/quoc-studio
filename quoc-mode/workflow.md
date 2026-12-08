@@ -21,6 +21,21 @@ Cheapest first.
 3. **Real test** on a committed head, after `session-retro` (it commits only when it records or drops an entry).
 4. **Review**: the whole diff once, then only the delta.
 
+## Rounds
+
+Measured over 4 days (33 PRs, 163 review and 184 test agents): 12 PRs had 3 or more review rounds, 11 had 3 or more test rounds, and the worst had 13 reviews and 14 tests. The 2-round cap was never counted, so it never fired. Keep this table in your notes, one row per PR:
+
+| PR | head | fix rounds | reviews | tests |
+|---|---|---|---|---|
+
+- A fix round is one fix commit after a failed review or test. At 2, call the `escalate` advisor before the next tester or reviewer. At 3, end `blocked`.
+- One tester per head. Re-test only when the fix changed behavior the last test ran; re-review only the delta.
+- Grade and test agents for one PR stay one pipeline (resume), not a new agent each round.
+
+## Brief
+
+In the envi session both design and naming agents ran on Sonnet with no advisor, and the user saw requests made before the sources were read. Before any kickoff, read the files, logs, and docs the task names and put their paths in it. A work agent's first report lists what it read; a design or naming proposal from a work agent goes to the `escalate` advisor before you build on it.
+
 ## Review
 
 - Cover design, correctness, security (`security-check`; `security-review` agent for access, secrets, untrusted input), and regression (a test for a problem that survived two fixes) where they apply.
