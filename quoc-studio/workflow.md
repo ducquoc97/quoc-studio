@@ -65,3 +65,5 @@ Then confirm the installed skill or config path holds the change, and remove the
 - Reviewing a diff against a spec or coding standards: [review-axes.md](./review-axes.md).
 - Designing a module, deepening one, or placing a seam: [design-vocab.md](./design-vocab.md).
 - Recording a glossary term in `CONTEXT.md` or an ADR: [domain-docs.md](./domain-docs.md).
+- Writing a PR body: [pr-body.md](./pr-body.md).
+- Writing or editing a skill, `AGENTS.md`, or `CLAUDE.md`: [writing-for-agents.md](./writing-for-agents.md).
