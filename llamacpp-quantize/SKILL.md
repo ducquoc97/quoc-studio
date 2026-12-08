@@ -9,9 +9,13 @@ Produce a reproducible quantized model meeting the user's quality, size, speed,
 platform and resource constraints. Keep updates and output short; save detailed
 logs as artifacts. Follow user instructions on runners, storage and publication.
 Use `llamacpp-speed` when speed optimization is also requested.
+A plan names the baseline, candidates, gates, platforms and delivery.
 
 ## Establish the baseline
 
+- Read the shipped quantization level and resource budget in the repo. If the
+  request conflicts with them (for example a larger file than the shipped one
+  under a fixed memory budget), state the conflict before planning.
 - Inspect model architecture, license, source revision, deployed runtime and
   conversion support. Pin the source, converter, llama.cpp and dependency
   revisions and input hashes. Preserve the original high-precision weights.
@@ -39,8 +43,8 @@ tune tensor choices to one. Use an importance matrix only if the user asks for
 it, and then build it from broad, mixed data that covers every language and
 task the model supports; record that coverage, and keep it disjoint from the
 held-out inputs. If the user asks for calibration tuned to one language or
-task, decline and say why. Lower tensor error does not by
-itself prove better quality. Compare candidates against the baseline
+task, decline and say why. Lower tensor error does not by itself prove better
+quality. Compare candidates against the baseline
 on held-out cases across the languages and tasks the model supports, including
 edge cases and output completeness. Check that no language or task regresses
 against the baseline beyond the gate. Perplexity alone does not prove downstream quality. Measure size,
@@ -58,13 +62,6 @@ or quality. A GGUF file is portable only to runtimes supporting its architecture
 and quantization types; verify each target. If native access is unavailable,
 record the missing checks and do not claim cross-platform qualification.
 
-Record the selected model in the project's autoresearch lane: source and runtime
-pins, conversion and quantization commands, tensor overrides, imatrix identity
-and its data coverage when used, seeds, checksums, evaluation evidence and
-rebuild steps. Store code and manifests in the repo and large inputs and weights in the
-designated artifact storage, with retrievable locations and SHA256. Verify after
-upload and fresh download. Rebuild from the recorded inputs and test the result;
-document any path-dependent metadata and distinguish byte and content hashes.
-This record does not require starting an autoresearch runner. Respect privacy and authorization for publishing,
+Record the selected model as `delivery.md` says. Respect privacy and authorization for publishing,
 merging and deployment. Report the selected candidate, gates and limitations
 concisely; never claim an unmeasured speed or quality result.
