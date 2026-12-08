@@ -20,7 +20,7 @@ Use `llamacpp-speed` when speed optimization is also requested.
   Keep the model general: do not tune it to one language or task. If the user
   names a task or language, use it only as an evaluation gate. Freeze separate
   held-out inputs and record provenance, license, preprocessing and seeds.
-  Measure the original or higher-precision baseline with the same task,
+  Measure the original or higher-precision baseline on the same evaluation set,
   integration path and hardware conditions.
 
 ## Quantize and select
@@ -37,7 +37,9 @@ Compare feasible quantization levels and per-tensor mixed precision. Do not use
 calibration (an importance matrix) tuned to one language or task, and do not
 tune tensor choices to one. Use an importance matrix only if the user asks for
 it, and then build it from broad, mixed data that covers every language and
-task the model supports; record that coverage. Lower tensor error does not by
+task the model supports; record that coverage, and keep it disjoint from the
+held-out inputs. If the user asks for calibration tuned to one language or
+task, decline and say why. Lower tensor error does not by
 itself prove better quality. Compare candidates against the baseline
 on held-out cases across the languages and tasks the model supports, including
 edge cases and output completeness. Check that no language or task regresses
