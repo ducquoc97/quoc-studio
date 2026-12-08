@@ -15,9 +15,9 @@ Set the model mode for a conversation with `setup-quoc-studio`.
 
 Clone this repo, then copy or symlink the folders you need into your harness's skills folder, for example `~/.claude/skills/<name>` or `~/.agents/skills/<name>`. Keep the folders side by side: skills link to each other as `../<name>/SKILL.md`.
 
-Core set: `quoc-studio`, `quoc-skill-creator`, `setup-quoc-studio`, `delegate`, `escalate`, `real-test`, `session-retro`, `production-gaps`, `foresee`, `decision-gate`, `probe-issue`, `long-task`, `code-literature-review`, `implicit-state`, `security-check`, `flow-diagram`, `optimize-performance`.
+Core set: `quoc-studio`, `quoc-skill-creator`, `setup-quoc-studio`, `delegate`, `escalate`, `real-test`, `session-retro`, `production-gaps`, `foresee`, `decision-gate`, `probe-issue`, `long-task`, `code-literature-review`, `implicit-state`, `security-check`, `flow-diagram`, `optimize-performance`, `unslop`.
 
-Extras you can skip: `ui`, `bare-repo-worktree`, `build-speed`, `ci-release`, `harness-handoff`, `autoresearch-*`, `llamacpp-*`, `architect`, `tdd`, `typescript-best-practices`, `diagnosing-bugs`. The core uses them only when installed.
+Extras you can skip: `ui`, `bare-repo-worktree`, `build-speed`, `ci-release`, `harness-handoff`, `autoresearch-*`, `llamacpp-*`, `architect`, `tdd`, `typescript-best-practices`, `diagnosing-bugs`, `technical-writing`. The core uses them only when installed.
 
 Run `scripts/check.sh` after editing: it checks front matter and that every relative link resolves. `core.txt` lists the core set.
 
