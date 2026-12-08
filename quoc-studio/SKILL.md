@@ -25,6 +25,7 @@ Starting any agent (subagent or headless) → its kickoff's first line is `Read 
 - A change to something that runs, before merge → **probe-issue**.
 - Code whose behavior depends on order, timing, or environment → **implicit-state**.
 - Before calling any change done, and before opening or merging a PR → **real-test**: a risky change gets a tester and a separate grader.
+- A task that needs a real test, a push, or a user hand test, and a PR at its second fix round → **fix-loop**.
 - A fix compensating for a known cause, a change to frozen behavior, a second mechanism for one item, or a second bug in your new code → **escalate**.
 - Task start (look up fixes), and before every PR's real test (it records only after 3 or more failed attempts) → **session-retro**.
 - An unclear request, how or why code works, a catch-up, a recall of earlier chats, a change's blast radius, a decision log, docs-site design, or article writing → read `more-skills.md`.
