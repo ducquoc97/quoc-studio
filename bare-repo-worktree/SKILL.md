@@ -58,10 +58,12 @@ the worktree and find the control directory from
 `git rev-parse --git-common-dir`. Run worktree lifecycle commands from that
 control directory. Do not create a second clone inside an existing worktree.
 
-If `.git` is a directory instead of a pointer file, this hidden-bare skill does
-not apply. Do not create `.bare`, replace `.git`, or treat the repository root
-as a bare control directory. Use the repository's ordinary Git worktree
-workflow, or ask the user whether they want to convert the repository first.
+If `.git` is a directory instead of a pointer file, the repository is an
+ordinary clone. Do not create `.bare` or replace `.git` by hand. Follow
+[`convert.md`](convert.md): it moves the checkout into a folder named after the
+current branch (`master`, `main`, or whatever the user has) under a new control
+directory. Convert only when the user asked for worktrees or this layout; if
+they only mentioned worktrees in passing, ask first.
 
 ## Start implementation from the main worktree
 
@@ -135,7 +137,8 @@ Otherwise keep the local and remote branch unless the user asks to delete them.
 
 - Inspect paths, branch names, remotes, and existing worktrees before acting.
 - Never overwrite a non-empty destination directory, an existing `.bare`
-  repository, or an existing `.git` file. Stop and report the conflict.
+  repository, or an existing `.git` file. Stop and report the conflict. The
+  one move of an ordinary clone's own files is the conversion in `convert.md`.
 - Never use `git worktree add --force` unless the user explicitly requests it
   after the branch and current worktree state are understood.
 - Before removing a worktree, run `git -C <worktree> status --short` and stop
@@ -217,6 +220,12 @@ worktree. Worktrees already share the `.bare` history, so sparse checkout
 reduces the working files without creating a second Git object database. Use a
 full worktree only when the user needs the whole tree or the task needs files
 outside the requested paths.
+
+After creating a full worktree, run `git -C <path> submodule update --init`
+when the repository has a `.gitmodules` file, and link any shared data listed
+in `.shared/links.txt` as [`shared-data.md`](shared-data.md) describes. Large
+data that is not code, and Git LFS files, belong in `.shared`, not in each
+worktree.
 
 Check that `path` does not already exist and that `branch` is not already
 checked out by another worktree:
