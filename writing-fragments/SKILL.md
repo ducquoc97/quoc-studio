@@ -7,7 +7,7 @@ Ported from pstack.
 
 # Writing fragments
 
-Pure explore. Widen what could be written, and do not commit to structure. Structure is `../writing-shape/SKILL.md` or `../writing-beats/SKILL.md`. Run a grilling session that interviews the user relentlessly about what they want to write, and collect fragments. Output: one markdown file of fragments. Done when the user says to stop, and every fragment from the session is in the file.
+Pure explore. Widen what could be written, and do not commit to structure. Structure is `writing-shape` or `writing-beats`. Run a grilling session that interviews the user relentlessly about what they want to write, and collect fragments. Output: one markdown file of fragments. Done when the user says to stop, and every fragment from the session is in the file.
 
 1. **Find the path.** If the user gave no path, ask once where to save, then remember it. Done when the path is known.
 2. **Start the file.** On first write, put a single H1 with a working title and nothing else: no metadata, no table of contents, no date. Done when the file has the H1.
