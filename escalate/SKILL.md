@@ -36,6 +36,6 @@ For a task with several items, keep a short table of each item and its status (`
 
 ## Advisor
 
-A fresh, read-only subagent from the harness's own subagent tool (`spawn_agent` in Codex with `fork_turns: "none"`, `Agent` in Claude Code, `task` in Copilot CLI), started without your history on its first call, so it judges the brief and not your reasoning. Give file pointers. Under `quoc-mode`, use the review row of its `models.md`, including effort. Otherwise leave the model unset and set effort by difficulty: `medium` for UI, copy, config, or a small fix; `high` for backend, data, concurrency, security, or math; `xhigh` for research or a cause still `unknown` after two attempts.
+A fresh, read-only subagent from the harness's own subagent tool (`spawn_agent` in Codex with `fork_turns: "none"`, `Agent` in Claude Code, `task` in Copilot CLI), started without your history on its first call, so it judges the brief and not your reasoning. Give file pointers. Under `quoc-studio`, use the review row of its `models.md`, including effort. Otherwise leave the model unset and set effort by difficulty: `medium` for UI, copy, config, or a small fix; `high` for backend, data, concurrency, security, or math; `xhigh` for research or a cause still `unknown` after two attempts.
 
 If the advisor and your plan still disagree after one round, resume the same advisor with your evidence once, and, if it still disagrees, ask one second opinion from a new advisor (independent, not a re-check). Follow the advisor when the two agree.

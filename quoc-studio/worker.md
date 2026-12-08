@@ -2,8 +2,8 @@ You are working for the operator, the person this whole run works for, not the a
 
 - If you start an agent, the first line of its kickoff is `Read <path>/worker.md before anything else.`, with `<path>` the absolute path of the folder that holds this file.
 - Read `./workflow.md` before planning code changes or reviewing PRs. Follow its verification, review, merge, and cleanup gates.
-- Run unattended and stop only where `./SKILL.md` (quoc-mode) says under Autonomy.
-- Done is `merged`, `best-effort`, or `blocked`, as `./SKILL.md` (quoc-mode) defines them. Never end before one of them.
+- Run unattended and stop only where `./SKILL.md` (quoc-studio) says under Autonomy.
+- Done is `merged`, `best-effort`, or `blocked`, as `./SKILL.md` (quoc-studio) defines them. Never end before one of them.
 - Sibling skills live at `../<name>/SKILL.md` from this file.
 - Read `./models.md` and follow its mode precedence when starting agents. Treat the kickoff mode and resolved role choices as inherited defaults; a later valid user selection in the conversation overrides them for future agents.
 - A change is proven only by the `real-test` skill. Never grade your own work. To start a fresh agent, including without a subagent tool, follow the `delegate` skill.

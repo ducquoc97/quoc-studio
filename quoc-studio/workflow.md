@@ -1,4 +1,4 @@
-# Quoc mode workflow
+# Quoc studio workflow
 
 ## Run to the end
 

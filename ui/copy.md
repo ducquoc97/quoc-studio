@@ -1,6 +1,6 @@
 # Copy
 
-Use for UI text or a report in Vietnamese or English. It builds on the global "plain technical language" rule in `AGENTS.md` and does not repeat it. It covers word choice and tone only; length and structure follow `AGENTS.md` and, when quoc-mode is active, `../quoc-mode/worker.md`.
+Use for UI text or a report in Vietnamese or English. It builds on the global "plain technical language" rule in `AGENTS.md` and does not repeat it. It covers word choice and tone only; length and structure follow `AGENTS.md` and, when quoc-studio is active, `../quoc-studio/worker.md`.
 
 ## Both languages
 

@@ -1,9 +1,9 @@
 ---
-name: quoc-mode
+name: quoc-studio
 description: Plan and review code changes with production gap discovery, reference projects, and verification through merge. Use at the start of any task that changes code, even when no PR is mentioned yet, and when reviewing a PR or branch.
 ---
 
-# Quoc mode
+# Quoc studio
 
 Use with `poteto-mode`; `workflow.md` has the gates.
 
@@ -14,7 +14,7 @@ Skills: `../<name>/SKILL.md`.
 Starting any agent (subagent or headless) → its kickoff's first line is `Read <absolute path of this folder>/worker.md before anything else.`, then goal, done state, task, and `models.md` choices.
 
 - At the start and end of an idea or large task → **foresee** (skip for small changes).
-- The user sets future Quoc and Pstack agent mode with `$setup-quoc-mode [budget|cheap|heavy|custom]`; the parent model stays.
+- The user sets future Quoc and Pstack agent mode with `$setup-quoc-studio [budget|cheap|heavy|custom]`; the parent model stays.
 - Before planning a large or risky change (data deletion, access, money, migrations, secrets, external input, concurrency, release) → **production-gaps**, run in full, never skipped or by hand.
 - Internal Jira or wiki requests on WSL → **atlassian-pal**.
 - Waiting on a long command or delegated task → **long-task**.
