@@ -5,17 +5,22 @@ Use this when `.git` is a directory (an ordinary clone) and the user asked for w
 ## Preconditions
 
 ```sh
-root="$(git rev-parse --show-toplevel)"; cd "$root"
-test -d .git                          # an ordinary clone, not a worktree
-test ! -e .bare
-branch="$(git branch --show-current)" # master, main, trunk, or any other name
-test -n "$branch"                     # not detached
-git diff --quiet && git diff --cached --quiet   # no tracked changes
-test "$(git worktree list --porcelain | grep -c '^worktree ')" -eq 1
-for f in MERGE_HEAD CHERRY_PICK_HEAD REVERT_HEAD rebase-merge rebase-apply; do test ! -e ".git/$f"; done
-test -z "$(git ls-files -v | grep '^[Sh]')"   # no skip-worktree or assume-unchanged files
+stop() { echo "STOP: $1" >&2; false; }
+root="$(git rev-parse --show-toplevel)" && cd "$root" &&
+test -d .git || stop "not an ordinary clone"
+test ! -e .bare || stop ".bare exists"
+branch="$(git branch --show-current)"        # master, main, trunk, or any other name
+test -n "$branch" || stop "detached HEAD"
+git diff --quiet && git diff --cached --quiet || stop "tracked changes"
+test "$(git worktree list --porcelain | grep -c '^worktree ')" -eq 1 || stop "more than one worktree"
+for f in MERGE_HEAD CHERRY_PICK_HEAD REVERT_HEAD rebase-merge rebase-apply; do
+  test ! -e ".git/$f" || stop "$f in progress"
+done
+test -z "$(git ls-files -v | grep '^[Sh]')" || stop "skip-worktree or assume-unchanged file"
 before="$(mktemp)"; git status --short --ignored > "$before"
 ```
+
+Run the block as one command and go on only if it prints no `STOP:` line.
 
 `reset` drops skip-worktree bits, so stop if any file has one. Keep `$before`: Verify compares with it.
 
@@ -23,7 +28,7 @@ Untracked and ignored files are fine: they move with the checkout. The folder na
 
 ## Submodules
 
-A converted checkout cannot keep its submodule checkouts, because their `.git` files point at `../.git/modules/...`. If `.gitmodules` exists, run `git submodule status` first. Stop if any module shows `+`, has local or unpushed work, or has ignored files (`git -C <module> status --short --ignored` must print nothing), because `deinit` deletes the module's working folder. Otherwise run `git submodule deinit --all` before the move and `git submodule update --init` after it.
+A converted checkout cannot keep its submodule checkouts, because their `.git` files point at `../.git/modules/...`. If `.gitmodules` exists, run `git submodule status` first. Stop if any module shows `+`, has local or unpushed work, or has ignored files (`git -C <module> status --short --ignored` must print nothing), because `deinit` deletes the module's working folder. Otherwise run `git submodule deinit --all` before the move and `git submodule update --init` after it. The old `.bare/modules` stays behind and can be deleted later; the new worktree clones its modules again.
 
 ## Move
 

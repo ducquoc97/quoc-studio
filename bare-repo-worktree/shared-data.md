@@ -28,8 +28,8 @@ Run this from the control directory. `C` is the control directory and `W` is the
 
 ```sh
 while IFS= read -r p; do
-  p="${p#"${p%%[![:space:]]*}"}"; p="${p%"${p##*[![:space:]]}"}"
-  case "$p" in ''|'#'*) continue ;; esac
+  p="${p#"${p%%[![:space:]]*}"}"; p="${p%"${p##*[![:space:]]}"}"; p="${p%/}"
+  case "$p" in ''|'#'*) continue ;; /*|..|../*|*/..|*/../*) echo "skip, bad path: $p"; continue ;; esac
   target="$W/$p"
   if [ -e "$target" ] || [ -L "$target" ]; then printf 'skip, exists: %s\n' "$p"; continue; fi
   mkdir -p -- "$(dirname -- "$target")"
@@ -39,7 +39,7 @@ while IFS= read -r p; do
 done < "$C/.shared/links.txt"
 ```
 
-Blank lines and lines starting with `#` are ignored. A path that already exists in the worktree is reported and skipped, never overwritten.
+Blank lines and lines starting with `#` are ignored. A trailing `/` is removed, and absolute paths or paths with `..` are skipped. A path that already exists in the worktree is reported and skipped, never overwritten.
 
 Ignore the link in Git without a trailing slash: write `datasets`, not `datasets/`, because a slash pattern matches only folders and a symlink is not one. Add the pattern to `.gitignore`, or to `.bare/info/exclude` to keep it local.
 
