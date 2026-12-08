@@ -125,7 +125,7 @@ approves cleanup:
 ```sh
 git -C <task-root> status --short
 git -C <task-root> submodule deinit --all   # only when it has submodules; git refuses to remove them otherwise
-git -C <control-root> worktree remove <task-root>
+git -C <control-root> worktree remove <task-root>   # with submodules add --force: git still refuses after deinit
 git -C <control-root> worktree list
 ```
 

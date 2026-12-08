@@ -36,7 +36,7 @@ while IFS= read -r p; do
   up=""; n="$(printf '%s' "$p" | awk -F/ '{print NF}')"
   while [ "$n" -gt 0 ]; do up="../$up"; n=$((n - 1)); done
   ln -sn -- "${up}.shared/$p" "$target"
-done < "$C/.shared/links.txt"
+done < <(cat "$C/.shared/links.txt"; echo)
 ```
 
 Blank lines and lines starting with `#` are ignored. A trailing `/` is removed, and absolute paths or paths with `..` are skipped. A path that already exists in the worktree is reported and skipped, never overwritten.
