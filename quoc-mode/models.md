@@ -29,7 +29,7 @@ Judgment work runs on the **hard pair**, so the stronger model runs only where i
 | A design, interface, or naming | Edits that follow an agreed design |
 | A choice among options that `decision-gate` covers | Tests, builds, and fixes with a known cause |
 | A `production-gaps` plan, when delegated | Research and file reads |
-| A bug diagnosis after one failed fix | |
+| A bug diagnosis after one failed fix (`diagnosing-bugs`) | |
 | Re-checking a non-hard agent's proposal before you build on it | |
 
 This is an exception to the never-stronger rule below, and applies in a skill change too. Grading keeps its own row. Only the design-or-naming trigger of `escalate` skips a hard agent; its other triggers still apply. Re-checking a non-hard proposal on the hard pair is that trigger's advisor call, not a second check.

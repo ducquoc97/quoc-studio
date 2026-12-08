@@ -28,7 +28,7 @@ Keep this table in the PR description, so a handoff keeps it, one row per PR:
 | PR | head | fix rounds | reviews | tests |
 |---|---|---|---|---|
 
-A fix round is one fix commit after a failed check, a failed test, or a review with a blocker; a nit-only fix is not a round. Count it here; an uncounted cap never fires.
+A fix round is one fix commit after a failed check, a failed test, or a review with a blocker; a nit-only fix is not a round. Count it here; an uncounted cap never fires. At the second fix round, before the advisor, apply `principle-attack-the-premise`: write the one premise both fixes shared and test it.
 
 ## Brief
 
