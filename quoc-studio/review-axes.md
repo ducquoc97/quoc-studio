@@ -45,4 +45,4 @@ Start two fresh subagents at once (`delegate`), each with the diff commands and 
 
 ## 5. Report
 
-Report under `## Standards` and `## Spec`, each finding marked `blocker` or `nit` per `workflow.md`. Do not merge or rerank across axes. End with findings per axis and the worst in each.
+Report under `## Standards` and `## Spec`, each finding marked `blocker` or `nit` per `workflow.md`. Do not merge or rerank across axes. End with findings per axis, worst first.
