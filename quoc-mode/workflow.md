@@ -32,7 +32,7 @@ A fix round is one fix commit after a failed check, a failed test, or a review w
 
 ## Brief
 
-Before any kickoff, read the files, logs, and docs the task names and put their paths in it. A design, interface, or naming goes to a `hard` agent (`models.md`), then the `escalate` triggers.
+Before any kickoff, read the files, logs, and docs the task names and put their paths in it. A design, interface, or naming goes to a `hard` agent (`models.md`); a non-hard agent's proposal follows the `escalate` triggers.
 
 ## Review
 

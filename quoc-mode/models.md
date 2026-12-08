@@ -22,16 +22,17 @@ Only Claude Code and Codex are routed. On another harness, use its best model in
 
 ## Hard work
 
-Work that needs judgment goes to the **review** row's model, and everything else stays on the work row, so Opus runs only where it pays. A kickoff for any of these says `hard` and carries the review pair:
+Judgment work runs on the **hard pair**, so the stronger model runs only where it pays. The parent marks a task `hard` at kickoff and puts the pair in it; a work agent never upgrades itself. Hard pair: `opus`, medium (Codex `sol`, medium) in `budget` and `cheap`; in `heavy` the work row already is that pair; in `custom`, the user's review pair, never invented.
 
-| Hard work (run on the review pair) | Stays on the work row |
+| Hard work | Stays on the work row |
 |---|---|
-| A design, interface, naming, or choice among options | Edits that follow an agreed design |
-| A plan for a large or risky change (`production-gaps`) | Tests, builds, and fixes with a known cause |
-| Diagnosing a bug after one failed fix | Research and file reads |
-| A work agent's proposal you are about to build on | Grading (fixed row) |
+| A design, interface, or naming | Edits that follow an agreed design |
+| A choice among options that `decision-gate` covers | Tests, builds, and fixes with a known cause |
+| A `production-gaps` plan, when delegated | Research and file reads |
+| A bug diagnosis after one failed fix | |
+| Re-checking a non-hard agent's proposal before you build on it | |
 
-This is an exception to the never-stronger rule below. In `custom`, use the user's review pair; never invent one. The `escalate` advisor stays a read-only check on top.
+This is an exception to the never-stronger rule below, and applies in a skill change too. Grading keeps its own row. The `escalate` advisor stays a read-only check for non-hard agents.
 
 ## Escalation
 
