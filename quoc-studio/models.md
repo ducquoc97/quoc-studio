@@ -6,7 +6,7 @@ A mode change mid-task applies to agents started afterward; running agents keep 
 
 Three roles. **Work**: author, tester, research, other work. **Review**: independent reviewers, security reviewers, and the `escalate` advisor. **Grade**: the grader of `real-test`, who checks a report against criteria.
 
-**Vendors**, in priority order: `anthropic`, `google`, `openai`, `cognition`, `xai`, `meta`. Choose the vendor once per task: the first in the order that can launch every role, and keep it for all roles and agents of the task; if it later fails to launch a role, end that role `blocked` and report it, with no mid-task switch unless the user selects a new vendor or mode. Arena's cross-judge is the one exception and uses a second vendor. Skip a vendor with no launch method and say so. The order for `xai` and `meta` is a default until the user sets it.
+**Vendors**, in priority order: `anthropic`, `google`, `openai`, `cognition`, `xai`, `meta`. Choose the vendor once per task: the first in the order that can launch every role, and keep it for all roles and agents of the task; if it later fails to launch a role, end that role `blocked` and report it, with no mid-task switch unless the user selects a new vendor or mode. Arena's cross-judge is the one exception and uses a second vendor; in `custom`, only one the user named. Skip a vendor with no launch method and say so. The order for `xai` and `meta` is a default until the user sets it.
 
 | Mode | Role | anthropic | google | openai |
 |---|---|---|---|---|
@@ -45,7 +45,7 @@ Judgment work runs on the **hard pair**, so the stronger model runs only where i
 | A bug diagnosis after one failed fix (load `diagnosing-bugs` if installed) | |
 | Re-checking a non-hard agent's proposal before you build on it (read-only, following the `escalate` steps) | |
 
-This is an exception to the never-stronger rule below, and applies in a skill change too. Grading keeps its own row. Only the design-or-naming trigger of `escalate` skips a hard agent; its other triggers still apply. Re-checking a non-hard proposal on the hard pair is that trigger's advisor call, not a second check.
+This is an exception to the never-stronger rule below, and applies in a skill change too. Grading keeps its own row. Only the design, interface, or naming trigger of `escalate` skips a hard agent; its other triggers still apply. Re-checking a non-hard proposal on the hard pair is that trigger's advisor call, not a second check.
 
 ## Escalation
 
