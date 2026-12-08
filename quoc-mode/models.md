@@ -20,6 +20,19 @@ Three roles. **Work**: author, tester, research, other work. **Review**: indepen
 
 Only Claude Code and Codex are routed. On another harness, use its best model in the same tier as the row. If no grade pair resolves, report grading blocked.
 
+## Hard work
+
+Work that needs judgment goes to the **review** row's model, and everything else stays on the work row, so Opus runs only where it pays. A kickoff for any of these says `hard` and carries the review pair:
+
+| Hard work (run on the review pair) | Stays on the work row |
+|---|---|
+| A design, interface, naming, or choice among options | Edits that follow an agreed design |
+| A plan for a large or risky change (`production-gaps`) | Tests, builds, and fixes with a known cause |
+| Diagnosing a bug after one failed fix | Research and file reads |
+| A work agent's proposal you are about to build on | Grading (fixed row) |
+
+This is an exception to the never-stronger rule below. In `custom`, use the user's review pair; never invent one. The `escalate` advisor stays a read-only check on top.
+
 ## Escalation
 
 Applies to **work** and **review** only; **grade** stays fixed. After 3 unsuccessful attempts at the same task, run the next attempt on the pair below, by resuming the agent on it when the harness allows and the `delegate` resume limit permits, otherwise a new agent with the original brief, a short summary, and log paths. This is the model-level step of the 3-attempt cap in `workflow.md`. If it fails too, or the pair equals the failed stage's model and effort, try the one different route in `workflow.md` and report escalation unavailable. The merge-gate reviewer never escalates; if its resolved pair cannot launch, the merge is blocked. In `custom`, never invent an escalation model.
@@ -37,4 +50,4 @@ Honor the user's exact model and effort per role, except the tester and grader o
 
 Pstack roles: map `feature, refactoring`, `bug-fix`, `perf-issue`, `hillclimb`, `judgment and prose`, `arena runners`, `swarm workers` to **work**; `arena cross-judge pool` and `interrogate reviewers` to **review**; a real-test grader to **grade**. Under Quoc mode this mapping overrides the Pstack settings file; keep each panel's seat count. Arena's cross-judge needs a verified parent vendor and a different verified candidate vendor; otherwise skip it and say why.
 
-Under Quoc mode these rows govern every started agent. A fresh Claude Code `Agent` takes `model` (alias) and `effort`; a same-family alias can inherit the parent's version, so verify the resolved model, or use a full ID via `claude -p --model <full-id> --effort <level>`. `CLAUDE_CODE_EFFORT_LEVEL` overrides effort; if it conflicts, launch a separate CLI with it unset. Codex: `codex exec -m <model> -c model_reasoning_effort=<level>`, or `spawn_agent` with `fork_turns: "none"`; list slugs with `jq -r '.models[].slug' ~/.codex/models_cache.json`. Never use a stronger model than the work row (except the escalation step above), nor a weaker tier than the review row.
+Under Quoc mode these rows govern every started agent. A fresh Claude Code `Agent` takes `model` (alias) and `effort`; a same-family alias can inherit the parent's version, so verify the resolved model, or use a full ID via `claude -p --model <full-id> --effort <level>`. `CLAUDE_CODE_EFFORT_LEVEL` overrides effort; if it conflicts, launch a separate CLI with it unset. Codex: `codex exec -m <model> -c model_reasoning_effort=<level>`, or `spawn_agent` with `fork_turns: "none"`; list slugs with `jq -r '.models[].slug' ~/.codex/models_cache.json`. Never use a stronger model than the work row (except Hard work and the escalation step above), nor a weaker tier than the review row.

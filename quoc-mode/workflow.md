@@ -23,16 +23,16 @@ Cheapest first.
 
 ## Rounds
 
-Keep this table in your notes, one row per PR:
+Keep this table in the PR description, so a handoff keeps it, one row per PR:
 
 | PR | head | fix rounds | reviews | tests |
 |---|---|---|---|---|
 
-A fix round is one fix commit after a failed check, test, or review. Count it here; an uncounted cap never fires.
+A fix round is one fix commit after a failed check, a failed test, or a review with a blocker; a nit-only fix is not a round. Count it here; an uncounted cap never fires.
 
 ## Brief
 
-Before any kickoff, read the files, logs, and docs the task names and put their paths in it. A work agent proposing a design, interface, or naming follows the `escalate` triggers.
+Before any kickoff, read the files, logs, and docs the task names and put their paths in it. A design, interface, or naming goes to a `hard` agent (`models.md`), then the `escalate` triggers.
 
 ## Review
 
