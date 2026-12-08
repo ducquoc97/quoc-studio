@@ -3,9 +3,11 @@ name: technical-writing
 description: Technical-writing standard for docs, RFCs, readmes, PR descriptions, and commit messages. Use when writing or reviewing them.
 ---
 
+Ported from pstack; reads as part of quoc-studio.
+
 # Technical writing
 
-Write so a tired engineer understands on the first read. Run `../unslop/SKILL.md` on every text this skill touches. Done when the text has one mode, passes unslop, and no sentence has two readings.
+Write so a tired engineer understands on the first read. Run `../unslop/SKILL.md` on every text this skill touches. Output: the finished text. Done when the text has one mode, passes unslop, and no sentence has two readings.
 
 - When a rule makes a sentence worse, fix it another way or leave it alone.
 - Write the real symbol, file, flag, or command name, never a synonym.
@@ -25,7 +27,7 @@ One document, one mode. Split and link instead of mixing.
 
 ## Sentences to the reader (Google developer style)
 
-- Say "you", in the present tense. Name who does what.
+- Say "you", in the present tense.
 - Write instructions as commands. Put the condition first, then the common case.
 - No "please". Never "simply", "easy", or "quickly" in a procedure.
 - Don't pre-announce. Don't start consecutive sentences with the same phrase.
@@ -35,24 +37,23 @@ One document, one mode. Split and link instead of mixing.
 
 ## One load per statement (STE)
 
-- One instruction per sentence. One thought per sentence elsewhere.
+- One instruction per sentence. For other sentences see unslop rule 28.
 - Split instructions over about 20 words and other sentences over about 25.
 - Put the warning or condition before the step it guards.
-- Keep "the" and "a". Give each word one meaning and each action one word.
+- Give each action one word.
 - Avoid "-ing" words where you can.
 
 ## No sentence with two readings (Global English)
 
 - Keep "only" and "not" next to the word they change.
 - Break up long noun strings.
-- Make every "it", "they", and "this" point at one thing, never at a whole clause.
-- Keep "that" and the small words that show structure.
+- Make every "it", "they", and "this" point at one thing, never at a whole clause with "this" or "which".
 - Repeat the article in a series when it prevents a misread. Say which parts "and" or "or" joins.
 - No slashes, no "(s)". Text in parentheses is a full grammatical unit.
-- No idioms, colloquialisms, or Latin abbreviations.
+- No colloquialisms or Latin abbreviations.
 
 ## Repo specifics
 
-- A PR body is a briefing a reviewer reads in under a minute. Link swarm logs, SHA lists, and metric tables.
+- PR bodies and commit messages are writing too. Every layer except Diátaxis applies. Follow `../quoc-studio/pr-body.md`.
 - Product UI strings are not documentation. Use the product's copy guidelines.
 - Indent code snippets with tabs. Write real paths. Make every count or tree claim true at the commit that lands it, and give the command that regenerates it.

@@ -3,9 +3,11 @@ name: unslop
 description: Cut AI tells from any writing. Use on prose you write or edit, including your own reply.
 ---
 
+Ported from pstack; reads as part of quoc-studio.
+
 # Unslop
 
-Edit text to remove AI patterns. Scan for the patterns below, then rewrite. Preserve meaning and match the intended tone. Done when no listed pattern remains and the facts are unchanged.
+Edit text to remove AI patterns. Scan for the patterns below, then rewrite. Preserve meaning and match the intended tone. Output: the rewritten text. Done when no listed pattern remains and the facts are unchanged.
 
 Rule numbers are stable ids that other skills cite. A removed rule leaves a gap.
 
