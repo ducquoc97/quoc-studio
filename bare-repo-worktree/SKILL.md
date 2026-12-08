@@ -130,8 +130,9 @@ git -C <control-root> worktree list
 ```
 
 Run `deinit` only after the status check shows nothing to keep. First check
-`git -C <task-root> submodule status` for `+`, and each module for unpushed
-commits and ignored files, because removal deletes the module data.
+`git -C <task-root> submodule status` for `+`, and each module with
+`git -C <module> log --oneline HEAD --not --remotes` and
+`git -C <module> status --short --ignored`, because removal deletes the module data.
 
 If the task worktree is dirty, stop and report the files instead of forcing
 removal. After a merge, confirm `gh pr view <pr> --json state` reports `MERGED`, then

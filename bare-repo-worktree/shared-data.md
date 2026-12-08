@@ -27,8 +27,8 @@ project/
 Run this from the control directory. `C` is the control directory and `W` is the worktree, a direct child of `C` (a branch name with `/` becomes `-` in the folder name):
 
 ```sh
-while IFS= read -r p; do
-  p="${p#"${p%%[![:space:]]*}"}"; p="${p%"${p##*[![:space:]]}"}"; p="${p%/}"
+while IFS= read -r p || [ -n "$p" ]; do
+  p="${p#"${p%%[![:space:]]*}"}"; p="${p%"${p##*[![:space:]]}"}"; p="${p%/}"; p="${p#./}"
   case "$p" in ''|'#'*) continue ;; /*|..|../*|*/..|*/../*) echo "skip, bad path: $p"; continue ;; esac
   target="$W/$p"
   if [ -e "$target" ] || [ -L "$target" ]; then printf 'skip, exists: %s\n' "$p"; continue; fi
@@ -36,7 +36,7 @@ while IFS= read -r p; do
   up=""; n="$(printf '%s' "$p" | awk -F/ '{print NF}')"
   while [ "$n" -gt 0 ]; do up="../$up"; n=$((n - 1)); done
   ln -sn -- "${up}.shared/$p" "$target"
-done < <(cat "$C/.shared/links.txt"; echo)
+done < "$C/.shared/links.txt"
 ```
 
 Blank lines and lines starting with `#` are ignored. A trailing `/` is removed, and absolute paths or paths with `..` are skipped. A path that already exists in the worktree is reported and skipped, never overwritten.

@@ -28,7 +28,7 @@ Untracked and ignored files are fine: they move with the checkout. The folder na
 
 ## Submodules
 
-A converted checkout cannot keep its submodule checkouts, because their `.git` files point at `../.git/modules/...`. If `.gitmodules` exists, run `git submodule status` first. Stop if any module shows `+`, has local or unpushed work (`git -C <module> log --oneline @{u}..` prints nothing), or has ignored files (`git -C <module> status --short --ignored` must print nothing), because `deinit` deletes the module's working folder. Otherwise run `git submodule deinit --all` before the move and `git submodule update --init` after it. The old `.bare/modules` stays behind and can be deleted later; the new worktree clones its modules again.
+A converted checkout cannot keep its submodule checkouts, because their `.git` files point at `../.git/modules/...`. If `.gitmodules` exists, run `git submodule status` first. Stop if any module shows `+`, or if `git -C <module> status --short --ignored` or `git -C <module> log --oneline HEAD --not --remotes` prints anything (local changes, ignored files, or unpushed commits; this works on a detached HEAD), because `deinit` deletes the module's working folder. Otherwise run `git submodule deinit --all` before the move and `git submodule update --init` after it. The old `.bare/modules` stays behind and can be deleted later; the new worktree clones its modules again.
 
 ## Move
 
