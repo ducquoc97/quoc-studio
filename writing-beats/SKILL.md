@@ -7,11 +7,11 @@ Ported from pstack.
 
 # Writing beats
 
-Exploit: the exploring is done and the pile is fixed. Commit to a path through it and mine it to fill each beat, choose-your-own-adventure style. Output: an article file that grows one beat at a time. For one block-by-block structure instead, use `../writing-shape/SKILL.md`. If the user gave no article path, ask once and remember it.
+Exploit: the exploring is done and the pile is fixed. Commit to a path through it and mine it to fill each beat, choose-your-own-adventure style. Output: an article file that grows one beat at a time. For one block-by-block structure instead, use `writing-shape`. If the user gave no article path, ask once and remember it.
 
 A **beat** is one move: it sets a scene, lands a point, asks a question, drops an aside, or twists the angle, then stops where the next beat can pivot. It may be one sentence or several paragraphs. A beat needing five paragraphs and three subheadings is two beats, so split it.
 
-1. **Set the prerequisites.** Settle with the user what the audience already knows. Everything else must be grounded by a beat before a later beat uses it (`../writing-shape/grounding.md`). Done when the list is agreed.
+1. **Set the prerequisites.** Settle with the user what the audience already knows. Everything else must be grounded by a beat before a later beat uses it (`grounding.md`). Done when the list is agreed.
 2. **Offer 2 or 3 starting beats** from the pile. Each is a different entry point, uses only grounded concepts, and notes what it grounds. Show them before writing. Preview what the user's pick unlocks. Done when the user picks one.
 3. **Write only that beat** to the article file, then stop. Done when it is in the file.
 4. **Re-read the file from disk.** Offer 2 or 3 next beats, each reachable from the current grounded set, each noting what it grounds. Done when the user picks.

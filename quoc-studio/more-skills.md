@@ -1,6 +1,6 @@
 # More skills
 
-Skills: `../<name>/SKILL.md`. A new skill is a new row.
+Skills: `../<name>/SKILL.md`, if installed. A new skill is a new row.
 
 | Situation | Skill |
 |---|---|

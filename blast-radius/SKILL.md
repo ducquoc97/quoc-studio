@@ -7,22 +7,22 @@ Ported from pstack.
 
 # Blast radius
 
-Find what a change breaks somewhere else, before it ships. Listing callers is not the job, because grep does that. The job is the breakage grep does not show. `../how/SKILL.md` says what the code does and `../why/SKILL.md` says why it has that shape.
+Find what a change breaks somewhere else, before it ships. Listing callers is not the job, because grep does that. The job is the breakage grep does not show. `how` says what the code does and `why` says why it has that shape.
 
 Do not trust your own writeup. It reads as convincing whether or not it is true, so find the one or two facts the safety depends on and prove them by running code. For each fact, get it as far down this ladder as is cheap, and say where it stopped.
 
 1. You said so. Worthless alone.
 2. You pointed at the line: a real `file:line`, or the library's own source.
 3. You walked the failure step by step and it does not reach.
-4. You ran a script or test that calls the real code and fails loud if you are wrong.
+4. You ran a script or test that calls the real code and fails loud if you are wrong. Usually one small script that imports the library the app ships and calls the function you worry about.
 5. You reproduced it in the running app.
 
 ## Steps
 
 1. **Read the change.** The diff, the symbols it adds, changes and deletes, and what it now does differently, including the part the diff does not spell out. Done when you can state that in one paragraph.
-2. **Find the one fact it is safe because of.** Most risky-looking changes are safe because of one fact, such as "this call only drops already-dead cache entries". Spend your time here, not on a list of maybes. Done when one fact is written down.
+2. **Find the one fact it is safe because of.** Most risky-looking changes are safe because of one fact, such as "this call only drops already-dead cache entries". If it holds, most risky cases clear at once. Spend your time here, not on a list of maybes. Done when one fact is written down.
 3. **Look where grep stops.** Read the source and pinned version of any library you call. Work out when things run. Follow what a symbol search misses: a returned JSON, a DB column, a wire format, another language reading the same bytes, a feature flag, code three hops downstream. For order, timing, or environment, use `../implicit-state/SKILL.md`. Done when each place is checked or marked skipped.
-4. **Rate each risk.** Give a real chance and a real cost. Cite a real `file:line`. A search that finds nothing is still an answer. Never make up a caller or an API. List cleared risks separately. Done when each risk has a chance, a cost and a citation.
+4. **Rate each risk.** Give a real chance and a real cost. Cite a real `file:line`, and paste the proof for risks that matter. A search that finds nothing is still an answer. Never make up a caller or an API. List cleared risks separately. Done when each risk has a chance, a cost and a citation.
 5. **Prove the one fact.** Write a script or test that runs the real code, run it, and paste what happened. For a whole-artifact comparison, use `../probe-issue/SKILL.md`. Done when the output is pasted or the fact is marked unproven.
 6. **Big or wide change.** Ask more than one model the same question (`../delegate/SKILL.md`) and merge the answers.
 

@@ -13,4 +13,4 @@ Answer from the record, not the code. Output: a cited read on the decision. Done
 2. Cite what the authors wrote. Mark your own inferences as inferences.
 3. Say what the record does not answer.
 
-For runtime behavior, use `../how/SKILL.md`.
+For runtime behavior, use `how`. For a bug to fix, use `../diagnosing-bugs/SKILL.md`.

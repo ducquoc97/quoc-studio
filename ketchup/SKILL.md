@@ -20,4 +20,4 @@ Voice: plain words, short sentences, no jargon, like one person catching up anot
    - The action items, about 30 words each. Ask the call the user owns, give your pick, and name the PR, issue or agent number. Give each item's risk even when low. Say what waiting costs only if it is more than a delay.
 4. **Size.** The reply grows with the item count. Never cut items to hit a word count, and never replace an item with a link. Done when no item is dropped.
 
-Read `reference.md` for how to shape calls with many items or options, and for visual rules.
+Read `reference.md` for the rules that keep the reply decidable, how to shape calls with many items or options, and for visual rules.

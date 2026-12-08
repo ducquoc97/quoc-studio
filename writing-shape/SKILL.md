@@ -7,7 +7,7 @@ Ported from pstack.
 
 # Writing shape
 
-Exploit: the exploring is done and the pile is fixed. Commit to a structure and mine the pile to fill it. Collecting fragments is `../writing-fragments/SKILL.md`. A journey chosen beat by beat is `../writing-beats/SKILL.md`. Output: a separate article file. The raw material file is read-only. If the user gave no article path, ask once and remember it.
+Exploit: the exploring is done and the pile is fixed. Commit to a structure and mine the pile to fill it. Collecting fragments is `writing-fragments`. A journey chosen beat by beat is `writing-beats`. Output: a separate article file. The raw material file is read-only. If the user gave no article path, ask once and remember it.
 
 1. **Read the pile** end to end, in any format. Done when you can say what is in it.
 2. **Set the prerequisites.** Settle with the user what the reader already knows. Everything else must be grounded by a block before a later block uses it (`grounding.md`). Done when the list is agreed.
@@ -16,7 +16,7 @@ Exploit: the exploring is done and the pile is fixed. Commit to a structure and 
 5. **Append as you go.** Write each agreed block at once, never batched. Re-read the file from disk before every write, and edit a rewritten paragraph in place. Done when the file shows every agreed block.
 6. **Stop when the user says it is done.**
 
-Push back. Refuse weak transitions. Cut a paragraph that does not earn its place. Useful questions: "What does this paragraph do that the last one did not?", "If I cut this, what breaks?", "Why prose and not a list?". If the pile lacks something, name the gap: "We need an example here and the pile has none. Give me one or we cut this section."
+Treat the pile as a quarry, not a script: rework fragments so the article reads as one voice. Push back. Refuse weak transitions. Cut a paragraph that does not earn its place. Useful moves: "This sentence does two jobs, split it or pick one.", "The opening promised X. We drifted to Y. Re-thread it or change the opening.". Useful questions: "What does this paragraph do that the last one did not?", "If I cut this, what breaks?", "Why prose and not a list?". If the pile lacks something, name the gap: "We need an example here and the pile has none. Give me one or we cut this section."
 
 Out of scope: new fragments outside the pile, editing the raw file, platform formatting, and frontmatter the user did not ask for.
 

@@ -18,4 +18,4 @@ If the scope is ambiguous, state your interpretation and explore. The user can r
    Done when the subagent returned its explanation.
 2. **Present.** Show the subagent's output. Light edits for clarity or context from the conversation are fine. Do not substantially rewrite it. Done when the user has the explanation.
 
-When the question is about a library or method other projects solve too, use `../code-literature-review/SKILL.md`. For motivation and history, use `../why/SKILL.md`.
+When the question is about a library or method other projects solve too, use `../code-literature-review/SKILL.md`. For motivation and history, use `why`. For something broken or slow, use `../diagnosing-bugs/SKILL.md`.

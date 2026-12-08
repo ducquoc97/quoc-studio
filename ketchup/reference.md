@@ -1,5 +1,13 @@
 # Ketchup reference
 
+## Rules that keep the reply decidable
+
+- The reply alone must be enough to decide. A link can add depth but never replaces an item.
+- Never use a count in place of a list, and never shrink items to fit a word count.
+- A step you would take first goes in your pick. So does anything that must happen first or cannot be undone.
+- Each summary line stays true when read alone, and leaves out anything the action items already say.
+- Name any bug found and fixed on the way.
+
 ## Shape of the action items
 
 - A call about one item is one bullet: the call, your pick, what it changes for users, the evidence behind your pick, and its risk, with the item named once.

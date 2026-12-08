@@ -19,4 +19,4 @@ Each stretch of this run's rows begins at one of its `start` rows, or the first 
 
 ## Reading this run's transcript
 
-Read only the active workspace's session directory, never a glob across projects, which would read unrelated private chats. Locations are in `../recall/transcripts.md`. In Cursor, use the `agent-transcripts/` directory the system prompt names.
+Read only the active workspace's session directory, never a glob across projects, which would read unrelated private chats. Locations are in `transcripts.md`. In Cursor, use the `agent-transcripts/` directory the system prompt names.
