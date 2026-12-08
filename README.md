@@ -1,0 +1,42 @@
+# quoc-studio
+
+quoc-studio is a set of agent skills that take a code change from idea to merged pull request without babysitting.
+It plans with production gap discovery and a look at how other projects solve the same problem.
+It hands work to fresh agents with a fixed brief and a model chosen per role (work, review, grade).
+It proves each change with a real test run by a fresh tester and graded by a separate grader.
+It gates every merge on an independent review posted to the PR.
+It caps fix rounds and escalates to a read-only advisor instead of piling on fixes.
+It records hard-won fixes so the next session starts with them.
+It works with any harness that loads `SKILL.md` folders, such as Claude Code, Codex, or OpenCode.
+Start with `quoc-studio`; it routes to the other skills when they apply.
+Set the model mode for a conversation with `setup-quoc-studio`.
+
+## Install
+
+Clone this repo, then copy or symlink the folders you need into your harness's skills folder, for example `~/.claude/skills/<name>` or `~/.agents/skills/<name>`. Keep the folders side by side: skills link to each other as `../<name>/SKILL.md`.
+
+Core set: `quoc-studio`, `quoc-skill-creator`, `setup-quoc-studio`, `delegate`, `escalate`, `real-test`, `session-retro`, `production-gaps`, `foresee`, `decision-gate`, `probe-issue`, `long-task`, `code-literature-review`, `implicit-state`, `security-check`, `flow-diagram`, `optimize-performance`.
+
+Extras you can skip: `ui`, `bare-repo-worktree`, `build-speed`, `ci-release`, `harness-handoff`, `autoresearch-*`, `llamacpp-*`, `architect`, `tdd`, `typescript-best-practices`. The core uses them only when installed.
+
+Run `scripts/check.sh` after editing: it checks front matter and that every relative link resolves. `core.txt` lists the core set.
+
+## Workflow
+
+| Step | Skill |
+|---|---|
+| Find what the plan misses | `foresee`, `production-gaps`, `code-literature-review` |
+| Decide big choices | `decision-gate` |
+| Build through fresh agents | `delegate`, `long-task` |
+| Check for risk | `probe-issue`, `implicit-state`, `security-check`, `optimize-performance` |
+| Prove it works | `session-retro`, `real-test` |
+| Review and merge | `quoc-studio` workflow, `flow-diagram`, `escalate` |
+| Add or change a skill | `quoc-skill-creator` |
+
+## Credits
+
+- **pstack** by Lauren Tan (https://github.com/backnotprop/pstack): the style, the principles, the three playbooks (feature, refactoring, multi-phase plan), and the PR body format.
+- **mattpocock/skills** by Matt Pocock (https://github.com/mattpocock/skills): review-axes, design-vocab, domain-docs, merge-conflicts, the PR body visuals, and writing-for-agents.
+- **show-me** by Dex Horthy (https://github.com/humanlayer/skills): the PR summary visuals.
+
+See `THIRD-PARTY-NOTICES.md` for their licenses. quoc-studio is under the MIT License in `LICENSE`.

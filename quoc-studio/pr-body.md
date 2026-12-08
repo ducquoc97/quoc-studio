@@ -88,7 +88,7 @@ src/
 
 ## Verification
 
-Show before and after. For a visual change, `ui` screenshots linked from `pr-assets` come first. Otherwise show execution: the exact test that failed and now passes, or command output. For a skill change, add the description and body word counts. Keep the Rounds table current as `workflow.md` defines it.
+Show before and after. For a visual change, screenshots linked from `pr-assets` come first. Otherwise show execution: the exact test that failed and now passes, or command output. For a skill change, add the description and body word counts. Keep the Rounds table current as `workflow.md` defines it.
 
 ## Caveats
 

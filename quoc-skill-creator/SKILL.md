@@ -1,6 +1,6 @@
 ---
 name: quoc-skill-creator
-description: Use when adding, splitting, renaming, or editing a skill under home/.agents/skills in this dotfiles repo.
+description: Use when adding, splitting, renaming, or editing an agent skill.
 ---
 
 # Quoc skill creator
@@ -9,10 +9,10 @@ A skill is a general framework: steps that fit any area, with the area-specific 
 
 ## Steps
 
-1. **Check overlap.** List `home/.agents/skills`. If a rule already lives in another skill, point to that skill and do not copy the rule. Done when no rule appears in two skills.
-2. **Write the framework.** Follow `../quoc-studio/writing-for-agents.md`. Give each step a done condition and name the output shape. Put area-specific parts in a table where each area is one row (probe, tolerance, hand-off skill), so a new area is a new row and not a rewrite. Keep domain details in the domain skill, such as `llamacpp-speed`. Create `home/.agents/skills/<name>/SKILL.md` with `name` and `description` frontmatter, standalone in its own folder. Done when every step has a done condition and the area-specific parts are rows.
+1. **Check overlap.** List the skills folder that holds this skill. If a rule already lives in another skill, point to that skill and do not copy the rule. Done when no rule appears in two skills.
+2. **Write the framework.** Follow `../quoc-studio/writing-for-agents.md`. Give each step a done condition and name the output shape. Put area-specific parts in a table where each area is one row (probe, tolerance, hand-off skill), so a new area is a new row and not a rewrite. Keep domain details in the domain skill, such as a speed skill for one runtime. Create `<name>/SKILL.md` in that skills folder with `name` and `description` frontmatter, standalone in its own folder. Done when every step has a done condition and the area-specific parts are rows.
 3. **Link it.** Add a "situation → **name**" line to the router, `quoc-studio`. Point to sibling skills at `../<name>/SKILL.md`. A skill that starts agents ships a short `worker.md` with the rules every agent follows, and each brief opens with `Read <path>/worker.md before anything else.`. Done when the router line and every `../<name>/SKILL.md` link resolve.
-4. **Register it.** Add the three links (`.agents`, `.claude`, `.hermes`) in `nix/home.nix` and the name in `tests/agent-local-skills.test.sh`. Done when that test prints `ok`.
+4. **Register it.** Install it by copying or symlinking its folder into each harness's skills folder (such as `~/.claude/skills`), and add the name to any skill list the repo tests. If the repo's `AGENTS.md` names its own registration steps, follow them. Done when each harness lists the skill and the repo's skill tests print `ok`.
 5. **Check the budget.** Run it after step 4. A simple check of words and lines only.
    - **Load cost.** The description says when to use the skill and nothing else, in at most 40 words (`sed -n 's/^description: //p' SKILL.md | wc -w`). The body has at most 600 words and 80 lines (`awk '/^---$/{f++; next} f>=2' SKILL.md | wc -w`, and the same `awk` piped into `wc -l` for lines). Move rare detail to a side file. Cut duplicated rules and restating examples.
    - **Run cost.** No benchmark runs. Cut duplicated rules, restating examples, and steps that never change the result.

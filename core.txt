@@ -1,0 +1,17 @@
+quoc-studio
+quoc-skill-creator
+setup-quoc-studio
+delegate
+escalate
+real-test
+session-retro
+production-gaps
+foresee
+decision-gate
+probe-issue
+long-task
+code-literature-review
+implicit-state
+security-check
+flow-diagram
+optimize-performance

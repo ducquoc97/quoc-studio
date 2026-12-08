@@ -16,19 +16,15 @@ Starting any agent (subagent or headless) → its kickoff's first line is `Read 
 - At the start and end of an idea or large task → **foresee** (skip for small changes).
 - The user sets future Quoc and Pstack agent mode with `$setup-quoc-studio [budget|cheap|heavy|custom]`; the parent model stays.
 - Before planning a large or risky change (data deletion, access, money, migrations, secrets, external input, concurrency, release) → **production-gaps**, run in full, never skipped or by hand.
-- Internal Jira or wiki requests on WSL → **atlassian-pal**.
 - Waiting on a long command or delegated task → **long-task**.
 - A speed, latency, throughput, memory, or cost task, or a claimed gain → **optimize-performance**.
-- Slow builds, installs, tests, or cold starts across worktrees → **build-speed**.
 - Choosing a library or method, or building what others already do → **code-literature-review**.
 - Choosing a runtime, model, or design, or a platform bug with several fixes → **decision-gate**.
 - Handing work to another agent → **delegate**.
-- Moving work across harnesses → **harness-handoff**.
 - A change to something that runs, before merge → **probe-issue**.
 - Code whose behavior depends on order, timing, or environment → **implicit-state**.
 - Before calling any change done, and before opening or merging a PR → **real-test**: a risky change gets a tester and a separate grader.
 - A fix compensating for a known cause, a change to frozen behavior, a second mechanism for one item, or a second bug in your new code → **escalate**.
-- A repo with a `.bare` directory → **bare-repo-worktree**.
 - Task start (look up fixes), and before every PR's real test (it records only after 3 or more failed attempts) → **session-retro**.
 
 ## Cache
@@ -41,12 +37,10 @@ New agents and idle gaps start cold:
 
 ## Lenses
 
-- Optional release workflow optimization: ci-release.
 - Performance: hot paths, builds, CI, APIs, pages, UI actions, models: optimize-performance.
 - Security: auth, permissions, input, secrets, deps, CI → security-check.
 - Flow: code, architecture, or flow changes: flow-diagram.
-- UI: anything users see: ui.
-- Copy: UI text and reports follow ui/copy.md, including its Check.
+- Copy: UI text and reports follow `ui/copy.md` if installed, including its Check.
 - New skill: adding or changing one: quoc-skill-creator.
 
 ## Terms

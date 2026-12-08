@@ -36,7 +36,7 @@ Passing tests do not rule out slow starts, leaks, broken old inputs, or a wrong 
 | Reliability | Restart, kill mid-run, repeat, run two at once, lose a dependency | Any crash, hang, or corrupt data | `diagnosing-bugs` if installed, plus **implicit-state** when the failure depends on order, timing, or environment |
 | Cost | Calls, tokens, compute time, or storage per run | Over 10% more | **optimize-performance** |
 | Security | Access, secrets in output or logs, untrusted input | Any new exposure | the `security-review` agent |
-| UI | Every changed screen and state | Any item the `ui` skill lists | **ui** |
+| UI | Every changed screen and state | Any visible regression | `ui` if installed |
 | Compatibility | Other OS, version, or configuration that is supported | Any new failure | `diagnosing-bugs` if installed, then **real-test** on the other target |
 
 To add an area, add a row.

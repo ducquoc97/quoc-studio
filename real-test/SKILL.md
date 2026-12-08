@@ -27,4 +27,4 @@ Every change gets a real test by a fresh verifier before you call it done, with 
 
 Say what was tested, what was not, and how to test the rest. The result is best-effort, not `PASS`.
 
-For a cross-OS app (Tauri, Electron, Flutter), or a machine with no display, read `cross-os.md` in this folder. For any change a user can see, also use the `ui` skill.
+For a cross-OS app (Tauri, Electron, Flutter), or a machine with no display, read `cross-os.md` in this folder. For any change a user can see, also use the `ui` skill if installed.
