@@ -32,11 +32,11 @@ Passing tests do not rule out slow starts, leaks, broken old inputs, or a wrong 
 | Build time | Cold and warm build time | Over 10% slower | **optimize-performance** |
 | API slower than baseline | p50 and p95 of correct responses | Over 10% slower | **optimize-performance** |
 | Memory and resources | Peak and steady memory, CPU, disk, and open files over repeated runs | Over 10% more, or any steady growth | **optimize-performance** |
-| Correctness | Outputs on frozen inputs, edge inputs, empty and very large input | Any difference not intended | the `diagnosing-bugs` skill |
-| Reliability | Restart, kill mid-run, repeat, run two at once, lose a dependency | Any crash, hang, or corrupt data | the `diagnosing-bugs` skill, plus **implicit-state** when the failure depends on order, timing, or environment |
+| Correctness | Outputs on frozen inputs, edge inputs, empty and very large input | Any difference not intended | `diagnosing-bugs` if installed, else a feedback loop that goes red on this failure |
+| Reliability | Restart, kill mid-run, repeat, run two at once, lose a dependency | Any crash, hang, or corrupt data | `diagnosing-bugs` if installed, else a feedback loop that goes red on this failure, plus **implicit-state** when the failure depends on order, timing, or environment |
 | Cost | Calls, tokens, compute time, or storage per run | Over 10% more | **optimize-performance** |
 | Security | Access, secrets in output or logs, untrusted input | Any new exposure | the `security-review` agent |
 | UI | Every changed screen and state | Any item the `ui` skill lists | **ui** |
-| Compatibility | Other OS, version, or configuration that is supported | Any new failure | the `diagnosing-bugs` skill, then **real-test** on the other target |
+| Compatibility | Other OS, version, or configuration that is supported | Any new failure | `diagnosing-bugs` if installed, else a feedback loop that goes red on this failure, then **real-test** on the other target |
 
 To add an area, add a row.

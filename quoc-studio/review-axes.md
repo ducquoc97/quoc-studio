@@ -9,7 +9,7 @@ A change can pass one and fail the other.
 
 ## 1. Pin the fixed point
 
-Use the commit, branch, or tag you were given; ask if none. Check it with `git rev-parse`. The diff is `git diff --merge-base <fixed-point>` plus `git ls-files --others --exclude-standard`; commits are `git log <fixed-point>..HEAD --oneline`. Stop on a bad ref or empty diff.
+Use the commit, branch, or tag you were given; if none, use `origin/main`. Check it with `git rev-parse`. The diff is `git diff --merge-base <fixed-point>` plus `git ls-files --others --exclude-standard`; commits are `git log <fixed-point>..HEAD --oneline`. Stop on a bad ref or empty diff.
 
 ## 2. Find the spec
 
@@ -45,4 +45,4 @@ Start two fresh subagents at once (`delegate`), each with the diff commands and 
 
 ## 5. Report
 
-Put the reports under `## Standards` and `## Spec`. Do not merge or rerank findings across axes. End with one line: findings per axis and the worst within each.
+Report under `## Standards` and `## Spec`, each finding marked `blocker` or `nit` per `workflow.md`. Do not merge or rerank across axes. End with findings per axis and the worst in each.
