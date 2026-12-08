@@ -1,4 +1,4 @@
-Ported from mattpocock/skills pr and poteto-mode (pstack); reads as part of quoc-studio. The headings and rules are poteto-mode's; the visuals are from pr.
+Ported from mattpocock/skills pr and poteto-mode (pstack); reads as part of quoc-studio. The six headings and rules are poteto-mode's, Caveats is added by quoc-studio, and the visuals are from pr.
 
 <!-- Summary visuals adapted from Dex Horthy's show-me skill: https://github.com/humanlayer/skills (plugins/show-me) -->
 
@@ -19,7 +19,7 @@ Use these `##` headings in this order and drop the empty ones:
 <what is in and what is out>
 
 ## Tradeoffs
-<what you chose and what you gave up>
+<only the rejected alternatives a reviewer would otherwise ask about>
 
 ## Blast Radius
 **Door:** <one-way or two-way>, <optional reason>
@@ -81,14 +81,14 @@ src/
 - A flow change (actors, states, failure paths): the `flow-diagram` mermaid block and its legend.
 - Mostly new code, or a copyable target shape: the whole block.
 
-## Verification
-
-Show before and after. For a visual change, `ui` screenshots linked from `pr-assets` come first. Otherwise show execution: the exact test that failed and now passes, or command output. For a skill change, add the description and body word counts. Keep the Rounds table current as `workflow.md` defines it.
-
 ## Blast Radius
 
 - **Door**: a two-way door is cheap to roll back. A one-way door destroys data or locks in a hard-to-reverse choice, such as a migration, a deletion, a release, or a public interface.
 - **Radius**: who or what breaks if this is wrong, such as consumers, layout, mobile, installed config, or every agent run.
+
+## Verification
+
+Show before and after. For a visual change, `ui` screenshots linked from `pr-assets` come first. Otherwise show execution: the exact test that failed and now passes, or command output. For a skill change, add the description and body word counts. Keep the Rounds table current as `workflow.md` defines it.
 
 ## Caveats
 
