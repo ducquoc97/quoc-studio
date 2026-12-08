@@ -5,7 +5,7 @@ description: Keep fixes at the cause and get a read-only second opinion from a f
 
 # Escalate
 
-Long runs fail in one shape: the cause is found early, then each fix adds **compensation** around it instead of removing it, each review finds a race in that, and the next fix compensates again. A fresh advisor can see it.
+Long runs fail in one shape: the cause is found early, then each fix adds **compensation** around it instead of removing it, each review finds a race in that, and the next fix compensates again.
 
 ## Terms
 
@@ -15,7 +15,7 @@ Long runs fail in one shape: the cause is found early, then each fix adds **comp
 
 ## Triggers
 
-Only these call the advisor. When one fires, the advisor call is your next action, before more code or diagnosis:
+Only these call the advisor. A /goal or a multi-item task is not a trigger by itself. When one fires, the advisor call is your next action, before more code or diagnosis:
 
 - The plan changes frozen behavior.
 - The cause is named and the plan is compensation.
@@ -29,7 +29,7 @@ Only these call the advisor. When one fires, the advisor call is your next actio
 1. **Pin the ask.** Quote the user's words and list the behaviors they asked to change. Everything else is frozen.
 2. **State the cause.** One sentence naming the first place the system goes wrong, plus evidence, or `unknown` with the evidence you have.
 3. **List fixes at the cause**, smallest first, with files and lines. Try first: revert the change that introduced it, reorder so the bad state never happens, defer the step until its dependency is ready, reuse an existing signal or API, narrow to the reported case. Pick the smallest that removes the cause, or give one sentence of evidence why it fails.
-4. **Ask the advisor** when a trigger fires. Brief it with the goal, the quoted ask, the frozen list, the cause, every mechanism already added, your next step, the candidates, and file pointers. Ask: is there a smaller fix that removes the cause, does the plan change frozen behavior or add compensation, and what would you delete? Run it as in **Advisor** this turn and wait. Done when its verdict is noted.
+4. **Ask the advisor** when a trigger fires. Brief it with the goal, the quoted ask, the frozen list, the cause, every mechanism already added, your next step, the candidates, and file pointers. Ask: is there a smaller fix that removes the cause, does the plan change frozen behavior or add compensation, and what would you delete? Run it as in **Advisor** this turn and wait.
 5. **Act on the verdict.** Take the smaller fix and delete the mechanism it replaces. To keep your plan, write one sentence of evidence why the smaller fix fails. List frozen-behavior changes under **Proposed** in your report until the user approves.
 
 For a task with several items, keep a short table of each item and its status (`open`, `PASS`, `blocked`, `proposed`), and move to the oldest `open` item after two continuations without progress.

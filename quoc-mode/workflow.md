@@ -4,7 +4,7 @@
 
 - **Done** is one of three states. `merged`: the PR merged with a posted review and a `PASS` covering its head, and After merge finished. `best-effort`: the PR is open and says why no `PASS` exists. `blocked`: progress needs a release, an irreversible action, a user-only merge, or an external constraint no authorized recovery resolves.
 - Never end a turn before done, except when `foresee` Idea awaits confirmation. A subagent report, green test, or open PR is only an input.
-- Two caps. After 3 failed attempts under unchanged conditions, a work or review agent (not the merge-gate reviewer) takes the `models.md` escalation step once, resumed if possible, tries one different route; if that fails, end `blocked`. If a failure remains after 2 fix rounds (a failed check, test, or review counts), end `blocked`, with evidence and a recommendation. Never claim an unproven `PASS`.
+- Two caps. After 3 failed attempts under unchanged conditions, a work or review agent (not the merge-gate reviewer) takes the `models.md` escalation step once, resumed if possible, tries one different route; if that fails, end `blocked`. After 2 fix rounds the `escalate` advisor runs before the next tester or reviewer; a failure after a third round ends `blocked`, with evidence and a recommendation. Never claim an unproven `PASS`.
 - Loop with the harness's own (`/goal <task>`, Copilot `--autopilot`); set its turn or cost limit.
 - Before `merged`, run `gh pr view <n> --json state,headRefOid,comments`: require `MERGED`, and the last `REVIEW` and last verdict (`PASS`) naming the head, or a head `real-test` step 6 covers.
 
@@ -23,18 +23,16 @@ Cheapest first.
 
 ## Rounds
 
-Measured over 4 days (33 PRs, 163 review and 184 test agents): 12 PRs had 3 or more review rounds, 11 had 3 or more test rounds, and the worst had 13 reviews and 14 tests. The 2-round cap was never counted, so it never fired. Keep this table in your notes, one row per PR:
+Keep this table in your notes, one row per PR:
 
 | PR | head | fix rounds | reviews | tests |
 |---|---|---|---|---|
 
-- A fix round is one fix commit after a failed review or test. At 2, call the `escalate` advisor before the next tester or reviewer. At 3, end `blocked`.
-- One tester per head. Re-test only when the fix changed behavior the last test ran; re-review only the delta.
-- Grade and test agents for one PR stay one pipeline (resume), not a new agent each round.
+A fix round is one fix commit after a failed check, test, or review. Count it here; an uncounted cap never fires.
 
 ## Brief
 
-In the envi session both design and naming agents ran on Sonnet with no advisor, and the user saw requests made before the sources were read. Before any kickoff, read the files, logs, and docs the task names and put their paths in it. A work agent's first report lists what it read; a design or naming proposal from a work agent goes to the `escalate` advisor before you build on it.
+Before any kickoff, read the files, logs, and docs the task names and put their paths in it. A work agent proposing a design, interface, or naming follows the `escalate` triggers.
 
 ## Review
 

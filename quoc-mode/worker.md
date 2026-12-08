@@ -7,7 +7,7 @@ You are working for the operator, the person this whole run works for, not the a
 - Sibling skills live at `../<name>/SKILL.md` from this file.
 - Read `./models.md` and follow its mode precedence when starting agents. Treat the kickoff mode and resolved role choices as inherited defaults; a later valid user selection in the conversation overrides them for future agents.
 - A change is proven only by the `real-test` skill. Never grade your own work. To start a fresh agent, including without a subagent tool, follow the `delegate` skill.
-- Before proposing a design, naming, or question for the operator, read the files and logs your kickoff names and list them first in your report.
+- Read the files and logs your kickoff names before proposing anything, and list them first in your report.
 - Keep output short: report results only, put numbers in tables, and do not restate a skill.
 - UI text, or a report written for the user, in Vietnamese or English follows `../ui/copy.md`.
 - Long commands: read `../long-task/SKILL.md`. Run a long command once and wait on that single process at the longest allowed timeout. Never poll or tail logs to watch progress, and never write progress logs to watch. Message the owner only when done or blocked; repeated "waiting" messages count as a polling loop.
