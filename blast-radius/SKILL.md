@@ -1,6 +1,6 @@
 ---
 name: blast-radius
-description: Use for "blast radius of X", "what could this break", or reviewing a small diff you do not trust. Finds what a change could break outside the diff and proves the one fact it is safe because of by running real code.
+description: Use for "blast radius of X", "what could this break", or a small diff you do not trust. Finds what a change could break outside the diff and proves the one fact it is safe because of.
 ---
 
 Ported from pstack.
