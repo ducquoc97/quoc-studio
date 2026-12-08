@@ -123,15 +123,15 @@ GitHub review changed state. Remove it once its PR has merged, or when the user
 approves cleanup:
 
 ```sh
-git -C <task-root> status --short
-git -C <task-root> submodule deinit --all   # only when it has submodules; git refuses to remove them otherwise
-git -C <control-root> worktree remove <task-root>   # with submodules add --force: git still refuses after deinit
+git -C <task-root> status --short --ignored   # must print nothing: removal also deletes ignored files
+git -C <task-root> submodule deinit --all   # only when it has submodules
+git -C <control-root> worktree remove <task-root>   # with submodules it needs --force, even after deinit
 git -C <control-root> worktree list
 ```
 
 Run `deinit` only after the status check shows nothing to keep. First check
 `git -C <task-root> submodule status` for `+`, and each module with
-`git -C <module> log --oneline HEAD --not --remotes` and
+`git -C <module> rev-list --all --not --remotes` and
 `git -C <module> status --short --ignored`, because removal deletes the module data.
 
 If the task worktree is dirty, stop and report the files instead of forcing
@@ -147,8 +147,8 @@ Otherwise keep the local and remote branch unless the user asks to delete them.
   one move of an ordinary clone's own files is the conversion in `convert.md`.
 - Never use `git worktree add --force` unless the user explicitly requests it
   after the branch and current worktree state are understood.
-- Before removing a worktree, run `git -C <worktree> status --short` and stop
-  if it has staged, modified, or untracked files. Preserve that work unless
+- Before removing a worktree, run `git -C <worktree> status --short --ignored` and stop
+  if it has staged, modified, untracked, or ignored files. Preserve that work unless
   the user explicitly authorizes a destructive removal.
 - Use `git worktree remove` for removal. Do not delete a worktree directory
   with `rm -rf` and do not remove `.bare` as part of ordinary cleanup.
