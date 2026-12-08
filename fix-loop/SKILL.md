@@ -1,21 +1,22 @@
 ---
 name: fix-loop
-description: Use at the start of a task that needs a real test, a push, or a hand test by the user, and when a PR reaches its second fix round.
+description: Use at the start of any task that changes code, before the first edit, and again before the first real test and before asking the user to test.
 ---
 
 # Fix loop
 
-Cut the number of rounds. A gate round waits 10 to 30 minutes and model time is a small part of it, so each avoided round saves more than a faster model.
+Prevent rounds, do not fix them after they happen. A gate round waits 10 to 30 minutes and model time is a small part of it, so each avoided round saves more than a faster model. Target one gate round per PR. Steps 1 to 4 run before the first gate.
 
 ## Steps
 
 1. **Contract check, before any code.** For each behavior the change adds (data read, data sent, when it acts), grep `docs/adr/` and `CONTEXT.md` and write each hit as "ADR n says X; the change does Y". A conflict goes to the user, or to a new ADR through `../decision-gate/SKILL.md`, before code. Done when every touched ADR is named, or the grep terms that found none are listed.
 2. **Preflight, once.** Run each probe below. Done when no row is unknown, and each failure is fixed or already reported to the user with the work that continues without it.
 3. **Reproduce it yourself.** Before asking the user to test, drive the real artifact (`../real-test/cross-os.md`) and reproduce each reported symptom, recording the result. Done when every symptom has a recorded reproduction, or a stated reason only a physical device or the user's own data can show it.
-4. **Batch the fixes.** Open items are user reports, review blockers, nits, and flaky cases. Before the real test, check the blockers that recur: docs match the code, no source file over 800 lines, no ADR conflict. Fix every item, then run local checks, one real test, and one review. Done when the open list is empty or each leftover has a reason.
-5. **Label each later commit** in the `workflow.md` rounds table as `docs`, `move`, or `behavior`. Only `behavior` reruns the real test (`../real-test/SKILL.md` step 6). For `move`, run the tests of the moved code and say so in the PR. Done when no later commit is unlabeled.
-6. **One hand test per batch.** Send the user one message: the build or process id, numbered actions with the expected result of each, and a request for all results at once. Done when each case has its pass condition.
-7. **Close out.** Open the PR as soon as a `PASS` covers the head, without waiting to be asked. End every turn with the PR state (none, open, merged) and the next gate. Done when the last line names both.
+4. **Sweep before the first gate.** List the failures that cost rounds before: docs that disagree with the code, a source file over 800 lines, an ADR conflict, a flaky case, a symptom not reproduced. Check each against the whole diff now and paste the checklist into the reviewer brief. Done when every item is checked or marked not applicable.
+5. **Fix by class, in one batch.** Open items are user reports, review blockers, nits, and flaky cases. For each failure, search the whole diff for the same class and fix all instances, so a reviewer finds none left. Then run local checks, one real test, and one review. Done when the open list is empty or each leftover has a reason.
+6. **Label each later commit** in the `workflow.md` rounds table as `docs`, `move`, or `behavior`. Only `behavior` reruns the real test (`../real-test/SKILL.md` step 6). For `move`, run the tests of the moved code and say so in the PR. Done when no later commit is unlabeled.
+7. **One hand test per batch.** Send the user one message: the build or process id, numbered actions with the expected result of each, and a request for all results at once. Done when each case has its pass condition.
+8. **Close out.** Open the PR as soon as a `PASS` covers the head, without waiting to be asked. End every turn with the PR state (none, open, merged) and the next gate. Done when the last line names both.
 
 ## Preflight probes
 
@@ -28,4 +29,4 @@ Cut the number of rounds. A gate round waits 10 to 30 minutes and model time is 
 
 ## Output
 
-Report the round count, the rounds avoided by steps 3 to 5, and the PR state, in a few lines.
+Report the round count, the rounds avoided by steps 1 to 6, and the PR state, in a few lines.
