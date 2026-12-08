@@ -5,7 +5,7 @@ description: Plan and review code changes with production gap discovery, referen
 
 # Quoc studio
 
-Use with `poteto-mode`; `workflow.md` has the gates.
+`style.md` has the style; `workflow.md` has the gates.
 
 ## Skills this one calls
 

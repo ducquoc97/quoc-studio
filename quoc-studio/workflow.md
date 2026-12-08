@@ -28,7 +28,7 @@ Keep this table in the PR description, so a handoff keeps it, one row per PR:
 | PR | head | fix rounds | reviews | tests |
 |---|---|---|---|---|
 
-A fix round is one fix commit after a failed check, a failed test, or a review with a blocker; a nit-only fix is not a round. Count it here; an uncounted cap never fires. When a second fix fails the same gate, the cause in `escalate` step 2 is the premise both fixes shared: write it and one observation that would disprove it (`../principle-attack-the-premise/SKILL.md`, if installed), run that observation, and resume the same advisor with the result before the third round.
+A fix round is one fix commit after a failed check, a failed test, or a review with a blocker; a nit-only fix is not a round. Count it here; an uncounted cap never fires. When a second fix fails the same gate, the cause in `escalate` step 2 is the premise both fixes shared: write it and one observation that would disprove it (Attack the Premise in [principles.md](./principles.md)), run that observation, and resume the same advisor with the result before the third round.
 
 ## Brief
 
@@ -65,5 +65,8 @@ Then confirm the installed skill or config path holds the change, and remove the
 - Reviewing a diff against a spec or coding standards: [review-axes.md](./review-axes.md).
 - Designing a module, deepening one, or placing a seam: [design-vocab.md](./design-vocab.md).
 - Recording a glossary term in `CONTEXT.md` or an ADR: [domain-docs.md](./domain-docs.md).
+- Every reply, brief, and judgment call: [style.md](./style.md).
+- Naming a principle behind a decision: [principles.md](./principles.md).
+- Adding a feature, refactoring without behavior change, or planning several PRs: `playbooks/` [feature.md](./playbooks/feature.md), [refactoring.md](./playbooks/refactoring.md), [multi-phase-plan.md](./playbooks/multi-phase-plan.md).
 - Writing a PR body: [pr-body.md](./pr-body.md).
 - Writing or editing a skill, `AGENTS.md`, or `CLAUDE.md`: [writing-for-agents.md](./writing-for-agents.md).
