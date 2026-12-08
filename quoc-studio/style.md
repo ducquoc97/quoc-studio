@@ -17,7 +17,7 @@ Habits for every task. Where they conflict with `SKILL.md`, `workflow.md`, or `w
 
 ## Writing the reply
 
-- Write short declarative sentences. Use no long dash and no colon as a connector.
+- Write short declarative sentences, and run `../unslop/SKILL.md` on the reply (it bans the long dash and the colon as a connector).
 - Lead with what changes for the user.
 - Give each claim its evidence or a label: measured, inferred, or guess.
 - Never hand the user a check you could run yourself. Run it and report the result.

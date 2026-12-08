@@ -17,6 +17,7 @@ Starting any agent (subagent or headless) → its kickoff's first line is `Read 
 - The user sets future Quoc and Pstack agent mode with `$setup-quoc-studio [budget|cheap|heavy|custom]`; the parent model stays.
 - Before planning a large or risky change (data deletion, access, money, migrations, secrets, external input, concurrency, release) → **production-gaps**, run in full, never skipped or by hand.
 - Waiting on a long command or delegated task → **long-task**.
+- Writing or editing docs, readmes, RFCs, PR bodies, or commit messages → **technical-writing**. Any other prose you hand the user → **unslop**.
 - A speed, latency, throughput, memory, or cost task, or a claimed gain → **optimize-performance**.
 - Choosing a library or method, or building what others already do → **code-literature-review**.
 - Choosing a runtime, model, or design, or a platform bug with several fixes → **decision-gate**.
