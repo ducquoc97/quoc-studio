@@ -1,6 +1,6 @@
 ---
 name: bare-repo-worktree
-description: Manage Git repositories that use a hidden bare repository and sibling full or sparse worktrees. Use this skill only when the repository has the hidden-bare layout with a .bare directory and a .git pointer file. Trigger it whenever the user asks to create or initialize that workspace, start work from its stable main worktree, move a task into a new branch worktree, create a focused checkout for selected files or paths, locate a branch worktree, list worktrees, or remove a worktree. Do not use it for an ordinary repository whose .git is a directory.
+description: Manage Git repositories that use a hidden bare repository and sibling full or sparse worktrees. Use this skill when the repository has the hidden-bare layout (a .bare directory and a .git pointer file), or when the user wants an ordinary clone converted to it. Trigger it whenever the user asks to create or initialize that workspace, start work from its stable main worktree, move a task into a new branch worktree, create a focused checkout for selected files or paths, locate a branch worktree, list worktrees, or remove a worktree. For an ordinary clone, convert only on request.
 user-invocable: true
 ---
 
@@ -58,10 +58,12 @@ the worktree and find the control directory from
 `git rev-parse --git-common-dir`. Run worktree lifecycle commands from that
 control directory. Do not create a second clone inside an existing worktree.
 
-If `.git` is a directory instead of a pointer file, this hidden-bare skill does
-not apply. Do not create `.bare`, replace `.git`, or treat the repository root
-as a bare control directory. Use the repository's ordinary Git worktree
-workflow, or ask the user whether they want to convert the repository first.
+If `.git` is a directory instead of a pointer file, the repository is an
+ordinary clone. Do not create `.bare` or replace `.git` yourself. Follow
+[`convert.md`](convert.md): it moves the checkout into a folder named after the
+current branch (`master`, `main`, or whatever the user has) under a new control
+directory. Convert only when the user asked for worktrees or this layout; if
+they only mentioned worktrees in passing, ask first.
 
 ## Start implementation from the main worktree
 
@@ -121,10 +123,16 @@ GitHub review changed state. Remove it once its PR has merged, or when the user
 approves cleanup:
 
 ```sh
-git -C <task-root> status --short
-git -C <control-root> worktree remove <task-root>
+git -C <task-root> status --short --ignored   # must print nothing: removal also deletes ignored files
+git -C <task-root> submodule deinit --all   # only when it has submodules
+git -C <control-root> worktree remove <task-root>   # with submodules it needs --force, even after deinit
 git -C <control-root> worktree list
 ```
+
+Run `deinit` only after the status check shows nothing to keep. First check
+`git -C <task-root> submodule status` for `+`, and each module with
+`git -C <module> rev-list --all --not --remotes` and
+`git -C <module> status --short --ignored`, because removal deletes the module data.
 
 If the task worktree is dirty, stop and report the files instead of forcing
 removal. After a merge, confirm `gh pr view <pr> --json state` reports `MERGED`, then
@@ -135,11 +143,12 @@ Otherwise keep the local and remote branch unless the user asks to delete them.
 
 - Inspect paths, branch names, remotes, and existing worktrees before acting.
 - Never overwrite a non-empty destination directory, an existing `.bare`
-  repository, or an existing `.git` file. Stop and report the conflict.
+  repository, or an existing `.git` file. Stop and report the conflict. The
+  one move of an ordinary clone's own files is the conversion in `convert.md`.
 - Never use `git worktree add --force` unless the user explicitly requests it
   after the branch and current worktree state are understood.
-- Before removing a worktree, run `git -C <worktree> status --short` and stop
-  if it has staged, modified, or untracked files. Preserve that work unless
+- Before removing a worktree, run `git -C <worktree> status --short --ignored` and stop
+  if it has staged, modified, untracked, or ignored files. Preserve that work unless
   the user explicitly authorizes a destructive removal.
 - Use `git worktree remove` for removal. Do not delete a worktree directory
   with `rm -rf` and do not remove `.bare` as part of ordinary cleanup.
@@ -217,6 +226,12 @@ worktree. Worktrees already share the `.bare` history, so sparse checkout
 reduces the working files without creating a second Git object database. Use a
 full worktree only when the user needs the whole tree or the task needs files
 outside the requested paths.
+
+After creating a full worktree, run `git -C <path> submodule update --init`
+when the repository has a `.gitmodules` file, and link any shared data listed
+in `.shared/links.txt` as [`shared-data.md`](shared-data.md) describes. Large
+untracked data belongs in `.shared`, not in each worktree; Git LFS files stay
+tracked, and `shared-data.md` says how to avoid copying them.
 
 Check that `path` does not already exist and that `branch` is not already
 checked out by another worktree:
@@ -350,7 +365,7 @@ For every lifecycle operation, report:
 
 ```text
 Layout: bare repository with control directory <path>
-Operation: <create, attach, list, remove, or repair>
+Operation: <create, convert, attach, list, remove, or repair>
 Branch: <branch or none>
 Base: <base ref or none>
 Worktree: <absolute path or none>
