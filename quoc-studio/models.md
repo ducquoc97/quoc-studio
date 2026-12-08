@@ -2,6 +2,15 @@
 
 Exception, applied first: for a skill change, the tester and grader always use `cheap`, whatever mode is set. Its reviewer uses `cheap` over a `budget` or `heavy` mode, unless the user names a mode for that skill task; `custom` review choices still apply. Otherwise resolve mode in this order: the latest valid user selection in this conversation, the inherited mode in the kickoff, then `budget` when Quoc studio is active. Do not ask when no mode is specified. Keep inherited `custom` role choices; ask only for missing ones, never for the tester and grader of a skill change. Put the mode and the resolved model and effort for every role in each kickoff, so agents continue without history.
 
+For a skill change, outside `custom`, each role resolves as below for the chosen vendor. The mode only sets the author; the other three roles use the `cheap` rows.
+
+| Role in a skill change | anthropic | google | openai | cognition | xai | meta |
+|---|---|---|---|---|---|---|
+| Author (`budget` work row) | `sonnet`, medium | `gemini-4-hydrogen`, medium | `terra`, medium | `swe-2.1`, medium | `grok-4.7`, medium | `muse-spark-1.3` |
+| Tester (`cheap` work) | `haiku`, xhigh | `gemini-4-hydrogen`, medium | `luna`, xhigh | `swe-2.1`, low | `grok-4.7`, low | `muse-ember-1.0` |
+| Grader (`cheap` grade) | `sonnet`, high | `gemini-4-hydrogen`, high | `sol`, high | `swe-2.1`, high | `grok-4.7`, high | `muse-spark-1.3` |
+| Reviewer (`cheap` review) | `opus`, medium | `gemini-4-neon`, medium | `sol`, medium | `swe-2.1`, high | `grok-4.7`, high | `muse-wonder-1.0` |
+
 A mode change mid-task applies to agents started afterward; running agents keep their model. In Codex this table configures child agents only; use `/model <model> --reasoning=<level>` to change the current chat.
 
 Three roles. **Work**: author, tester, research, other work. **Review**: independent reviewers, security reviewers, and the `escalate` advisor. **Grade**: the grader of `real-test`, who checks a report against criteria.
