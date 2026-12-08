@@ -25,4 +25,4 @@ Habits for every task. Where they conflict with `SKILL.md`, `workflow.md`, or `w
 ## Principles and architecture
 
 - In your reply, name each principle that shaped a decision and the choice it changed. Cite only principles whose text in `principles.md` you read.
-- Code that crosses a function boundary: run the `architect` skill if installed, and use `delegate` where it says to run `arena`.
+- Code that crosses a function boundary: run the `architect` skill if installed.
