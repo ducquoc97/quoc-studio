@@ -1,15 +1,15 @@
 ---
 name: fix-loop
-description: Use at the start of any task that changes code, before the first edit, and again before the first real test and before asking the user to test.
+description: Use before the first edit of a code change, after its plan if any, when the work adds a new mechanism, and before the first real test or a user hand test.
 ---
 
 # Fix loop
 
-Prevent rounds, do not fix them after they happen. A fix round waits 10 to 30 minutes and model time is a small part of it, so each avoided round saves more than a faster model. Target no fix round per PR. Steps 1 to 4 run before the first gate.
+Prevent rounds. A fix round waits 10 to 30 minutes, far more than model time. Target zero fix rounds per PR. Steps 1 to 4 run before the first gate.
 
 ## Steps
 
-1. **Contract check, before any code.** For each behavior the change adds (data read, data sent, when it acts), grep `docs/adr/` and `CONTEXT.md` and write each hit as "ADR n says X; the change does Y". A conflict goes to the user, or to a new ADR (`../decision-gate/SKILL.md`, format in `../quoc-studio/domain-docs.md`), before code. Done when every touched ADR is named, or the grep terms that found none are listed.
+1. **Contract check, once the plan exists, or before the first edit when there is none.** Run it again for each mechanism added later. For each behavior the change adds (data read, data sent, when it acts), grep `docs/adr/` and `CONTEXT.md` and write each hit as "ADR n says X; the change does Y". A conflict holds only that mechanism and goes to the user, or to a new ADR (`../decision-gate/SKILL.md`, format in `../quoc-studio/domain-docs.md`), before code. Done when every touched ADR is named, or the grep terms that found none are listed, for every mechanism planned or added.
 2. **Preflight, once.** Run each probe below. Done when no row is unknown, and each failure is fixed or already reported to the user with the work that continues without it.
 3. **Reproduce it yourself.** Before asking the user to test, drive the real artifact (`../real-test/cross-os.md` for a cross-OS app) and reproduce each reported symptom, recording the result. This is reproduction only; the verdict stays with `real-test`. Done when every symptom has a recorded reproduction, or a stated reason only a physical device or the user's own data can show it.
 4. **Sweep before the first gate.** List the failures that cost rounds before: docs that disagree with the code, a source file over the `AGENTS.md` size limit, an ADR conflict, a flaky case, a symptom not reproduced. Check each against the whole diff now and paste the checklist into the reviewer brief. Done when every item is checked or marked not applicable.
