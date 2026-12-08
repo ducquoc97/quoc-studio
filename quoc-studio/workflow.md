@@ -4,7 +4,7 @@
 
 - **Done** is one of three states. `merged`: the PR merged with a posted review and a `PASS` covering its head, and After merge finished. `best-effort`: the PR is open and says why no `PASS` exists. `blocked`: progress needs a release, an irreversible action, a user-only merge, or an external constraint no authorized recovery resolves.
 - Never end a turn before done, except when `foresee` Idea awaits confirmation. A subagent report, green test, or open PR is only an input.
-- Two caps. After 3 failed attempts under unchanged conditions, a work or review agent (not the merge-gate reviewer) takes the `models.md` escalation step once, resumed if possible, tries one different route; if that fails, end `blocked`. After 2 fix rounds the `escalate` advisor runs before the next tester or reviewer; a failure after a third round ends `blocked`, with evidence and a recommendation. Never claim an unproven `PASS`.
+- Two caps. After 3 failed attempts under unchanged conditions (same brief, inputs, and environment), a work or review agent (not the merge-gate reviewer) takes the `models.md` escalation step once, resumed if possible, tries one different route; if that fails, end `blocked`. After 2 fix rounds the `escalate` advisor runs before the next tester or reviewer; a failure after a third round ends `blocked`, with evidence and a recommendation. Never claim an unproven `PASS`.
 - Loop with the harness's own (`/goal <task>`, Copilot `--autopilot`); set its turn or cost limit.
 - Before `merged`, run `gh pr view <n> --json state,headRefOid,comments`: require `MERGED`, and the last `REVIEW` and last verdict (`PASS`) naming the head, or a head `real-test` step 6 covers.
 
@@ -28,7 +28,7 @@ Keep this table in the PR description, so a handoff keeps it, one row per PR:
 | PR | head | fix rounds | reviews | tests |
 |---|---|---|---|---|
 
-A fix round is one fix commit after a failed check, a failed test, or a review with a blocker; a nit-only fix is not a round. Count it here; an uncounted cap never fires. When a second fix fails the same gate, the cause in `escalate` step 2 is the premise both fixes shared: write it and one observation that would disprove it (Attack the Premise in [principles.md](./principles.md)), run that observation, and resume the same advisor with the result before the third round.
+A fix round is one fix commit after a failed check, a failed test, or a review with a blocker; a nit-only fix is not a round. Count it here; an uncounted cap never fires. When a second fix fails the same gate, the cause in `escalate` step 2 is the premise both fixes shared: write it and one observation that would disprove it (Attack the Premise in [principles.md](./principles.md)), run that observation, and resume the same advisor with the result before the third round (if it cannot be resumed, start a new advisor with the earlier brief plus the result; this resume is separate from the disagreement resume in `escalate`).
 
 ## Brief
 

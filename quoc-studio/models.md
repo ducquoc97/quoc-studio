@@ -6,7 +6,7 @@ A mode change mid-task applies to agents started afterward; running agents keep 
 
 Three roles. **Work**: author, tester, research, other work. **Review**: independent reviewers, security reviewers, and the `escalate` advisor. **Grade**: the grader of `real-test`, who checks a report against criteria.
 
-**Vendors**, in priority order: `anthropic`, `google`, `openai`, `cognition`, `xai`, `meta`. Choose the vendor once per task: the first in the order that can launch every role, and keep it for all roles and agents of the task; if it later fails to launch a role, end that role `blocked` and report it, with no mid-task switch unless the user selects a new vendor or mode. Skip a vendor with no launch method and say so. The order for `xai` and `meta` is a default until the user sets it.
+**Vendors**, in priority order: `anthropic`, `google`, `openai`, `cognition`, `xai`, `meta`. Choose the vendor once per task: the first in the order that can launch every role, and keep it for all roles and agents of the task; if it later fails to launch a role, end that role `blocked` and report it, with no mid-task switch unless the user selects a new vendor or mode. Arena's cross-judge is the one exception and uses a second vendor. Skip a vendor with no launch method and say so. The order for `xai` and `meta` is a default until the user sets it.
 
 | Mode | Role | anthropic | google | openai |
 |---|---|---|---|---|
@@ -43,7 +43,7 @@ Judgment work runs on the **hard pair**, so the stronger model runs only where i
 | A choice among options that `decision-gate` covers | Tests, builds, and fixes with a known cause |
 | A `production-gaps` plan, when delegated | Research and file reads |
 | A bug diagnosis after one failed fix (load `diagnosing-bugs` if installed) | |
-| Re-checking a non-hard agent's proposal before you build on it | |
+| Re-checking a non-hard agent's proposal before you build on it (read-only, following the `escalate` steps) | |
 
 This is an exception to the never-stronger rule below, and applies in a skill change too. Grading keeps its own row. Only the design-or-naming trigger of `escalate` skips a hard agent; its other triggers still apply. Re-checking a non-hard proposal on the hard pair is that trigger's advisor call, not a second check.
 
@@ -56,7 +56,7 @@ Applies to **work** and **review** only; **grade** stays fixed. After 3 unsucces
 | budget, cheap | `fable`, medium | `gemini-4-carbon`, medium | `astra`, medium |
 | heavy | `fable`, max | `gemini-4-carbon`, high | `astra`, max |
 
-For `cognition`, `xai`, `meta`, and `google` in `heavy` there is no stronger pair than the heavy review row; if the failed stage already used it, follow the rule above (one different route, then report escalation unavailable).
+For `cognition`, `xai`, and `meta` in any mode, and `google` in `heavy`, there is no stronger pair than the heavy review row; if the failed stage already used it, follow the rule above (one different route, then report escalation unavailable).
 
 ## Custom
 
@@ -66,4 +66,4 @@ Honor the user's exact model and effort per role, except the tester and grader o
 
 Pstack roles: map `feature, refactoring`, `bug-fix`, `perf-issue`, `hillclimb`, `judgment and prose`, `arena runners`, `swarm workers` to **work**; `arena cross-judge pool` and `interrogate reviewers` to **review**; a real-test grader to **grade**. Under Quoc studio this mapping overrides the Pstack settings file; keep each panel's seat count. Arena's cross-judge needs a verified parent vendor and a different verified candidate vendor, the next one in the order that can launch; otherwise skip it and say why.
 
-Under Quoc studio these rows govern every started agent. A fresh Claude Code `Agent` takes `model` (alias) and `effort`; a same-family alias can inherit the parent's version, so verify the resolved model, or use a full ID via `claude -p --model <full-id> --effort <level>`. `CLAUDE_CODE_EFFORT_LEVEL` overrides effort; if it conflicts, launch a separate CLI with it unset. openai (Codex): `codex exec -m <model> -c model_reasoning_effort=<level>`, or `spawn_agent` with `fork_turns: "none"`; list slugs with `jq -r '.models[].slug' ~/.codex/models_cache.json`. google: Gemini 4 Neon runs in Antigravity, not Gemini CLI (per Google's docs); no launch command is verified here, so skip google until one resolves. cognition: Devin CLI or Desktop, no standalone API. xai and meta: the vendor's own CLI or API. Slugs and launch methods for `google`, `cognition`, `xai`, and `meta` are unverified web results (aistudio.google.com/docs/models, docs.windsurf.com/windsurf/models, docs.grok.com/developers/grok-4-7, promptfoo.dev/docs/providers/meta); verify each before the first launch. Never use a stronger model than the work row (except Hard work and the escalation step above), nor a weaker tier than the review row.
+Under Quoc studio these rows govern every started agent. A fresh Claude Code `Agent` takes `model` (alias) and `effort`; a same-family alias can inherit the parent's version, so verify the resolved model, or use a full ID via `claude -p --model <full-id> --effort <level>`. `CLAUDE_CODE_EFFORT_LEVEL` overrides effort; if it conflicts, launch a separate CLI with it unset. openai (Codex): `codex exec -m <model> -c model_reasoning_effort=<level>`, or `spawn_agent` with `fork_turns: "none"`; list slugs with `jq -r '.models[].slug' ~/.codex/models_cache.json`. google: Gemini 4 Neon runs in Antigravity, not Gemini CLI (per Google's docs); no launch command is verified here, so skip google until one resolves. cognition: Devin CLI or Desktop, no standalone API. xai and meta: the vendor's own CLI or API. Slugs and launch methods for `google`, `cognition`, `xai`, and `meta` are unverified web results (aistudio.google.com/docs/models, docs.windsurf.com/windsurf/models, docs.grok.com/developers/grok-4-7, promptfoo.dev/docs/providers/meta); verify each before the first launch. Never use a stronger model than the work row (except Hard work and the escalation step above), nor, for a reviewer, a weaker tier than the review row.
