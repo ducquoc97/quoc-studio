@@ -58,3 +58,10 @@ Make the main worktree identical to upstream `main` (except re-applied pins). Do
 Report the local `main` SHA in the final report.
 
 Then confirm the installed skill or config path holds the change, and remove the clean task worktree and branch.
+
+## Reference
+
+- A merge or rebase is stopped on conflicts: [merge-conflicts.md](./merge-conflicts.md).
+- Reviewing a diff against a spec or coding standards: [review-axes.md](./review-axes.md).
+- Designing a module, deepening one, or placing a seam: [design-vocab.md](./design-vocab.md).
+- Recording a glossary term in `CONTEXT.md` or an ADR: [domain-docs.md](./domain-docs.md).
