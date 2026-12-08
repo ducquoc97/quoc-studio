@@ -2,6 +2,16 @@
 
 Exception, applied first: for a skill change, the tester and grader always use `cheap`, whatever mode is set. Its reviewer uses `cheap` over a `budget` or `heavy` mode, unless the user names a mode for that skill task; `custom` review choices still apply. Otherwise resolve mode in this order: the latest valid user selection in this conversation, the inherited mode in the kickoff, then `budget` when Quoc studio is active. Do not ask when no mode is specified. Keep inherited `custom` role choices; ask only for missing ones, never for the tester and grader of a skill change. Put the mode and the resolved model and effort for every role in each kickoff, so agents continue without history.
 
+For a skill change, every mode except `custom` resolves as below (anthropic shown). The mode only sets the author.
+
+| Role in a skill change | Model | Why |
+|---|---|---|
+| Author | the mode's work row (`budget`: `sonnet`, medium) | writes the skill |
+| Tester | `haiku`, xhigh | runs the skill the way a cheap user's agent would |
+| Grader | `sonnet`, high | checks the tester's report |
+| Reviewer | `opus`, medium | independent read-only review |
+
+
 A mode change mid-task applies to agents started afterward; running agents keep their model. In Codex this table configures child agents only; use `/model <model> --reasoning=<level>` to change the current chat.
 
 Three roles. **Work**: author, tester, research, other work. **Review**: independent reviewers, security reviewers, and the `escalate` advisor. **Grade**: the grader of `real-test`, who checks a report against criteria.
