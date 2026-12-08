@@ -59,7 +59,7 @@ the worktree and find the control directory from
 control directory. Do not create a second clone inside an existing worktree.
 
 If `.git` is a directory instead of a pointer file, the repository is an
-ordinary clone. Do not create `.bare` or replace `.git` by hand. Follow
+ordinary clone. Do not create `.bare` or replace `.git` yourself. Follow
 [`convert.md`](convert.md): it moves the checkout into a folder named after the
 current branch (`master`, `main`, or whatever the user has) under a new control
 directory. Convert only when the user asked for worktrees or this layout; if
@@ -124,9 +124,13 @@ approves cleanup:
 
 ```sh
 git -C <task-root> status --short
+git -C <task-root> submodule deinit --all   # only when it has submodules; git refuses to remove them otherwise
 git -C <control-root> worktree remove <task-root>
 git -C <control-root> worktree list
 ```
+
+Run `deinit` only after the status check shows nothing to keep, and check
+`git -C <task-root> submodule status` for modules with local work first.
 
 If the task worktree is dirty, stop and report the files instead of forcing
 removal. After a merge, confirm `gh pr view <pr> --json state` reports `MERGED`, then
@@ -224,8 +228,8 @@ outside the requested paths.
 After creating a full worktree, run `git -C <path> submodule update --init`
 when the repository has a `.gitmodules` file, and link any shared data listed
 in `.shared/links.txt` as [`shared-data.md`](shared-data.md) describes. Large
-data that is not code, and Git LFS files, belong in `.shared`, not in each
-worktree.
+untracked data belongs in `.shared`, not in each worktree; Git LFS files stay
+tracked, and `shared-data.md` says how to avoid copying them.
 
 Check that `path` does not already exist and that `branch` is not already
 checked out by another worktree:
@@ -359,7 +363,7 @@ For every lifecycle operation, report:
 
 ```text
 Layout: bare repository with control directory <path>
-Operation: <create, attach, list, remove, or repair>
+Operation: <create, convert, attach, list, remove, or repair>
 Branch: <branch or none>
 Base: <base ref or none>
 Worktree: <absolute path or none>

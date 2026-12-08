@@ -24,17 +24,24 @@ project/
 
 ## Link it
 
-When creating a worktree, link each path from `links.txt`:
+Run this from the control directory. `C` is the control directory and `W` is the worktree, a direct child of `C` (a branch name with `/` becomes `-` in the folder name):
 
 ```sh
 while IFS= read -r p; do
-  [ -n "$p" ] || continue
-  mkdir -p -- "$(dirname -- "<worktree>/$p")"
-  ln -s -- "$(realpath --relative-to="$(dirname -- "<worktree>/$p")" ".shared/$p")" "<worktree>/$p"
-done < .shared/links.txt
+  p="${p#"${p%%[![:space:]]*}"}"; p="${p%"${p##*[![:space:]]}"}"
+  case "$p" in ''|'#'*) continue ;; esac
+  target="$W/$p"
+  if [ -e "$target" ] || [ -L "$target" ]; then printf 'skip, exists: %s\n' "$p"; continue; fi
+  mkdir -p -- "$(dirname -- "$target")"
+  up=""; n="$(printf '%s' "$p" | awk -F/ '{print NF}')"
+  while [ "$n" -gt 0 ]; do up="../$up"; n=$((n - 1)); done
+  ln -sn -- "${up}.shared/$p" "$target"
+done < "$C/.shared/links.txt"
 ```
 
-Do not overwrite an existing path. If the worktree already has a real file or folder there, report it and skip.
+Blank lines and lines starting with `#` are ignored. A path that already exists in the worktree is reported and skipped, never overwritten.
+
+Ignore the link in Git without a trailing slash: write `datasets`, not `datasets/`, because a slash pattern matches only folders and a symlink is not one. Add the pattern to `.gitignore`, or to `.bare/info/exclude` to keep it local.
 
 To add a shared path, move the existing folder into `.shared`, add its path to `links.txt`, and link it from every existing worktree.
 
