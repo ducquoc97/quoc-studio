@@ -1,4 +1,4 @@
-Ported from writing-for-agents; reads as part of quoc-studio.
+Ported from mattpocock/skills writing-for-agents; reads as part of quoc-studio.
 
 # Writing for agents
 

@@ -1,27 +1,33 @@
-Ported from pr; reads as part of quoc-studio.
+Ported from mattpocock/skills pr and poteto-mode (pstack); reads as part of quoc-studio. The headings and rules are poteto-mode's; the visuals are from pr.
 
 <!-- Summary visuals adapted from Dex Horthy's show-me skill: https://github.com/humanlayer/skills (plugins/show-me) -->
 
 # PR body
 
-Write the body with real newlines. Skip preambles, keep prose brief, and use the terms in `CONTEXT.md`. The grader's verdict and the `REVIEW <head SHA> <model>` line go in PR comments, not in the body.
+Title: `type(scope): subject`. Open every PR ready for review, never as a draft. Write the body with real newlines, 40 lines at most, and use the terms in `CONTEXT.md`. Skip preambles. Put evidence logs, run histories, and long tables in a file or a PR comment and link to them. The grader's verdict and the `REVIEW <head SHA> <model>` line go in PR comments.
+
+Use these `##` headings in this order and drop the empty ones:
 
 ```markdown
-## Summary
+## Why
+<the goal and what was wrong, in one or two sentences>
 
-<one or two sentences, then the smallest visual that makes the point>
+## What changed
+<the smallest visual that makes the point>
 
-## Evidence
+## Scope
+<what is in and what is out>
 
+## Tradeoffs
+<what you chose and what you gave up>
+
+## Blast Radius
+**Door:** <one-way or two-way>, <optional reason>
+**Radius:** <one word>, <optional ramifications>
+
+## Verification
 - **Before:** <screenshot, output, or failing test>
   **After:** <screenshot, output, or passing test>
-
-## Merge danger
-
-**Door:** <one-way or two-way>, <optional reason>
-**Blast radius:** <one word>, <optional ramifications>
-
-## Rounds
 
 | PR | head | fix rounds | reviews | tests |
 |---|---|---|---|---|
@@ -29,11 +35,10 @@ Write the body with real newlines. Skip preambles, keep prose brief, and use the
 Retro: <the line `session-retro` gives>
 
 ## Caveats
-
 - <each review nit, and anything not measured>
 ```
 
-## Summary
+## What changed
 
 Pick one visual, rarely two, and place it beside the sentence it supports. Keep only the calls, files, states, and boundaries the reader needs.
 
@@ -76,15 +81,15 @@ src/
 - A flow change (actors, states, failure paths): the `flow-diagram` mermaid block and its legend.
 - Mostly new code, or a copyable target shape: the whole block.
 
-## Evidence
+## Verification
 
-Show before and after. For a visual change, `ui` screenshots linked from `pr-assets` come first. Otherwise show execution: the exact test that failed and now passes, or command output. For a skill change, add the description and body word counts.
+Show before and after. For a visual change, `ui` screenshots linked from `pr-assets` come first. Otherwise show execution: the exact test that failed and now passes, or command output. For a skill change, add the description and body word counts. Keep the Rounds table current as `workflow.md` defines it.
 
-## Merge danger
+## Blast Radius
 
 - **Door**: a two-way door is cheap to roll back. A one-way door destroys data or locks in a hard-to-reverse choice, such as a migration, a deletion, a release, or a public interface.
-- **Blast radius**: who or what breaks if this is wrong, such as consumers, layout, mobile, installed config, or every agent run.
+- **Radius**: who or what breaks if this is wrong, such as consumers, layout, mobile, installed config, or every agent run.
 
-## Rounds and Caveats
+## Caveats
 
-Keep the Rounds table current, one row per PR, as `workflow.md` defines it. Every review nit goes under Caveats, plus anything not measured or not optimized.
+Every review nit goes here, plus anything not measured or not optimized.
