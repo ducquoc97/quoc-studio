@@ -6,7 +6,7 @@ A mode change mid-task applies to agents started afterward; running agents keep 
 
 Three roles. **Work**: author, tester, research, other work. **Review**: independent reviewers, security reviewers, and the `escalate` advisor. **Grade**: the grader of `real-test`, who checks a report against criteria.
 
-**Vendors**, in priority order: `anthropic`, `google`, `openai`, `cognition`, `xai`, `meta`. Use the first vendor that can launch the role; skip a vendor with no launch method and say so. The order for `xai` and `meta` is a default until the user sets it. A tier is small, mid, high, or top.
+**Vendors**, in priority order: `anthropic`, `google`, `openai`, `cognition`, `xai`, `meta`. Choose the vendor once per task: the first in the order that can launch every role, and keep it for all roles and agents of the task; if it later fails to launch a role, end that role `blocked` and report it, with no mid-task switch unless the user selects a new vendor or mode. Skip a vendor with no launch method and say so. The order for `xai` and `meta` is a default until the user sets it.
 
 | Mode | Role | anthropic | google | openai |
 |---|---|---|---|---|
@@ -29,13 +29,13 @@ Three roles. **Work**: author, tester, research, other work. **Review**: indepen
 | heavy | review | `swe-2.1`, max | `grok-4.7`, xhigh | `muse-wonder-1.0` |
 | any | grade | `swe-2.1`, high | `grok-4.7`, high | `muse-spark-1.3` |
 
-`cognition` and `xai` have one model, so only effort changes; for an independent review prefer another vendor. `meta` sets no effort.
+`cognition` and `xai` have one model, so only effort changes; outside the merge gate, prefer another vendor for an independent review. `meta` sets no effort.
 
 If no grade pair resolves on any vendor, report grading blocked.
 
 ## Hard work
 
-Judgment work runs on the **hard pair**, so the stronger model runs only where it pays. The parent marks a task `hard` at kickoff and puts the pair in it; a work agent never upgrades itself. Hard pair: the budget review row of the vendor (`opus` medium, `gemini-4-neon` medium, `sol` medium) in `budget` and `cheap`; in `heavy` the work row already is that pair; in `custom`, the user's review pair, never invented.
+Judgment work runs on the **hard pair**, so the stronger model runs only where it pays. The parent marks a task `hard` at kickoff and puts the pair in it; a work agent never upgrades itself. Hard pair: the chosen vendor's budget review row (for example `opus` medium) in `budget` and `cheap`; in `heavy` the work row already is that pair; in `custom`, the user's review pair, never invented.
 
 | Hard work | Stays on the work row |
 |---|---|
@@ -56,7 +56,7 @@ Applies to **work** and **review** only; **grade** stays fixed. After 3 unsucces
 | budget, cheap | `fable`, medium | `gemini-4-carbon`, medium | `astra`, medium |
 | heavy | `fable`, max | `gemini-4-carbon`, high | `astra`, max |
 
-For `cognition`, `xai`, and `meta` there is no stronger model; take the heavy review row, or end `blocked` if the failed stage already used it.
+For `cognition`, `xai`, `meta`, and `google` in `heavy` there is no stronger pair than the heavy review row; if the failed stage already used it, follow the rule above (one different route, then report escalation unavailable).
 
 ## Custom
 
@@ -64,6 +64,6 @@ Honor the user's exact model and effort per role, except the tester and grader o
 
 ## Pstack and launching
 
-Pstack roles: map `feature, refactoring`, `bug-fix`, `perf-issue`, `hillclimb`, `judgment and prose`, `arena runners`, `swarm workers` to **work**; `arena cross-judge pool` and `interrogate reviewers` to **review**; a real-test grader to **grade**. Under Quoc studio this mapping overrides the Pstack settings file; keep each panel's seat count. Arena's cross-judge needs a verified parent vendor and a different verified candidate vendor; otherwise skip it and say why.
+Pstack roles: map `feature, refactoring`, `bug-fix`, `perf-issue`, `hillclimb`, `judgment and prose`, `arena runners`, `swarm workers` to **work**; `arena cross-judge pool` and `interrogate reviewers` to **review**; a real-test grader to **grade**. Under Quoc studio this mapping overrides the Pstack settings file; keep each panel's seat count. Arena's cross-judge needs a verified parent vendor and a different verified candidate vendor, the next one in the order that can launch; otherwise skip it and say why.
 
-Under Quoc studio these rows govern every started agent. A fresh Claude Code `Agent` takes `model` (alias) and `effort`; a same-family alias can inherit the parent's version, so verify the resolved model, or use a full ID via `claude -p --model <full-id> --effort <level>`. `CLAUDE_CODE_EFFORT_LEVEL` overrides effort; if it conflicts, launch a separate CLI with it unset. openai (Codex): `codex exec -m <model> -c model_reasoning_effort=<level>`, or `spawn_agent` with `fork_turns: "none"`; list slugs with `jq -r '.models[].slug' ~/.codex/models_cache.json`. google: Gemini 4 Neon runs in Antigravity, not Gemini CLI (per Google's docs). cognition: Devin CLI or Desktop, no standalone API. xai and meta: the vendor's own CLI or API. Slugs and launch methods for `google`, `cognition`, `xai`, and `meta` come from web sources, so verify each before the first launch. Never use a stronger model than the work row (except Hard work and the escalation step above), nor a weaker tier than the review row.
+Under Quoc studio these rows govern every started agent. A fresh Claude Code `Agent` takes `model` (alias) and `effort`; a same-family alias can inherit the parent's version, so verify the resolved model, or use a full ID via `claude -p --model <full-id> --effort <level>`. `CLAUDE_CODE_EFFORT_LEVEL` overrides effort; if it conflicts, launch a separate CLI with it unset. openai (Codex): `codex exec -m <model> -c model_reasoning_effort=<level>`, or `spawn_agent` with `fork_turns: "none"`; list slugs with `jq -r '.models[].slug' ~/.codex/models_cache.json`. google: Gemini 4 Neon runs in Antigravity, not Gemini CLI (per Google's docs); no launch command is verified here, so skip google until one resolves. cognition: Devin CLI or Desktop, no standalone API. xai and meta: the vendor's own CLI or API. Slugs and launch methods for `google`, `cognition`, `xai`, and `meta` are unverified web results (aistudio.google.com/docs/models, docs.windsurf.com/windsurf/models, docs.grok.com/developers/grok-4-7, promptfoo.dev/docs/providers/meta); verify each before the first launch. Never use a stronger model than the work row (except Hard work and the escalation step above), nor a weaker tier than the review row.
