@@ -32,7 +32,7 @@ Judgment work runs on the **hard pair**, so the stronger model runs only where i
 | A bug diagnosis after one failed fix | |
 | Re-checking a non-hard agent's proposal before you build on it | |
 
-This is an exception to the never-stronger rule below, and applies in a skill change too. Grading keeps its own row. The `escalate` advisor stays a read-only check for non-hard agents.
+This is an exception to the never-stronger rule below, and applies in a skill change too. Grading keeps its own row. Only the design-or-naming trigger of `escalate` skips a hard agent; its other triggers still apply. Re-checking a non-hard proposal on the hard pair is that trigger's advisor call, not a second check.
 
 ## Escalation
 
