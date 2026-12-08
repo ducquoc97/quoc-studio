@@ -5,7 +5,7 @@ description: Diagnosis loop for hard bugs and performance regressions. Use when 
 
 # Diagnosing bugs
 
-Adapted from Matt Pocock's `diagnosing-bugs` (MIT, see `../THIRD-PARTY-NOTICES.md`). A discipline for hard bugs. Skip a phase only with a stated reason. Read `GLOSSARY.md` and the ADRs of the area first, if they exist.
+Adapted from Matt Pocock's `diagnosing-bugs` (MIT, see `../THIRD-PARTY-NOTICES.md`). A discipline for hard bugs. Read `GLOSSARY.md` and the ADRs of the area first, if they exist.
 
 **Redact** every secret in commands, outputs, and captured artifacts: write `<REDACTED>`, keep credentials in env vars, and quote only the lines that carry the signal.
 
@@ -24,11 +24,11 @@ This is the skill. A tight pass/fail signal that goes red on this bug finds the 
 9. A differential run of old against new, or two configs.
 10. Last resort: a script that drives a human through the steps and captures the output.
 
-Then tighten it: faster, a sharper assertion on the exact symptom, more deterministic (pin time, seed random, isolate files, freeze network). For a flaky bug, raise the reproduction rate (loop 100 times, add stress, narrow timing) until it is debuggable.
+Then tighten it: faster, a sharper assertion, more deterministic (pin time, seed random, freeze network). For a flaky bug, raise the reproduction rate (loop 100 times, add stress, narrow timing) until it is debuggable.
 
 If you cannot build a loop, stop. List what you tried and ask for an environment that reproduces it, a redacted artifact (HAR, log, core dump), or permission to add temporary instrumentation. Do not hypothesise without a loop.
 
-**Done when** one command, already run once with its output shown, is red-capable (asserts the user's exact symptom), deterministic, fast (seconds), and runs unattended (a human-driven script counts when it captures the output). No such command, no phase 2.
+**Done when** one command, already run once with its output shown, is red-capable (asserts the user's exact symptom), deterministic, fast (seconds), and runs unattended (a human-driven script counts). No such command, no phase 2.
 
 ## 2. Reproduce and minimise
 
