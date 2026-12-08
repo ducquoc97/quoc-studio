@@ -43,7 +43,8 @@ tune tensor choices to one. Use an importance matrix only if the user asks for
 it, and then build it from broad, mixed data that covers every language and
 task the model supports; record that coverage, and keep it disjoint from the
 held-out inputs. If the user asks for calibration tuned to one language or
-task, decline and say why. Compare candidates against the baseline
+task, decline and say why. Lower tensor error does not by itself prove better
+quality. Compare candidates against the baseline
 on held-out cases across the languages and tasks the model supports, including
 edge cases and output completeness. Check that no language or task regresses
 against the baseline beyond the gate. Perplexity alone does not prove downstream quality. Measure size,
@@ -61,7 +62,6 @@ or quality. A GGUF file is portable only to runtimes supporting its architecture
 and quantization types; verify each target. If native access is unavailable,
 record the missing checks and do not claim cross-platform qualification.
 
-Record the selected model and its provenance as `delivery.md` says, in the
-project's autoresearch lane or wherever it keeps records. Respect privacy and authorization for publishing,
+Record the selected model as `delivery.md` says. Respect privacy and authorization for publishing,
 merging and deployment. Report the selected candidate, gates and limitations
 concisely; never claim an unmeasured speed or quality result.
