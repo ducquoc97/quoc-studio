@@ -18,7 +18,7 @@ Starting any agent (subagent or headless) → its kickoff's first line is `Read 
 - Before planning a large or risky change (data deletion, access, money, migrations, secrets, external input, concurrency, release) → **production-gaps**, run in full, never skipped or by hand.
 - Waiting on a long command or delegated task → **long-task**.
 - Writing or reviewing docs, readmes, RFCs, PR bodies, or commit messages → **technical-writing**.
-- A speed, latency, throughput, memory, or cost task, or a claimed gain → **optimize-performance**.
+- A speed, latency, throughput, memory, or cost task, a claimed gain, or a hot path, build, CI, API, page, or UI action → **optimize-performance**.
 - Choosing a library or method, or building what others already do → **code-literature-review**.
 - Choosing a runtime, model, or design, or a platform bug with several fixes → **decision-gate**.
 - Handing work to another agent → **delegate**.
@@ -36,14 +36,12 @@ New agents and idle gaps start cold:
 
 - Kickoff: fixed text first (`worker.md` line, mode, model), task last, no timestamps or SHAs.
 - Keep one model and effort per role per task, except escalation, hard work, the `models.md` skill exception, or a new user mode; the parent never switches model mid-task.
-- Prefer one pipeline agent. Re-check with it (`delegate` resume limit); the author never grades.
+- Prefer one pipeline agent, resumed within the `delegate` limit. The author never grades.
 
 ## Lenses
 
-- Performance: hot paths, builds, CI, APIs, pages, UI actions, models: optimize-performance.
 - Security: auth, permissions, input, secrets, deps, CI → security-check.
-- Flow: code, architecture, or flow changes: flow-diagram.
-- Copy: UI text and reports follow `ui/copy.md` if installed, including its Check.
+- Flow: code or architecture changes: flow-diagram.
 - New skill: adding or changing one: quoc-skill-creator.
 
 ## Terms
@@ -61,4 +59,4 @@ Before planning a change or reviewing a PR, read `workflow.md` and follow its ga
 
 ## Report
 
-State `merged`, `best-effort`, or `blocked`. For `merged`, include the PR, current-head review, test result, and any installation step that could not finish. End with a `Caveats` line for anything not measured or not optimized.
+State `merged`, `best-effort`, or `blocked`. For `merged`, include the PR, current-head review, test result, and any unfinished installation step. End with a `Caveats` line for anything not measured or not optimized.
