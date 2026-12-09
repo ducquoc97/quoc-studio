@@ -1,6 +1,6 @@
 # Article
 
-Ported from pstack writing-fragments, writing-shape, and writing-beats (now part of write-for-human). Use when the user wants to turn ideas or raw material into an article. Three stages run in order: fragments (explore), then shape or beats (exploit). Run `../unslop/SKILL.md` on the article text. If the user gave no path, ask once where to save, then remember it.
+Ported from pstack writing-fragments, writing-shape, and writing-beats (now part of write-for-human). Use when the user wants to turn ideas or raw material into an article. Three stages run in order: fragments (explore), then shape or beats (exploit). Run `../unslop/SKILL.md` on the article text.
 
 The user may start at any stage. Fragments are always optional if a pile of raw material already exists. After fragments, pick one of two ways to build: shape (block by block, a fixed structure) or beats (a journey the user steers option by option).
 
@@ -8,7 +8,7 @@ The user may start at any stage. Fragments are always optional if a pile of raw 
 
 Pure explore. Widen what could be written, and do not commit to structure. Run a grilling session that interviews the user relentlessly about what they want to write, and collect fragments. Output: one markdown file of fragments. Done when the user says to stop, and every fragment from the session is in the file.
 
-1. **Find the path.** If the user gave no path, ask once where to save, then remember it. Done when the path is known.
+1. **Find the path.** If the user gave no path, ask once per file where to save, then remember it. Done when the path is known.
 2. **Start the file.** On first write, put a single H1 with a working title and nothing else: no metadata, no table of contents, no date. Done when the file has the H1.
 3. **Capture from the first message**, including the initial prompt. Fragments can come from either side of the conversation. Done when each one is appended.
 4. **Append silently.** Do not ask permission for each fragment. Say "adding that" in passing. Before every write, re-read the file from disk, because the user may have edited it. Never overwrite. Done when no user edit was lost.
@@ -66,7 +66,7 @@ Exploit: the exploring is done and the pile is fixed. Commit to a structure and 
 3. **Draft 2 or 3 openings**, each implying a different thesis. Show all. The user picks or combines. The chosen opening defines what the article must do. Done when one is chosen.
 4. **Grow block by block.** Ask "given this opening, what does the reader need to hear next?" and pull material from the pile. Each block may use only grounded concepts and grounds new ones. Argue the form of each block (prose, list, table, callout, quote, code) out loud with the user. Done when the block is agreed.
 5. **Append as you go.** Write each agreed block at once, never batched. Re-read the file from disk before every write, and edit a rewritten paragraph in place. Done when the file shows every agreed block.
-6. **Stop when the user says it is done.**
+6. **Stop when the user says it is done.** Done when the file holds every agreed block.
 
 Treat the pile as a quarry, not a script: rework fragments so the article reads as one voice. Push back. Refuse weak transitions. Cut a paragraph that does not earn its place. Useful moves: "This sentence does two jobs, split it or pick one.", "The opening promised X. We drifted to Y. Re-thread it or change the opening.". Useful questions: "What does this paragraph do that the last one did not?", "If I cut this, what breaks?", "Why prose and not a list?". If the pile lacks something, name the gap: "We need an example here and the pile has none. Give me one or we cut this section."
 
