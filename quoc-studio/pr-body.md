@@ -1,33 +1,38 @@
-Ported from mattpocock/skills pr and poteto-mode (pstack); reads as part of quoc-studio. The six headings and rules are poteto-mode's, Caveats is added by quoc-studio, and the visuals are from pr.
+Ported from mattpocock/skills pr and poteto-mode (pstack); reads as part of quoc-studio. The headings and rules are adapted from poteto-mode's, Caveats is added by quoc-studio, and the visuals are from pr.
 
 <!-- Summary visuals adapted from Dex Horthy's show-me skill: https://github.com/humanlayer/skills (plugins/show-me) -->
 
 # PR body
 
-Title: `type(scope): subject`. Open every PR ready for review, never as a draft. Write the body with real newlines, 40 lines at most, and use the terms in `CONTEXT.md`. Skip preambles. Put evidence logs, run histories, and long tables in a file or a PR comment and link to them. The grader's verdict and the `REVIEW <head SHA> <model>` line go in PR comments.
+Title: `type(scope): subject`. Open every PR ready for review, never as a draft. Write the body with real newlines, 40 lines at most, not counting the flowchart block, and use the terms in `CONTEXT.md`. Skip preambles. Put evidence logs, run histories, and long tables in a file or a PR comment and link to them. The grader's verdict and the `REVIEW <head SHA> <model>` line go in PR comments.
+
+Open with one line, before any heading: what this PR does and for whom. A reader who stops there knows what the PR is.
 
 Use these `##` headings in this order and drop the empty ones:
 
 ```markdown
-## Why
-<the goal and what was wrong, in one or two sentences>
+## Issue
+<what was wrong, who it hurts, and the evidence, in one or two sentences>
 
-## What changed
-<the smallest visual that makes the point>
+## Approach
+<a flowchart of the new flow, with failure paths>
+| Option | Verdict | Reason in one line |
+|---|---|---|
+| <A> | chosen | <why> |
+| <B> | rejected | <why not> |
 
 ## Scope
 <what is in and what is out>
-
-## Tradeoffs
-<only the rejected alternatives a reviewer would otherwise ask about>
 
 ## Blast Radius
 **Door:** <one-way or two-way>, <optional reason>
 **Radius:** <one word>, <optional ramifications>
 
 ## Verification
-- **Before:** <screenshot, output, or failing test>
-  **After:** <screenshot, output, or passing test>
+| Measure | Before | After | Unit |
+|---|---|---|---|
+
+- When there is no number: **Before:** <screenshot, output, or failing test> and **After:** <screenshot, output, or passing test>
 
 | PR | head | fix rounds | reviews | tests |
 |---|---|---|---|---|
@@ -38,9 +43,9 @@ Retro: <the line `session-retro` gives>
 - <each review nit, and anything not measured>
 ```
 
-## What changed
+## Approach
 
-Pick one visual, rarely two, and place it beside the sentence it supports. Keep only the calls, files, states, and boundaries the reader needs.
+Default to the `flow-diagram` mermaid block. The other visuals below are fallbacks for a change with no flow, such as a file move or a wording change. List every workable option the author weighed, at most 4 rows, so the reader sees how many ways there were. Mark one chosen. Each reason is one line with a number or a fact where one exists. Mark a reason you did not measure or read in the code as inferred. Skip an option nobody would try. Use the flowchart alone, or a fallback instead of it, and place it beside the sentence it supports. Keep only the calls, files, states, and boundaries the reader needs.
 
 - Logic as pseudocode:
 
@@ -78,7 +83,6 @@ src/
      launchAgent
 ```
 
-- A flow change (actors, states, failure paths): the `flow-diagram` mermaid block and its legend.
 - Mostly new code, or a copyable target shape: the whole block.
 
 ## Blast Radius
@@ -88,7 +92,7 @@ src/
 
 ## Verification
 
-Show before and after. For a visual change, screenshots linked from `pr-assets` come first. Otherwise show execution: the exact test that failed and now passes, or command output. For a skill change, add the description and body word counts. Keep the Rounds table current as `workflow.md` defines it.
+Show before and after. When a number exists, put it in the table, one row per measure, and write `n/a: no baseline` when there is none. For a visual change, screenshots linked from `pr-assets` come first. Otherwise show execution: the exact test that failed and now passes, or command output. For a skill change, add the description and body word counts. Keep the Rounds table current as `workflow.md` defines it.
 
 ## Caveats
 
