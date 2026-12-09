@@ -16,7 +16,10 @@ Use these `##` headings in this order and drop the empty ones:
 
 ## Approach
 <a flowchart of the new flow, with failure paths>
-Chose <A> because <reason>. Not <B> because <reason>.
+| Option | Verdict | Reason in one line |
+|---|---|---|
+| <A> | chosen | <why> |
+| <B> | rejected | <why not> |
 
 ## Scope
 <what is in and what is out>
@@ -43,7 +46,7 @@ Retro: <the line `session-retro` gives>
 
 ## Approach
 
-Default to the `flow-diagram` mermaid block. Use another visual only when the change has no flow, such as a file move or a wording change. State the choice in one line, and name only the rejected alternatives a reviewer would otherwise ask about. Pick one visual, rarely two, and place it beside the sentence it supports. Keep only the calls, files, states, and boundaries the reader needs.
+Default to the `flow-diagram` mermaid block. Use another visual only when the change has no flow, such as a file move or a wording change. List every workable option the author weighed, at most 4 rows, so the reader sees how many ways there were. Mark one chosen. Each reason is one line with a number or a fact where one exists. Skip an option nobody would try. Pick one visual, rarely two, and place it beside the sentence it supports. Keep only the calls, files, states, and boundaries the reader needs.
 
 - Logic as pseudocode:
 
