@@ -44,6 +44,7 @@ Before any kickoff, read the files, logs, and docs the task names and put their 
 
 - No CI. Open the PR after `real-test`, then post the grader's verdict unedited. The PR carries the `Retro:` line, screenshots of visible changes, and a `flow-diagram` diagram for flow changes.
 - Before merge, a non-author reviewer (resumed counts) on the `models.md` review model posts a comment starting `REVIEW <head SHA> <model>`. Fix every blocker; list nits under Caveats. After a findings-only fix, re-check with the same reviewer if the `delegate` resume limit allows; rerun the real test only if the fix changed behavior it exercised. No matching review blocks the merge; only the user can approve an exception in writing on the PR.
+- A request to merge is not an exception: it starts the gate above, and merge follows once the current head has both a `PASS` and a `REVIEW`. A request to open a PR still needs `real-test` first (see the PR bullet above). If the gate still fails after the fix-round caps, or cannot run, report `best-effort` or `blocked`; never merge to satisfy the request.
 - Merge only when the latest `REVIEW` and the latest `PASS` both name the current head (or a covered one).
 
 ## After merge
