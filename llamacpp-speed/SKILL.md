@@ -17,7 +17,9 @@ make a decision. Limit tool output and inspect detailed logs only when needed.
   kernels before assuming a port is faster. Pin source revisions
   and model checksums; identify required components such as codecs and G2P.
 - Derive target hardware, OS, threads, metric, baseline, quality gates and
-  delivery from the request. Ask only for essential missing gates while working
+  delivery from the request. Default to cross-OS (Linux, macOS, Windows): the
+  host OS is where you work, not the only target. Optimize for one OS only when
+  the user says so. Ask only for essential missing gates while working
   on independent steps. Do not carry limits or model-specific decisions from
   a previous task. Preserve original inputs and voice conditioning unless the
   user approves changes.
@@ -59,8 +61,13 @@ files and delete untracked files when discarding experiments.
 
 ## Deliver and verify
 
-- Use portable native source and OS-specific adapters as needed. Build and run
-  on each requested native target when available; cross-build, Wine and emulation
+- Use portable native source and OS-specific adapters as needed. Unless the
+  user limited the OS, every kept change must work on Linux, macOS and Windows.
+  Before keeping a change, write down how each OS gets it (for example an AVX2
+  kernel needs a NEON path for Apple silicon and MSVC/clang-cl support on
+  Windows, or a safe fallback). A host-only win is a candidate, not a result:
+  report it as partial, with the other OS gates marked unproven, and do not merge
+  it as the final optimization. Build and run on each target OS when available; cross-build, Wine and emulation
   do not prove native performance. Report untested targets and CPU requirements.
 - Keep source, exact pins, conversion/build recipe, corpus and checksums in the
   project; keep large artifacts in its designated storage. For a single-patch
