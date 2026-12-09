@@ -10,9 +10,8 @@ Passing tests do not rule out slow starts, leaks, broken old inputs, or a wrong 
 ## Terms
 
 - **Artifact**: the thing the user runs or reads, such as an app, service, CLI, model, library, or document.
-- **Baseline**: the base branch or last known good artifact when executable; otherwise the written spec or user limits.
+- **Baseline**: the base branch or last known good artifact when executable; otherwise the written spec or user limits, and with neither, measured values marked `n/a: no baseline`.
 - **Probe**: one controlled run that observes one property of the artifact.
-- **Baseline for a new artifact**: the written spec or the user's limits. With neither, record measured values and mark the baseline `n/a: no baseline`.
 - **Anomaly**: a probe result outside the tolerance in the table, a new error or warning, or a visible difference from the baseline that the change did not intend.
 
 ## Steps
@@ -39,4 +38,6 @@ Passing tests do not rule out slow starts, leaks, broken old inputs, or a wrong 
 | UI | Every changed screen and state | Any visible regression | `ui` if installed |
 | Compatibility | Other OS, version, or configuration that is supported | Any new failure | `diagnosing-bugs` if installed, then **real-test** on the other target |
 
-To add an area, add a row.
+## Required probes
+
+Each change type has required probes, and a slow or odd result met while working is an anomaly: read [required.md](required.md). To add an area, add a row.

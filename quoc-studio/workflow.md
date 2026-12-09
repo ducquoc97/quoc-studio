@@ -18,8 +18,9 @@ Cheapest first.
 
 1. **Probe**: if the goal claims an outcome, run the cheapest real-target experiment that could disprove it; if it does, end `blocked` with the numbers.
 2. **Local checks**: build, lint, tests.
-3. **Real test** on a committed head, after `session-retro` (it commits only when it records or drops an entry).
-4. **Review**: the whole diff once, then only the delta.
+3. **Probe issue** (`probe-issue`) for a change to something that runs: the required probes for the change type, baseline against changed. An anomaly goes to `optimize-performance` or a fresh review agent before the real test; its tables go in the PR body under `## Verification`.
+4. **Real test** on a committed head, after `session-retro` (it commits only when it records or drops an entry).
+5. **Review**: the whole diff once, then only the delta.
 
 ## Rounds
 
@@ -42,7 +43,7 @@ Before any kickoff, read the files, logs, and docs the task names and put their 
 
 ## Verify and ship
 
-- No CI. Open the PR after `real-test`, then post the grader's verdict unedited. The PR carries the `Retro:` line, screenshots of visible changes, and a `flow-diagram` diagram for flow changes.
+- No CI. Open the PR after `real-test`, then post the grader's verdict unedited as a comment, and copy its result tables into the PR body under `## Verification`. The PR carries the `Retro:` line, screenshots of visible changes, and a `flow-diagram` diagram for flow changes.
 - Before merge, a non-author reviewer (resumed counts) on the `models.md` review model posts a comment starting `REVIEW <head SHA> <model>`. Fix every blocker; list nits under Caveats. After a findings-only fix, re-check with the same reviewer if the `delegate` resume limit allows; rerun the real test only if the fix changed behavior it exercised. No matching review blocks the merge; only the user can approve an exception in writing on the PR.
 - A request to merge is not an exception: it starts the gate above, and merge follows once the current head has both a `PASS` and a `REVIEW`. A request to open a PR still needs `real-test` first (see the PR bullet above). If the gate still fails after the fix-round caps, or cannot run, report `best-effort` or `blocked`; never merge to satisfy the request.
 - Merge only when the latest `REVIEW` and the latest `PASS` both name the current head (or a covered one).
