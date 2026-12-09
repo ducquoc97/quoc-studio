@@ -1,10 +1,10 @@
-Ported from mattpocock/skills pr and poteto-mode (pstack); reads as part of quoc-studio. The six headings and rules are poteto-mode's, Caveats is added by quoc-studio, and the visuals are from pr.
+Ported from mattpocock/skills pr and poteto-mode (pstack); reads as part of quoc-studio. The headings and rules are adapted from poteto-mode's, Caveats is added by quoc-studio, and the visuals are from pr.
 
 <!-- Summary visuals adapted from Dex Horthy's show-me skill: https://github.com/humanlayer/skills (plugins/show-me) -->
 
 # PR body
 
-Title: `type(scope): subject`. Open every PR ready for review, never as a draft. Write the body with real newlines, 40 lines at most, and use the terms in `CONTEXT.md`. Skip preambles. Put evidence logs, run histories, and long tables in a file or a PR comment and link to them. The grader's verdict and the `REVIEW <head SHA> <model>` line go in PR comments.
+Title: `type(scope): subject`. Open every PR ready for review, never as a draft. Write the body with real newlines, 40 lines at most, not counting the flowchart block, and use the terms in `CONTEXT.md`. Skip preambles. Put evidence logs, run histories, and long tables in a file or a PR comment and link to them. The grader's verdict and the `REVIEW <head SHA> <model>` line go in PR comments.
 
 Open with one line, before any heading: what this PR does and for whom. A reader who stops there knows what the PR is.
 
@@ -32,8 +32,7 @@ Use these `##` headings in this order and drop the empty ones:
 | Measure | Before | After | Unit |
 |---|---|---|---|
 
-- **Before:** <screenshot, output, or failing test>
-  **After:** <screenshot, output, or passing test>
+- When there is no number: **Before:** <screenshot, output, or failing test> and **After:** <screenshot, output, or passing test>
 
 | PR | head | fix rounds | reviews | tests |
 |---|---|---|---|---|
@@ -46,7 +45,7 @@ Retro: <the line `session-retro` gives>
 
 ## Approach
 
-Default to the `flow-diagram` mermaid block. Use another visual only when the change has no flow, such as a file move or a wording change. List every workable option the author weighed, at most 4 rows, so the reader sees how many ways there were. Mark one chosen. Each reason is one line with a number or a fact where one exists. Skip an option nobody would try. Pick one visual, rarely two, and place it beside the sentence it supports. Keep only the calls, files, states, and boundaries the reader needs.
+Default to the `flow-diagram` mermaid block. The other visuals below are fallbacks for a change with no flow, such as a file move or a wording change. List every workable option the author weighed, at most 4 rows, so the reader sees how many ways there were. Mark one chosen. Each reason is one line with a number or a fact where one exists. Skip an option nobody would try. Pick one visual, rarely two, and place it beside the sentence it supports. Keep only the calls, files, states, and boundaries the reader needs.
 
 - Logic as pseudocode:
 
