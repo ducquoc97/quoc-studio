@@ -4,7 +4,7 @@ Use for a report the user will read to decide something. Output: a confirmed bri
 
 ## 1. Brief, sent to the user before any writing
 
-Send these six lines and wait for the user to confirm or edit them. Done when the user has replied.
+Send these six lines and wait for the user to confirm or edit them. Done when the user has replied. When no user can reply, such as a background run, put the brief at the top of the report as stated assumptions and go on.
 
 | Line | Content |
 |---|---|
@@ -17,10 +17,10 @@ Send these six lines and wait for the user to confirm or edit them. Done when th
 
 ## 2. Structure
 
-A short paper. Each section ends with the question the next one answers.
+A short paper. Each section leads to the next.
 
 1. **Question and answer.** Two sentences.
-2. **Scope.** One table: the unit measured (for example "episode"), dates, time zone, source.
+2. **Scope.** One table: the unit measured (for example "episode"), dates, time zone, source system (not a path).
 3. **Evidence.** One section per table. The heading is the finding, not the topic. After the table, one or two sentences say what it shows and what it does not.
 4. **Limits.** Label each claim measured, inferred, or guess.
 5. **Recommendation.** One action per line, each with an owner.
