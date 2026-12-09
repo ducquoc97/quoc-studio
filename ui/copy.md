@@ -20,6 +20,7 @@ Goal: natural, premium Vietnamese, not machine translation.
 - Write the way a native product writer would: short sentences, active voice.
 - Do not copy English sentence structure word for word.
 - Keep technical terms Vietnamese users already say in English (commit, deploy, token, cache). Do not translate them awkwardly.
+- Use the word Vietnamese readers in that field say aloud (a dev, a finance team, a support team). Replace a word that is wrong for the context. Check how a Vietnamese colleague would say it.
 - When you address the user, say "bạn" every time. The product never calls itself "chúng tôi" or "tôi". In a report, the agent may use "tôi" for its own actions. Do not force "bạn" into strings that need no pronoun.
 - Do not write "Vui lòng", "Quý khách", or "tiến hành".
 - Use vi-VN formats: dd/mm/yyyy, 24-hour time (14:30), dots for thousands and a comma for decimals (1.234,56), and ₫ after the number. VND amounts have no decimals (1.234.000 ₫).
