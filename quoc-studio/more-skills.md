@@ -4,6 +4,7 @@ Skills: `../<name>/SKILL.md`, if installed. A new skill is a new row.
 
 | Situation | Skill |
 |---|---|
+| Any llama.cpp or GGML task: build, native run, caches, Vulkan, quantize or speed | **llamacpp** |
 | The user asks how code works, wants a walkthrough before a change, or asks where something should live | **how** |
 | The user asks why code is shaped this way, why a choice was made, or about a regression or postmortem | **why** |
 | The request is unclear and you need to confirm the goal and problem | **in-your-own-words** |
