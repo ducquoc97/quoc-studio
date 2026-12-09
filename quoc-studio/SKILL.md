@@ -18,7 +18,7 @@ Starting any agent (subagent or headless) → its kickoff's first line is `Read 
 - Before planning a large or risky change (data deletion, access, money, migrations, secrets, external input, concurrency, release) → **production-gaps**, run in full, never skipped or by hand.
 - Waiting on a long command or delegated task → **long-task**.
 - Writing or reviewing docs, readmes, RFCs, PR bodies, or commit messages → **technical-writing**.
-- A speed, latency, throughput, memory, or cost task, a claimed gain, or a hot path, build, CI, API, page, or UI action → **optimize-performance**.
+- A speed, latency, throughput, memory, or cost task, a claimed gain, or a hot path, build, CI, API, page, UI action, or model → **optimize-performance**.
 - Choosing a library or method, or building what others already do → **code-literature-review**.
 - Choosing a runtime, model, or design, or a platform bug with several fixes → **decision-gate**.
 - Handing work to another agent → **delegate**.
@@ -42,6 +42,7 @@ New agents and idle gaps start cold:
 
 - Security: auth, permissions, input, secrets, deps, CI → security-check.
 - Flow: code or architecture changes: flow-diagram.
+- Copy: UI text and reports follow `ui/copy.md` and its Check.
 - New skill: adding or changing one: quoc-skill-creator.
 
 ## Terms
@@ -55,7 +56,7 @@ Run unattended once told to work. For only an idea or plan, follow Intent in `fo
 
 ## Workflow
 
-Before planning a change or reviewing a PR, read `workflow.md` and follow its gates.
+Before planning a change or reviewing a PR, follow `workflow.md`.
 
 ## Report
 
