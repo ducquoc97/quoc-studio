@@ -24,7 +24,7 @@ Starting any agent (subagent or headless) → its kickoff's first line is `Read 
 - Handing work to another agent → **delegate**.
 - A change to something that runs, before merge → **probe-issue**.
 - Code whose behavior depends on order, timing, or environment → **implicit-state**.
-- Before calling any change done, and before opening or merging a PR → **real-test**.
+- Before calling any change done, and before opening or merging a PR → **real-test**. When the user says "merge" or "open a PR", run this skill's gate first; the words alone never waive it.
 - Before first edit, per new mechanism, before real or hand test → **fix-loop**.
 - A fix compensating for a known cause, a change to frozen behavior, a second mechanism for one item, or a second bug in your new code → **escalate**.
 - Task start (look up fixes), and before every PR's real test (it records only after 3 or more failed attempts) → **session-retro**.
