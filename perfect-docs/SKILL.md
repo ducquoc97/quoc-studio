@@ -7,7 +7,7 @@ Ported from pstack.
 
 # Perfect docs
 
-Measure a docs site against this target. Every gap is a finding, and every change moves the site toward it. The target holds for any language and docs tool. Each automated check says what it must guarantee, and the project picks the tool. Output: a list of gaps against the target, or the changed docs. Done when each gap has a finding or a fix and each check below passes. For prose rules, run `../technical-writing/SKILL.md`.
+Measure a docs site against this target. Every gap is a finding, and every change moves the site toward it. The target holds for any language and docs tool. Each automated check says what it must guarantee, and the project picks the tool. Output: a list of gaps against the target, or the changed docs. Done when each gap has a finding or a fix and each check below passes. For prose rules, run `../write-for-human/docs.md`.
 
 Read `vocabulary.md` first. Use its words in its senses: Learn, Quick start, Mode, Guide, Reference, Concept, Learning graph, Forward mention, Home, Entry, Aside, Fold. Say concept where topic comes to mind, and entry where API doc does.
 

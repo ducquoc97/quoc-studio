@@ -1,11 +1,6 @@
----
-name: technical-writing
-description: Technical-writing standard for docs, RFCs, readmes, PR descriptions, and commit messages. Use when writing or reviewing them.
----
+# Docs
 
-Ported from pstack; reads as part of quoc-studio.
-
-# Technical writing
+Ported from pstack technical-writing (now part of write-for-human). Use for docs, RFCs, readmes, PR bodies, and commit messages.
 
 Write so a tired engineer understands on the first read. Run `../unslop/SKILL.md` on every text this skill touches. Output: the finished text. Done when the text has one mode, passes unslop, and no sentence has two readings.
 
