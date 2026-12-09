@@ -14,13 +14,13 @@ from pathlib import Path
 
 HOME = Path.home()
 CACHE = HOME / '.cache/quoc-self-improve/index.json'
-VERSION = 6
+VERSION = 7
 READ = re.compile(r'\b(?:cat|sed|head|tail|nl|bat|less|more|awk|read)\b[^|;&\n]*?/skills/([A-Za-z0-9_.-]+)/SKILL\.md')
 CMD = re.compile(r'<command-name>/?([A-Za-z0-9_.:-]+)</command-name>')
 CATS = {  # category -> pattern, matched on the lowercase user message
     'too long': r'nhiều chữ|dài quá|quá dài|rối|ít lại|ngắn|too long|verbose|shorter|too much text',
     'wrong': r'\bsai\b|không đúng|chưa đúng|\bwrong\b|incorrect|not right|that is not|không phải',
-    'redo': r'làm lại|\bredo\b|\bagain\b|lại đi',
+    'redo': r'(làm|sửa|update|check|thử|chạy) lại|\bredo\b|\bagain\b',
     'language': r'tiếng (anh|việt|nh)|english|vietnamese|\bvi\b ',
     'format': r'markdown|định dạng|\bformat|\bbảng\b|\btable\b|copy ra|slack',
     'path': r'abs path|đường dẫn|absolute path|path đâu|path đi',
@@ -28,6 +28,7 @@ CATS = {  # category -> pattern, matched on the lowercase user message
     'stop': r'\bđừng\b|\bdon.t\b|\bstop\b',
 }
 CATS = {k: re.compile(v) for k, v in CATS.items()}
+SHELL_TOOLS = {'exec', 'shell', 'exec_command', 'local_shell', 'shell_command'}  # Codex tools that run commands
 NOISE = ('<', '[Request interrupted', 'Caveat:', 'This session is being continued')
 
 
@@ -140,7 +141,7 @@ def scan(path, src):
                                 res['pr'] = True
             elif isinstance(content, str) and '<command-name>' in content:
                 blobs.append(content)  # a slash command typed by the user
-            if pay.get('type') in ('function_call', 'custom_tool_call'):
+            if pay.get('type') in ('function_call', 'custom_tool_call') and pay.get('name') in SHELL_TOOLS:
                 tool_blob = shell_text(pay)
                 blobs.append(tool_blob)
                 if 'gh pr create' in tool_blob:
