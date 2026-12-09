@@ -24,7 +24,7 @@ When a printed snippet is unclear, grep that snippet in the session file and rea
 
 | Column | Meaning | Status |
 |---|---|---|
-| sessions | Top-level sessions that used the skill on a day inside the window (Claude and Codex). Uses are counted by day. Codex threads spawned by an agent are counted apart as `subagt` | measured |
+| sessions | Top-level sessions that used the skill on a day inside the window (Claude and Codex). Uses are counted by UTC day, so the window starts at the beginning of the day `--days` ago. Codex threads spawned by an agent are counted apart as `subagt` | measured |
 | calls | Skill tool calls, slash commands, and reads of `SKILL.md` | measured |
 | 2d | Top-level sessions with a use today or yesterday (UTC). A big `sessions` with a small `2d` means the use is old | measured |
 | in PR | Sessions that also ran `gh pr create` | measured |

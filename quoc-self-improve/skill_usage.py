@@ -226,6 +226,7 @@ def main():
     corr_by = collections.defaultdict(list)
     for r in results:
         used = {}
+        recent_skills = set()
         for store, only_known in ((r['used'], False), (r.get('cmds', {}), True)):
             for s, days in store.items():
                 if only_known and s not in known:  # slash commands share names with skills only when installed
@@ -234,7 +235,9 @@ def main():
                 if n_in:
                     used[s] = used.get(s, 0) + n_in
                     if r['kind'] != 'codex-sub' and any(dd >= recent_day for dd in days):
-                        last2[s] += 1
+                        recent_skills.add(s)
+        for s in recent_skills:
+            last2[s] += 1  # once per session, even when a skill appears as a call and a command
         for s, c in used.items():
             sess[r['kind']][s] += 1
             calls[s] += c
