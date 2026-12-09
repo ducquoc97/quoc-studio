@@ -1,5 +1,7 @@
 # Model modes
 
+Exception for `deep-question`: its worker and advisor use the `budget` work and review rows in `budget` and `cheap`, and the mode's own rows in `heavy` and `custom`. This is allowed above the work row in `cheap`.
+
 Exception, applied first: for a skill change, the tester and grader always use `cheap`, whatever mode is set. Its reviewer uses `cheap` over a `budget` or `heavy` mode, unless the user names a mode for that skill task; `custom` review choices still apply. Otherwise resolve mode in this order: the latest valid user selection in this conversation, the inherited mode in the kickoff, then `budget` when Quoc studio is active. Do not ask when no mode is specified. Keep inherited `custom` role choices; ask only for missing ones, never for the tester and grader of a skill change. Put the mode and the resolved model and effort for every role in each kickoff, so agents continue without history.
 
 For a skill change, outside `custom`, each role resolves as below for the chosen vendor. The mode only sets the author; the other three roles use the `cheap` rows.
