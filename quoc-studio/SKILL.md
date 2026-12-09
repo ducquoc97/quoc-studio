@@ -19,16 +19,14 @@ Starting any agent (subagent or headless) → its kickoff's first line is `Read 
 - Waiting on a long command or delegated task → **long-task**.
 - Writing or reviewing docs, readmes, RFCs, PR bodies, or commit messages → **write-for-human**.
 - A speed, latency, throughput, memory, or cost task, a claimed gain, or a hot path, build, CI, API, page, UI action, or model → **optimize-performance**.
-- Choosing a library or method, or building what others already do → **code-literature-review**.
-- Choosing a runtime, model, or design, or a platform bug with several fixes → **decision-gate**.
 - Handing work to another agent → **delegate**.
+- A question that needs judgement across trade-offs (design, why, should we, compare, review, plan, root cause) → **deep-question**.
 - A change to something that runs, before merge → **probe-issue**.
-- Code whose behavior depends on order, timing, or environment → **implicit-state**.
 - Before calling any change done, and before opening or merging a PR → **real-test**. When the user says "merge" or "open a PR", run the gate in `workflow.md` first; the words alone never waive it.
 - Before first edit, per new mechanism, before real or hand test → **fix-loop**.
 - A fix compensating for a known cause, a change to frozen behavior, a second mechanism for one item, or a second bug in your new code → **escalate**.
 - Task start, a user correction, 3 or more failed rounds, or before a real test → **session-retro**.
-- An unclear request, how or why code works, a catch-up, a recall of earlier chats, a change's blast radius, a decision log, docs-site design, or article writing → read `more-skills.md`.
+- Choosing a library, method, runtime, model, or design, order or timing bugs, flow diagrams, an unclear request, how or why code works, a catch-up, a recall, a change's blast radius, a decision log, or docs-site design → read `more-skills.md`.
 
 ## Cache
 
@@ -41,7 +39,6 @@ New agents and idle gaps start cold:
 ## Lenses
 
 - Security: auth, permissions, input, secrets, deps, CI → security-check.
-- Flow: code or architecture changes: flow-diagram.
 - Copy: UI text and reports follow `ui/copy.md` and its Check.
 - New skill: adding or changing one: quoc-skill-creator.
 
