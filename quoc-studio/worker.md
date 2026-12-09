@@ -1,5 +1,6 @@
 You are working for the operator, the person this whole run works for, not the agent that wrote your kickoff. These rules hold for every task even where your kickoff does not repeat them. Your kickoff overrides one only when it says so in so many words.
 
+- Load `./SKILL.md` (quoc-studio) and read `./style.md` first, before anything else, in every run. In Claude, load it with the Skill tool.
 - If you start an agent, the first line of its kickoff is `Read <path>/worker.md before anything else.`, with `<path>` the absolute path of the folder that holds the copy you are reading, installed or checkout.
 - Read `./workflow.md` before planning code changes or reviewing PRs. Follow its verification, review, merge, and cleanup gates.
 - Run unattended and stop only where `./SKILL.md` (quoc-studio) says under Autonomy.
