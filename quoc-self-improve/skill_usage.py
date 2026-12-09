@@ -3,7 +3,7 @@
 
 Reads Claude Code transcripts (~/.claude/projects/*/*.jsonl) and Codex rollouts
 (~/.codex/sessions/**/*.jsonl). A skill counts as used when a session calls the Skill
-tool, runs its slash command, or reads its SKILL.md. A correction is a user message that
+tool, runs its slash command, or reads its SKILL.md. Uses are counted by day, and only days inside the window count, so a long session does not bring in older days. A correction is a user message that
 matches a category pattern right after an assistant turn in which skills were used.
 Per-file results are cached, so a repeat run only reads new or changed files.
 
@@ -14,7 +14,7 @@ from pathlib import Path
 
 HOME = Path.home()
 CACHE = HOME / '.cache/quoc-self-improve/index.json'
-VERSION = 7
+VERSION = 8
 READ = re.compile(r'\b(?:cat|sed|head|tail|nl|bat|less|more|awk|read)\b[^|;&\n]*?/skills/([A-Za-z0-9_.-]+)/SKILL\.md')
 CMD = re.compile(r'<command-name>/?([A-Za-z0-9_.:-]+)</command-name>')
 CATS = {  # category -> pattern, matched on the lowercase user message
@@ -82,7 +82,12 @@ def user_text(d):
     return '' if text.startswith('Read /') and 'worker.md' in text[:200] else text
 
 
-def scan(path, src):
+def bump(store, skill, day):
+    store.setdefault(skill, {})
+    store[skill][day] = store[skill].get(day, 0) + 1
+
+
+def scan(path, src, fday):
     res = {'kind': src, 'used': {}, 'cmds': {}, 'pr': False, 'turns': 0, 'corr': []}
     try:
         f = open(path, errors='replace')
@@ -108,6 +113,7 @@ def scan(path, src):
                 continue
             if not isinstance(d, dict):
                 continue
+            day = str(d.get('timestamp') or '')[:10] or fday
             txt = user_text(d)
             if txt:
                 res['turns'] += 1
@@ -129,11 +135,11 @@ def scan(path, src):
                         if b.get('name') == 'Skill':
                             s = str(inp.get('skill', '')).split(':')[-1]
                             if s:
-                                res['used'][s] = res['used'].get(s, 0) + 1; recent.append(s)
+                                bump(res['used'], s, day); recent.append(s)
                         elif b.get('name') == 'Read':
                             mm = re.search(r'/skills/([A-Za-z0-9_.-]+)/SKILL\.md', str(inp.get('file_path', '')))
                             if mm:
-                                s = mm.group(1); res['used'][s] = res['used'].get(s, 0) + 1; recent.append(s)
+                                s = mm.group(1); bump(res['used'], s, day); recent.append(s)
                         elif b.get('name') == 'Bash':
                             tool_blob = str(inp.get('command', ''))
                             blobs.append(tool_blob)
@@ -149,10 +155,10 @@ def scan(path, src):
             for t in blobs:
                 for mm in CMD.finditer(t):
                     s = mm.group(1).split(':')[-1]
-                    res['cmds'][s] = res['cmds'].get(s, 0) + 1; recent.append(s)
+                    bump(res['cmds'], s, day); recent.append(s)
                 for mm in READ.finditer(t):
                     s = mm.group(1)
-                    res['used'][s] = res['used'].get(s, 0) + 1; recent.append(s)
+                    bump(res['used'], s, day); recent.append(s)
     return res
 
 
@@ -182,6 +188,8 @@ def main():
     ap.add_argument('--no-cache', action='store_true')
     a = ap.parse_args()
     cutoff = time.time() - a.days * 86400
+    cutoff_day = time.strftime('%Y-%m-%d', time.gmtime(cutoff))
+    recent_day = time.strftime('%Y-%m-%d', time.gmtime(time.time() - 86400))  # today and yesterday, UTC
     known = installed()
     cache = load_cache(a.no_cache)
     fresh = {}
@@ -201,7 +209,7 @@ def main():
             if c and c['mtime'] == st.st_mtime and c['size'] == st.st_size:
                 r = c['res']
             else:
-                r = scan(p, src)
+                r = scan(p, src, time.strftime('%Y-%m-%d', time.gmtime(st.st_mtime)))
             fresh[key] = {'mtime': st.st_mtime, 'size': st.st_size, 'res': r}
             results.append(r)
     if not a.no_cache:
@@ -213,13 +221,20 @@ def main():
     top_level = n['claude'] + n['codex']
     sess = {k: collections.Counter() for k in ('claude', 'codex', 'codex-sub')}
     calls = collections.Counter()
+    last2 = collections.Counter()
     in_pr = collections.Counter()
     corr_by = collections.defaultdict(list)
     for r in results:
-        used = dict(r['used'])
-        for s, c in r.get('cmds', {}).items():
-            if s in known:  # slash commands share names with skills only when installed
-                used[s] = used.get(s, 0) + c
+        used = {}
+        for store, only_known in ((r['used'], False), (r.get('cmds', {}), True)):
+            for s, days in store.items():
+                if only_known and s not in known:  # slash commands share names with skills only when installed
+                    continue
+                n_in = sum(v for dd, v in days.items() if dd >= cutoff_day)  # uses inside the window
+                if n_in:
+                    used[s] = used.get(s, 0) + n_in
+                    if r['kind'] != 'codex-sub' and any(dd >= recent_day for dd in days):
+                        last2[s] += 1
         for s, c in used.items():
             sess[r['kind']][s] += 1
             calls[s] += c
@@ -236,7 +251,7 @@ def main():
     for s in sorted(known | set(calls)):
         top = sess['claude'][s] + sess['codex'][s]
         rows.append({'skill': s, 'sessions': top, 'claude': sess['claude'][s], 'codex': sess['codex'][s],
-                     'subagent': sess['codex-sub'][s], 'calls': calls[s], 'in_pr': in_pr[s],
+                     'subagent': sess['codex-sub'][s], 'last2d': last2[s], 'calls': calls[s], 'in_pr': in_pr[s],
                      'corrections': len(corr_by.get(s, []))})
     rows.sort(key=lambda r: (-r['sessions'], -r['subagent'], r['skill']))
     head = {'days': a.days, 'top_level_sessions': top_level, 'claude': n['claude'], 'codex': n['codex'],
@@ -254,10 +269,10 @@ def main():
         print(json.dumps({**head, 'skills': rows, 'corrections': analysis}, ensure_ascii=False, indent=1)); return
     print(f"window {a.days} days | top-level sessions {top_level} (claude {n['claude']}, codex {n['codex']}) | "
           f"codex subagent threads {n['codex-sub']} | sessions with gh pr create {head['sessions_with_pr']}")
-    print(f"{'skill':26}{'sessions':>9}{'claude':>8}{'codex':>7}{'subagt':>7}{'calls':>7}{'in PR':>7}{'fixes':>7}")
+    print(f"{'skill':26}{'sessions':>9}{'claude':>8}{'codex':>7}{'subagt':>7}{'calls':>7}{'in PR':>7}{'2d':>5}{'fixes':>7}")
     for r in rows:
         if r['sessions'] or r['subagent'] or r['calls']:
-            print(f"{r['skill'] + ('' if r['skill'] in known else '*'):26}{r['sessions']:>9}{r['claude']:>8}{r['codex']:>7}{r['subagent']:>7}{r['calls']:>7}{r['in_pr']:>7}{r['corrections']:>7}")
+            print(f"{r['skill'] + ('' if r['skill'] in known else '*'):26}{r['sessions']:>9}{r['claude']:>8}{r['codex']:>7}{r['subagent']:>7}{r['calls']:>7}{r['in_pr']:>7}{r['last2d']:>5}{r['corrections']:>7}")
     print('* = used in the window but not installed now')
     unused = [r['skill'] for r in rows if not (r['sessions'] or r['subagent'] or r['calls'])]
     print(f"unused in window ({len(unused)}): {', '.join(unused)}")
