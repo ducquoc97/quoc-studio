@@ -27,7 +27,7 @@ Starting any agent (subagent or headless) → its kickoff's first line is `Read 
 - Before calling any change done, and before opening or merging a PR → **real-test**. When the user says "merge" or "open a PR", run the gate in `workflow.md` first; the words alone never waive it.
 - Before first edit, per new mechanism, before real or hand test → **fix-loop**.
 - A fix compensating for a known cause, a change to frozen behavior, a second mechanism for one item, or a second bug in your new code → **escalate**.
-- Task start (look up fixes), and before every PR's real test (it records only after 3 or more failed attempts) → **session-retro**.
+- Task start (look up fixes), and before every PR's real test → **session-retro**.
 - An unclear request, how or why code works, a catch-up, a recall of earlier chats, a change's blast radius, a decision log, docs-site design, or article writing → read `more-skills.md`.
 
 ## Cache
