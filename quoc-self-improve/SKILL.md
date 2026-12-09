@@ -7,7 +7,7 @@ description: Use when the user asks which skills get used, which ones users corr
 
 Find where skills fail from what users corrected, and fix the cause once. Output: a table of skills, corrections, themes, and proposed fixes, then the fixes the user confirms. Done when each theme has a fix or a reason to leave it.
 
-Never read transcripts into context. Reading sessions costs tens of thousands of tokens each. `skill_usage.py` reads them outside the model and prints about 1,500 tokens.
+Never read transcripts into context. Reading sessions costs tens of thousands of tokens each. `skill_usage.py` reads them outside the model and prints about 2,000 tokens.
 
 ## Steps
 
@@ -27,13 +27,14 @@ When a printed snippet is unclear, grep that snippet in the session file and rea
 | sessions | Top-level sessions that used the skill (Claude and Codex). Codex threads spawned by an agent are counted apart as `subagt` | measured |
 | calls | Skill tool calls, slash commands, and reads of `SKILL.md` | measured |
 | in PR | Sessions that also ran `gh pr create` | measured |
-| fixes | User messages that match a category right after a turn that used the skill | inferred |
+| fixes | User messages that match a category right after a turn that used the skill (installed skills only) | inferred |
+| `*` after a name | Used in the window but not installed now, so a stale reference to chase | measured |
 
 Categories: too long, wrong, redo, language, format, path, missing, stop, in Vietnamese and English. A correction in another language or wording is not counted. The skill attributed is the one used in the turn before the message, so it can be the wrong one.
 
 ## Cost
 
-Measured on 7 days: a first run reads about 1,300 files and takes 80 to 115 seconds. The cache in `~/.cache/quoc-self-improve/` makes a repeat run take under 1 second. The printed report is about 5,000 characters.
+Measured on 7 days: a first run reads about 1,300 files and takes 80 to 115 seconds. The cache in `~/.cache/quoc-self-improve/` makes a repeat run take under 1 second. The printed report is about 9,000 characters, roughly 2,200 tokens.
 
 ## Report
 

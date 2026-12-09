@@ -14,7 +14,7 @@ from pathlib import Path
 
 HOME = Path.home()
 CACHE = HOME / '.cache/quoc-self-improve/index.json'
-VERSION = 3
+VERSION = 4
 READ = re.compile(r'\b(?:cat|sed|head|tail|nl|bat|less|more|awk|read)\b[^|;&\n]*?/skills/([A-Za-z0-9_.-]+)/SKILL\.md')
 CMD = re.compile(r'<command-name>/?([A-Za-z0-9_.:-]+)</command-name>')
 CATS = {  # category -> pattern, matched on the lowercase user message
@@ -51,6 +51,8 @@ def kind_of(first_line, src):
 
 def user_text(d):
     """The human's text of a user record, or '' for tool results and injected context."""
+    if d.get('isMeta'):  # Claude Code adds the skill text as a hidden user message
+        return ''
     m = d.get('message') if isinstance(d.get('message'), dict) else {}
     pay = d.get('payload') if isinstance(d.get('payload'), dict) else {}
     if m.get('role') == 'user' and not d.get('isSidechain'):
@@ -63,7 +65,7 @@ def user_text(d):
     text = ' '.join(p for p in parts if p and not p.lstrip().startswith(NOISE)).strip()
     if text.startswith('The user sent a new message while you were working'):
         text = text.split('\n', 1)[-1].strip()
-    return '' if text.startswith('Read ') else text
+    return '' if text.startswith('Read /') and 'worker.md' in text[:200] else text
 
 
 def scan(path, src, known):
@@ -76,8 +78,11 @@ def scan(path, src, known):
         first = f.readline()
         res['kind'] = kind_of(first, src)
         recent = []  # skills used since the previous user message
-        recent_any = False  # a skill ran earlier in this session
-        for line in [first] + list(f):
+        try:
+            lines = [first] + list(f)
+        except (OSError, UnicodeError):
+            lines = [first]
+        for line in lines:
             low = line.lower()
             hit_skill = 'skill' in low or 'gh pr create' in line
             is_user = '"role":"user"' in line or '"role": "user"' in line
@@ -87,13 +92,15 @@ def scan(path, src, known):
                 d = json.loads(line)
             except ValueError:
                 continue
+            if not isinstance(d, dict):
+                continue
             txt = user_text(d)
             if txt:
                 res['turns'] += 1
                 lt = txt.lower()
                 cats = [k for k, p in CATS.items() if p.search(lt)]
-                if cats and recent_any and len(txt) < 600:
-                    res['corr'].append({'cats': cats, 'skills': sorted(set(recent)) or ['(none)'], 'text': txt[:140]})
+                if cats and recent and len(txt) < 600:
+                    res['corr'].append({'cats': cats, 'skills': sorted(set(recent)), 'text': txt[:140], 'ts': d.get('timestamp', '')})
                 recent = []
             blobs = []
             m = d.get('message') if isinstance(d.get('message'), dict) else {}
@@ -107,32 +114,42 @@ def scan(path, src, known):
                         inp = b.get('input') or {}
                         if b.get('name') == 'Skill':
                             s = str(inp.get('skill', '')).split(':')[-1]
-                            if s in known:
-                                res['used'][s] = res['used'].get(s, 0) + 1; recent.append(s); recent_any = True
+                            if s:
+                                res['used'][s] = res['used'].get(s, 0) + 1; recent.append(s)
                         elif b.get('name') == 'Read':
                             mm = re.search(r'/skills/([A-Za-z0-9_.-]+)/SKILL\.md', str(inp.get('file_path', '')))
-                            if mm and mm.group(1) in known:
-                                s = mm.group(1); res['used'][s] = res['used'].get(s, 0) + 1; recent.append(s); recent_any = True
+                            if mm:
+                                s = mm.group(1); res['used'][s] = res['used'].get(s, 0) + 1; recent.append(s)
                         else:
-                            blobs.append(json.dumps(inp))
+                            tool_blob = json.dumps(inp)
+                            blobs.append(tool_blob)
+                            if 'gh pr create' in tool_blob:
+                                res['pr'] = True
                     elif b.get('type') == 'text' and not txt:
                         blobs.append(b.get('text', ''))
             elif isinstance(content, str) and not txt:
                 blobs.append(content)
             if pay.get('type') in ('function_call', 'custom_tool_call'):
-                blobs.append(str(pay.get('arguments', '')) + str(pay.get('input', '')))
+                tool_blob = str(pay.get('arguments', '')) + str(pay.get('input', ''))
+                blobs.append(tool_blob)
+                if 'gh pr create' in tool_blob:
+                    res['pr'] = True
             for t in blobs:
                 for mm in CMD.finditer(t):
                     s = mm.group(1).split(':')[-1]
                     if s in known:
-                        res['used'][s] = res['used'].get(s, 0) + 1; recent.append(s); recent_any = True
+                        res['used'][s] = res['used'].get(s, 0) + 1; recent.append(s)
                 for mm in READ.finditer(t):
                     s = mm.group(1)
-                    if s in known:
-                        res['used'][s] = res['used'].get(s, 0) + 1; recent.append(s); recent_any = True
-                if 'gh pr create' in t:
-                    res['pr'] = True
+                    res['used'][s] = res['used'].get(s, 0) + 1; recent.append(s)
     return res
+
+
+def iso_epoch(ts):
+    try:
+        return time.mktime(time.strptime(ts[:19], '%Y-%m-%dT%H:%M:%S')) - time.timezone
+    except ValueError:
+        return 0.0
 
 
 def load_cache(no_cache):
@@ -178,7 +195,8 @@ def main():
             results.append(r)
     if not a.no_cache:
         CACHE.parent.mkdir(parents=True, exist_ok=True)
-        old = {k: v for k, v in cache.items() if k not in fresh}
+        keep = time.time() - 60 * 86400
+        old = {k: v for k, v in cache.items() if k not in fresh and v['mtime'] >= keep and os.path.exists(k)}
         CACHE.write_text(json.dumps({'version': VERSION, 'files': {**old, **fresh}}))
     n = collections.Counter(r['kind'] for r in results)
     top_level = n['claude'] + n['codex']
@@ -194,8 +212,11 @@ def main():
                 in_pr[s] += 1
         if r['kind'] != 'codex-sub':
             for c in r['corr']:
+                if c.get('ts') and iso_epoch(c['ts']) < cutoff:
+                    continue
                 for s in c['skills']:
-                    corr_by[s].append(c)
+                    if s in known:
+                        corr_by[s].append(c)
     rows = []
     for s in sorted(known | set(calls)):
         top = sess['claude'][s] + sess['codex'][s]
@@ -221,7 +242,8 @@ def main():
     print(f"{'skill':26}{'sessions':>9}{'claude':>8}{'codex':>7}{'subagt':>7}{'calls':>7}{'in PR':>7}{'fixes':>7}")
     for r in rows:
         if r['sessions'] or r['subagent'] or r['calls']:
-            print(f"{r['skill']:26}{r['sessions']:>9}{r['claude']:>8}{r['codex']:>7}{r['subagent']:>7}{r['calls']:>7}{r['in_pr']:>7}{r['corrections']:>7}")
+            print(f"{r['skill'] + ('' if r['skill'] in known else '*'):26}{r['sessions']:>9}{r['claude']:>8}{r['codex']:>7}{r['subagent']:>7}{r['calls']:>7}{r['in_pr']:>7}{r['corrections']:>7}")
+    print('* = used in the window but not installed now')
     unused = [r['skill'] for r in rows if not (r['sessions'] or r['subagent'] or r['calls'])]
     print(f"unused in window ({len(unused)}): {', '.join(unused)}")
     if a.corrections:
