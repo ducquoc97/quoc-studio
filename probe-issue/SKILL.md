@@ -38,6 +38,8 @@ Passing tests do not rule out slow starts, leaks, broken old inputs, or a wrong 
 | UI | Every changed screen and state | Any visible regression | `ui` if installed |
 | Compatibility | Other OS, version, or configuration that is supported | Any new failure | `diagnosing-bugs` if installed, then **real-test** on the other target |
 
+To add an area, add a row.
+
 ## Required probes
 
-Each change type has required probes, and a slow or odd result met while working is an anomaly: read [required.md](required.md). To add an area, add a row.
+Each change type has required probes, and a slow or odd result met while working is an anomaly: read [required.md](required.md).

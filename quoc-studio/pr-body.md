@@ -93,9 +93,7 @@ src/
 
 ## Verification
 
-Required for a change to code that runs, an app, or a model: use the probes `probe-issue` requires for the change type, including a basic load test for a new API. Show the baseline (base branch) and the changed value side by side. A new feature has no baseline: show the changed value against the spec or limit, or `n/a: no baseline`. After each table, one sentence says what it means. Say which numbers were not measured. If a probe found an anomaly, show the value before and after the `optimize-performance` or review fix. A change to docs or wording only needs the other lines below.
-
-Show before and after. When a number exists, put it in the table, one row per measure, and write `n/a: no baseline` when there is none. For a visual change, screenshots linked from `pr-assets` come first. Otherwise show execution: the exact test that failed and now passes, or command output. For a skill change, add the description and body word counts. Keep the Rounds table current as `workflow.md` defines it.
+Show before and after, in the table when a number exists, one row per measure. For a change to code that runs, an app, or a model, use the probes `probe-issue` requires for the change type, including a basic load test for a new API. Show the baseline (base branch) and the changed value side by side. A new feature has no baseline: show the changed value against the spec or limit, or `n/a: no baseline`. After each table, one sentence says what it means. Say which numbers were not measured. If a probe found an anomaly, show the value before and after the `optimize-performance` or review fix. For a visual change, screenshots linked from `pr-assets` come first. Otherwise show execution: the exact test that failed and now passes, or command output. For a skill change, add the description and body word counts. A change to docs or wording only needs the counts and the execution. Keep the Rounds table current as `workflow.md` defines it.
 
 ## Caveats
 
