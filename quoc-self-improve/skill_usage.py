@@ -9,12 +9,12 @@ Per-file results are cached, so a repeat run only reads new or changed files.
 
 Usage: skill_usage.py [--days 7] [--corrections] [--top 8] [--json] [--no-cache]
 """
-import argparse, collections, json, os, re, sys, time
+import argparse, calendar, collections, json, os, re, sys, time
 from pathlib import Path
 
 HOME = Path.home()
 CACHE = HOME / '.cache/quoc-self-improve/index.json'
-VERSION = 4
+VERSION = 5
 READ = re.compile(r'\b(?:cat|sed|head|tail|nl|bat|less|more|awk|read)\b[^|;&\n]*?/skills/([A-Za-z0-9_.-]+)/SKILL\.md')
 CMD = re.compile(r'<command-name>/?([A-Za-z0-9_.:-]+)</command-name>')
 CATS = {  # category -> pattern, matched on the lowercase user message
@@ -33,7 +33,7 @@ NOISE = ('<', '[Request interrupted', 'Caveat:', 'This session is being continue
 
 def installed():
     names = set()
-    for root in (HOME / '.agents/skills', HOME / '.claude/skills'):
+    for root in (HOME / '.agents/skills', HOME / '.claude/skills', HOME / '.codex/skills'):
         if root.is_dir():
             names |= {p.name for p in root.iterdir() if (p / 'SKILL.md').exists()}
     return {n for n in names if not n.endswith(('.hm-backup', '.before-recovery'))}
@@ -69,7 +69,7 @@ def user_text(d):
 
 
 def scan(path, src, known):
-    res = {'kind': src, 'used': {}, 'pr': False, 'turns': 0, 'corr': []}
+    res = {'kind': src, 'used': {}, 'cmds': {}, 'pr': False, 'turns': 0, 'corr': []}
     try:
         f = open(path, errors='replace')
     except OSError:
@@ -125,10 +125,8 @@ def scan(path, src, known):
                             blobs.append(tool_blob)
                             if 'gh pr create' in tool_blob:
                                 res['pr'] = True
-                    elif b.get('type') == 'text' and not txt:
-                        blobs.append(b.get('text', ''))
-            elif isinstance(content, str) and not txt:
-                blobs.append(content)
+            elif isinstance(content, str) and '<command-name>' in content:
+                blobs.append(content)  # a slash command typed by the user
             if pay.get('type') in ('function_call', 'custom_tool_call'):
                 tool_blob = str(pay.get('arguments', '')) + str(pay.get('input', ''))
                 blobs.append(tool_blob)
@@ -137,8 +135,7 @@ def scan(path, src, known):
             for t in blobs:
                 for mm in CMD.finditer(t):
                     s = mm.group(1).split(':')[-1]
-                    if s in known:
-                        res['used'][s] = res['used'].get(s, 0) + 1; recent.append(s)
+                    res['cmds'][s] = res['cmds'].get(s, 0) + 1; recent.append(s)
                 for mm in READ.finditer(t):
                     s = mm.group(1)
                     res['used'][s] = res['used'].get(s, 0) + 1; recent.append(s)
@@ -147,7 +144,7 @@ def scan(path, src, known):
 
 def iso_epoch(ts):
     try:
-        return time.mktime(time.strptime(ts[:19], '%Y-%m-%dT%H:%M:%S')) - time.timezone
+        return calendar.timegm(time.strptime(ts[:19], '%Y-%m-%dT%H:%M:%S'))
     except ValueError:
         return 0.0
 
@@ -205,7 +202,11 @@ def main():
     in_pr = collections.Counter()
     corr_by = collections.defaultdict(list)
     for r in results:
-        for s, c in r['used'].items():
+        used = dict(r['used'])
+        for s, c in r.get('cmds', {}).items():
+            if s in known:  # slash commands share names with skills only when installed
+                used[s] = used.get(s, 0) + c
+        for s, c in used.items():
             sess[r['kind']][s] += 1
             calls[s] += c
             if r['pr'] and r['kind'] != 'codex-sub':
