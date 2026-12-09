@@ -45,7 +45,7 @@ Retro: <the line `session-retro` gives>
 
 ## Approach
 
-Default to the `flow-diagram` mermaid block. The other visuals below are fallbacks for a change with no flow, such as a file move or a wording change. List every workable option the author weighed, at most 4 rows, so the reader sees how many ways there were. Mark one chosen. Each reason is one line with a number or a fact where one exists. Skip an option nobody would try. Pick one visual, rarely two, and place it beside the sentence it supports. Keep only the calls, files, states, and boundaries the reader needs.
+Default to the `flow-diagram` mermaid block. The other visuals below are fallbacks for a change with no flow, such as a file move or a wording change. List every workable option the author weighed, at most 4 rows, so the reader sees how many ways there were. Mark one chosen. Each reason is one line with a number or a fact where one exists. Mark a reason you did not measure or read in the code as inferred. Skip an option nobody would try. Use the flowchart alone, or a fallback instead of it, and place it beside the sentence it supports. Keep only the calls, files, states, and boundaries the reader needs.
 
 - Logic as pseudocode:
 
@@ -83,7 +83,6 @@ src/
      launchAgent
 ```
 
-- A flow change (actors, states, failure paths): the `flow-diagram` mermaid block and its legend.
 - Mostly new code, or a copyable target shape: the whole block.
 
 ## Blast Radius
