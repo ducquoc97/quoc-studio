@@ -20,10 +20,12 @@ Send these six lines and wait for the user to confirm or edit them. Done when th
 A short paper. Each section leads to the next.
 
 1. **Question and answer.** Two sentences.
-2. **Scope.** One table: the unit measured (for example "episode"), dates, time zone, source system (not a path).
-3. **Evidence.** One section per table. The heading is the finding, not the topic. After the table, one or two sentences say what it shows and what it does not.
+2. **Scope.** One table: the unit measured (for example "episode"), dates, time zone, source system (not a path), and any term the reader needs defined.
+3. **Evidence.** One section per table. The heading is the finding, not the topic. After the table, at most two sentences say what it shows and what it does not. Put measured, inferred, and guess labels in Limits only.
 4. **Limits.** Label each claim measured, inferred, or guess.
 5. **Recommendation.** One action per line, each with an owner.
+
+Add no other section. Define a needed term in one row of the Scope table.
 
 ## 3. Rigor
 

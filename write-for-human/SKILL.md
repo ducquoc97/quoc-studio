@@ -48,4 +48,4 @@ That is a failed step 3. Cut a third, keep the point, add no summary.
 
 ## Report
 
-Return the text, plus the absolute path of any file you wrote. 
+Return the text, plus the absolute path of any file you wrote.
