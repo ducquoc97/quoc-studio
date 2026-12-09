@@ -31,6 +31,7 @@ Add no other section. Define a needed term in one row of the Scope table.
 
 - Give every number its unit, scope, and date.
 - Do not subtract medians taken over different groups.
-- A label that appeared later in the history is not evidence about the first request.
+- A label that appeared later in the history is not evidence about the first request. A claim that rests only on such a label is a guess.
+- Write nothing after Recommendation, including notes about unclear steps.
 - Define a term once, at first use.
 - Cut a section that does not support the answer.
