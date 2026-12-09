@@ -21,13 +21,13 @@ Other skills own these parts.
 1. **Fix the reader.** Make a private note, never part of the reply: who reads it, what they do next (decide, act, forward, copy into a tool), where it lands, and the language. Chat replies use the user's language. Reports, markdown files, and other documents default to English unless the user asks for another language. For Vietnamese, follow `../ui/copy.md`. Done when it names an action.
 2. **Lead with the point.** State what changed for the reader, or the answer, in the first one or two sentences. Done when someone who stops after those sentences knows the result and the next action.
 3. **Cut to the size.** Pick the row below. Keep only what the reader needs to act. Leave out method and history until asked. Done when the text fits its row and every sentence changes a decision or an action.
-4. **Make it concrete.** Done when none of these remain:
+4. **Make it concrete.** Report paths and commands follow the report rule. Done when none of these remain:
    - a placeholder such as `XX%`, `TBD`, or `<value>` where a real value is known
    - a relative path or a bare filename for a file the reader must open (write the absolute path in one piece)
    - a command described in words instead of shown ready to paste
    - a term the reader never saw defined (one name per thing: unslop rule 11)
    - a number with no unit, scope, or date
-5. **Cold read.** Start a fresh agent in `cheap` mode (`../quoc-studio/models.md`) with only the reader line and the text. It answers in at most 60 words: the point, the next action, and each line it reread or could not follow. Fix those lines and run again, at most twice. Start it as `../delegate/SKILL.md` says. Skip it for a chat answer or a message under 120 words, and reread against steps 2 to 4 yourself. Done when the restated point and action match yours.
+5. **Cold read.** Start a fresh agent in `cheap` mode (`../quoc-studio/models.md`) with only the reader line and the text. It answers in at most 60 words: the point, the next action, and each line it reread or could not follow. Fix those lines, then rerun once. Start it as `../delegate/SKILL.md` says. Skip it for a chat answer or a message under 120 words, and reread against steps 2 to 4 yourself. Done when the restated point and action match yours.
 
 ## Size and format by kind
 
@@ -42,9 +42,9 @@ Each kind is one row. A new kind is a new row.
 | Handoff | Goal, state, next step, what is blocked | Absolute paths and exact commands |
 | File the user will open (PDF, doc) | As the report | Give the absolute path in the reply |
 
-## When the user says it is too long or confusing
+## When the user says it is too long
 
-That is a failed step 3. Cut at least a third, keep the point, and drop sentences that explain how you got there. Add no summary on top.
+That is a failed step 3. Cut a third, keep the point, add no summary.
 
 ## Report
 
