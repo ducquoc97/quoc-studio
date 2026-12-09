@@ -14,7 +14,7 @@ from pathlib import Path
 
 HOME = Path.home()
 CACHE = HOME / '.cache/quoc-self-improve/index.json'
-VERSION = 5
+VERSION = 6
 READ = re.compile(r'\b(?:cat|sed|head|tail|nl|bat|less|more|awk|read)\b[^|;&\n]*?/skills/([A-Za-z0-9_.-]+)/SKILL\.md')
 CMD = re.compile(r'<command-name>/?([A-Za-z0-9_.:-]+)</command-name>')
 CATS = {  # category -> pattern, matched on the lowercase user message
@@ -49,6 +49,19 @@ def kind_of(first_line, src):
     return 'codex-sub' if isinstance(origin, dict) and 'subagent' in origin else 'codex'
 
 
+def shell_text(pay):
+    """The shell command of a Codex tool call, as plain text with real newlines."""
+    raw = pay.get('arguments') or pay.get('input') or ''
+    try:
+        args = json.loads(raw) if isinstance(raw, str) else raw
+    except ValueError:
+        return str(raw)
+    if isinstance(args, dict):
+        cmd = args.get('cmd') or args.get('command') or ''
+        return ' '.join(cmd) if isinstance(cmd, list) else str(cmd)
+    return str(raw)
+
+
 def user_text(d):
     """The human's text of a user record, or '' for tool results and injected context."""
     if d.get('isMeta'):  # Claude Code adds the skill text as a hidden user message
@@ -68,7 +81,7 @@ def user_text(d):
     return '' if text.startswith('Read /') and 'worker.md' in text[:200] else text
 
 
-def scan(path, src, known):
+def scan(path, src):
     res = {'kind': src, 'used': {}, 'cmds': {}, 'pr': False, 'turns': 0, 'corr': []}
     try:
         f = open(path, errors='replace')
@@ -120,15 +133,15 @@ def scan(path, src, known):
                             mm = re.search(r'/skills/([A-Za-z0-9_.-]+)/SKILL\.md', str(inp.get('file_path', '')))
                             if mm:
                                 s = mm.group(1); res['used'][s] = res['used'].get(s, 0) + 1; recent.append(s)
-                        else:
-                            tool_blob = json.dumps(inp)
+                        elif b.get('name') == 'Bash':
+                            tool_blob = str(inp.get('command', ''))
                             blobs.append(tool_blob)
                             if 'gh pr create' in tool_blob:
                                 res['pr'] = True
             elif isinstance(content, str) and '<command-name>' in content:
                 blobs.append(content)  # a slash command typed by the user
             if pay.get('type') in ('function_call', 'custom_tool_call'):
-                tool_blob = str(pay.get('arguments', '')) + str(pay.get('input', ''))
+                tool_blob = shell_text(pay)
                 blobs.append(tool_blob)
                 if 'gh pr create' in tool_blob:
                     res['pr'] = True
@@ -146,7 +159,7 @@ def iso_epoch(ts):
     try:
         return calendar.timegm(time.strptime(ts[:19], '%Y-%m-%dT%H:%M:%S'))
     except ValueError:
-        return 0.0
+        return time.time()  # keep a correction whose timestamp cannot be read
 
 
 def load_cache(no_cache):
@@ -187,7 +200,7 @@ def main():
             if c and c['mtime'] == st.st_mtime and c['size'] == st.st_size:
                 r = c['res']
             else:
-                r = scan(p, src, known)
+                r = scan(p, src)
             fresh[key] = {'mtime': st.st_mtime, 'size': st.st_size, 'res': r}
             results.append(r)
     if not a.no_cache:
