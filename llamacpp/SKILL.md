@@ -20,19 +20,21 @@ Entry point for llama.cpp and GGML work. Pick the row, follow that skill or file
 
 ## Facts to keep in mind
 
-Labels: measured (a run produced the number), read-in-code (source or doc says so), inferred (reasoned, not run), user-stated. Evidence pointers are in the reference files.
+Labels: measured (a run produced the number), read-in-code (source or doc says so), inferred (reasoned, not run), user-stated. Evidence pointers are in the reference files. The tag `envi` marks a fact that holds only for the envi and envi-models repos. Other llama.cpp work should treat it as an example.
 
-- A prebuilt archive only saves build time. A miss falls back to a source build. (read-in-code)
-- Any change under `llama.cpp/` or `build/` makes a pinned archive stale. Model files never do. (read-in-code)
-- cpu-dispatch is an explicit build choice, not a default. It needs a shared MSVC runtime on Windows. (measured, read-in-code)
+- A prebuilt archive only saves build time. A miss falls back to a source build. (read-in-code, envi)
+- Any change under `llama.cpp/` or `build/` makes a pinned archive stale. Model files never do. (read-in-code, envi)
+- cpu-dispatch is the default build in envi-models (ADR 0014, PR 180, merged). Opt out with `--no-default-features`. Metal with dispatch is refused at compile time. It needs a shared MSVC runtime on Windows. (read-in-code, measured, envi)
+- The envi app side of that default (envi PR 669) is a draft, pending a real deploy retest. The Linux app deploy stays static. (read-in-code, envi)
 - `target-cpu=native` cannot be combined with cpu-dispatch or dynamic backends. (read-in-code)
 - OpenMP is off by default and was never measured here. Measure first. (read-in-code, not measured)
 - Cross builds with clang-cl and xwin prove the build, not native speed. See `../llamacpp-speed/SKILL.md`. (read-in-code)
-- Vulkan on Iris Xe was faster for Q3, ASR and MiLMMT and not for quickmt. RAM was 2 to 3 times higher. (measured, one host)
+- Vulkan on Iris Xe was faster for Q3, ASR and MiLMMT and not for quickmt. RAM was 2 to 3 times higher. (measured, one host, envi)
 - Vulkan cold versus warm cache load time is not isolated. Do not claim a cache effect without a run. (not measured)
-- Discrete NVIDIA and AMD GPUs, CUDA and ROCm are not measured. (not measured)
-- A performance verdict is never retried. Any retryable failure keeps the scan retryable. (read-in-code, measured at unit level)
+- CUDA, ROCm (envi PRs 657 to 659) and Metal (envi-models 173, envi 660) are merged but closed by switches. Discrete GPUs and Macs are not measured. (read-in-code, not measured, envi)
+- A performance verdict is never retried. Any retryable failure keeps the scan retryable. (read-in-code, measured at unit level, envi)
 - Host load changes CPU speed by 2 to 3 times. Compare CPU and GPU only in interleaved runs. (measured)
+- A full D: drive shuts WSL down, and deleting files inside WSL does not free D:. See pitfall 15. (measured, user-stated)
 - Run GitHub Actions only for a release or after the user approves. Test locally. (user-stated)
 
 ## Output

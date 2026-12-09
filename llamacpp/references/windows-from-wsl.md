@@ -18,7 +18,7 @@ Read when a real test needs a native Windows run. `../../real-test/cross-os.md` 
 | Fact | Label | Evidence |
 |---|---|---|
 | A full D: drive shuts WSL down. Clean build targets as you go. Delete only what you created. | user-stated | H `overnight-plan-2026-12-07.md` |
-| The WSL disk file does not shrink after deletes. D: showed 16 GB free after a cleanup, C: 17 GB. | measured | V8 final note |
+| The WSL disk file on D: only grows. Deleting files inside WSL does not free D:. D: showed 16 GB free after a cleanup, C: 17 GB. Compaction needs `wsl --shutdown`. See pitfall 15 in `test-and-pitfalls.md`. | measured | V8 final note |
 | The shared cargo target cache is about 30 GB. Do not delete it unless D: is under 15 GB free. | user-stated | H `overnight-plan-2026-12-07.md` |
 | Free space seen across runs | measured | D: 31 GB, 27 GB, 26 GB, 19 GB, 16 GB in the reports |
 
@@ -26,7 +26,7 @@ Read when a real test needs a native Windows run. `../../real-test/cross-os.md` 
 
 | Fact | Label | Evidence |
 |---|---|---|
-| Other sessions kept the host CPU at 60 to 100 percent during every v8 timing run. Host load was logged before each run. | measured | V8 intro and `real-test-logs-envi/v8-656/q3.log` |
+| Host load was logged once before each v8 run. It ranged from 0 to 100 percent over 74 runs, and 62 of them started at 60 or above. The V8 intro says 60 to 100 percent in every run. The logs show a wider range, so cite the range per run. | measured | `real-test-logs-envi/v8-656/*.log`, `host_cpu_load_pct_before`; V8 intro |
 | CPU Q3 was 11.8 tok/s in v6 and about 4.4 tok/s in v8 on the same machine. | measured | W "Metrics", V8 section 2 |
 | Same model, same samples, 4 interleaved CPU and Vulkan pairs, Vulkan faster in each. | measured | V8 section 2 |
 

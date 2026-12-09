@@ -5,12 +5,15 @@ Read when you build llama.cpp natively, pin a prebuilt archive, or change CPU fl
 Labels: measured, read-in-code, inferred, user-stated. Evidence ids:
 
 - `EM` is the envi-models repo, vendored crate `vendor/llama-cpp-sys-2`.
-- `H` is `~/.claude/handoffs` and `M` is `~/.claude/projects/-home-willnguyen-Developer/memory`. Both exist on the user's machine only.
+- `H` is the folder `~/.claude/handoffs` and `M` is the auto-memory folder of the Claude Code project, under `~/.claude/projects/`. Both exist on the user's machine only.
 - `E` is the envi repo.
+- ADR 0014 is `docs/adr/0014-build-with-cpu-dispatch-by-default.md` in envi-models.
 
-EM paths were read at envi-models main `5052d4d1`. Line numbers move between branches, so pointers name files and functions.
+Facts tagged `envi` hold only for the envi and envi-models repos. For other llama.cpp work they are examples.
 
-## Prebuilt archives
+EM paths were read at envi-models main `5052d4d1`. On 2026-12-09 main was `b2db5ef9`. The vendored `build/` tree is identical in both, and ADR 0014 was read at the newer one. Line numbers move between branches, so pointers name files and functions.
+
+## Prebuilt archives (envi)
 
 | Fact | Label | Evidence |
 |---|---|---|
@@ -48,33 +51,40 @@ Load average was 10 to 20 on 12 cores, so read these as orders of magnitude. Sou
 
 An archive turns a 5 to 8 minute build into 1 to 2 minutes. An earlier session noted "cold CMake about 8 minutes, archive about 1 minute" (M, not re-measured).
 
-## cpu-dispatch
+## cpu-dispatch (envi)
 
 | Item | Fact | Label |
 |---|---|---|
 | What | `GGML_BACKEND_DL` plus `GGML_CPU_ALL_VARIANTS` build several CPU modules. The app admits one at run time. Variants come from `release/targets.toml`. | read-in-code (EM `build/dispatch/CMakeLists.txt`, `build/dispatch.rs`) |
 | Windows size | 3 CPU DLLs (x64, haswell, alderlake). 14,757,184 bytes against 13,744,938 for the default pack. | measured |
 | Why | Q3 Lookup kernels need an AVX2, F16C and FMA module. A module without them keeps the dense graph. | read-in-code (EM `ENVI_PATCHES.md`) |
-| Default | No. The runtime crate depends on sys with `default-features = false`. Dispatch refuses every native call until an app-admitted CPU package is initialized. | read-in-code (H `cpu-dispatch-default-report.md`) |
-| Opt in | `npm run pack:llama:windows -- --features cpu-dispatch` in the app repo, or `--features cpu-dispatch` in envi-models. | read-in-code |
-| Linux probe | Haswell module selected, replay deterministic, same output with `ENVI_Q3_LOOKUP=off`, an unadmitted process got a typed error. | measured (13.4 s lookup, 11.1 s off under heavy load, not a benchmark) |
+| Default | Yes in envi-models since PR 180 (merged `68a1d63c`, ADR 0014). It is a default Cargo feature of `envi-llamacpp-runtime`, of every crate that forwards it, and of `envi-sdk`. Each edge sets `default-features = false`, so the crate you build decides. | read-in-code (ADR 0014; the older opt-in rule in H `cpu-dispatch-default-report.md` is superseded) |
+| Opt out | `--no-default-features` on the crate you build removes dispatch from the whole graph. `tools/cpu/test_dispatch_default.py` fails if a crate defines the feature without enabling it. | read-in-code (ADR 0014) |
+| Refusal at run time | A dispatch process refuses every native call until a CPU package is admitted. An unadmitted process is still refused. | read-in-code (ADR 0014) |
+| Dev and test runs | A Cargo target runner (`.cargo/config.toml`, `tools/cpu/dev_runner.py`) stages the build's own package with `stage_dispatch.py --engineering` and admits it. `ENVI_TEST_CPU_PACKAGE` wins. `ENVI_DEV_CPU_PACKAGE=off` admits nothing. The package says `engineering-only`, and a public build refuses it. | read-in-code (ADR 0014) |
+| Stale package | The package cache key is the llama.cpp source identity plus library content. A cached package with another source hash is staged again. If it still differs, run `cargo clean -p llama-cpp-sys-2`. | read-in-code (ADR 0014) |
+| System libraries | `crypt32.dll` counts as a Windows system library, and app-local files named like system libraries are refused (envi-models PR 188, merged `687e4a0a`). | read-in-code (envi PR 669 body) |
+| Not covered by the runner | Windows tests cross-built from WSL, and a native Windows `cargo test`, need `ENVI_TEST_CPU_PACKAGE` set by hand. Three test groups assert one fixed digest and fail under the runner. macOS was not run. | read-in-code (ADR 0014) |
+| Metal | `metal` with `cpu-dispatch` is refused at compile time (`src/feature_guard.rs`). On Apple silicon use `--no-default-features --features metal`, or `metal-module` (PR 173). | read-in-code (ADR 0014) |
+| App side (envi) | The envi app opt-out is `ENVI_CPU_DISPATCH=0`. The app binary stays a static CPU build. The dispatch Worker lane builds by default on the Windows deploy. A Linux local deploy stays static. This is envi PR 669, still a draft, pending a real deploy retest. | read-in-code (E PR 669 body, not merged) |
+| Linux probe | Haswell module selected, replay deterministic, same output with `ENVI_Q3_LOOKUP=off`, an unadmitted process got a typed error. | measured (13.4 s lookup, 11.1 s off under heavy load, not a benchmark; H `cpu-dispatch-default-report.md`) |
 
-## Cross build with clang-cl and xwin, or native MSVC
+## Cross build with clang-cl and xwin, or native MSVC (envi)
 
 | Fact | Label | Evidence |
 |---|---|---|
 | WSL builds Windows targets with clang-cl, lld-link and the xwin SDK. CI uses MSVC. Their archive keys differ, so the archives are not interchangeable. | read-in-code | EM `ENVI_PATCHES.md` |
 | A cross build proves the build and the compile. It does not prove native speed. Run on Windows. | read-in-code | `../../llamacpp-speed/SKILL.md` "Deliver and verify" |
-| An old note said cpu-dispatch does not build under clang-cl because of an AVX-VNNI flag. The real first failure was the static runtime check. After the fix it built. Trust the measured run. | measured | H `cpu-dispatch-default-report.md`; M note is stale |
+| An old memory note said cpu-dispatch does not build under clang-cl because of an AVX-VNNI flag. The real first failure was the static runtime check. After the shared-runtime fix (envi PR 655) it built, in 8 min 12 s. The memory note was corrected. | measured | H `cpu-dispatch-default-report.md` |
 
-## Shared MSVC runtime
+## Shared MSVC runtime (envi)
 
 - With `cpu-dispatch` on MSVC, `build.rs` panics when `LLAMA_STATIC_CRT=1` or the Rust `crt-static` feature is on. (read-in-code, EM `build/mod.rs`, message "Windows CPU dispatch requires a shared MSVC runtime")
 - The dispatch CMake sets `MultiThreadedDLL` so llama and ggml share one runtime. (read-in-code, EM `build/dispatch/CMakeLists.txt`)
-- The Windows deploy uses a static runtime, so it cannot take cpu-dispatch today. (read-in-code, per H `cpu-dispatch-default-report.md`)
+- The envi app binary stays a static CPU build, so startup never depends on `ggml.dll`. Dispatch lives in the Worker lane and in dev and test builds. (read-in-code, ADR 0014)
 - Another machine must match: same Rust target, features `mtmd` and `cpu-dispatch`, `LLAMA_STATIC_CRT` unset, same toolchain file and CMake and compiler variables, or the key differs and the archive is skipped. (read-in-code)
 
-## OpenMP
+## OpenMP (envi)
 
 | Fact | Label | Evidence |
 |---|---|---|
@@ -86,7 +96,7 @@ An archive turns a 5 to 8 minute build into 1 to 2 minutes. An earlier session n
 
 Rule. Measure OpenMP with `../../llamacpp-speed/SKILL.md` on the same model and threads, and run the worker exit path before you ship it.
 
-## CPU flags
+## CPU flags (envi)
 
 | Hazard | Fact | Label |
 |---|---|---|
@@ -95,14 +105,15 @@ Rule. Measure OpenMP with `../../llamacpp-speed/SKILL.md` on the same model and 
 | A native binary on another CPU | It can fault on missing instructions. | inferred |
 | MinGW (windows-gnu) with AVX | The crate adds `-mprefer-vector-width=128` for 16-byte stack alignment. | read-in-code (EM `build/cpu.rs`) |
 
-## Refusals
+## Refusals (envi)
 
 - `cpu-dispatch` with `dynamic-link` or `system-ggml` panics: "cpu-dispatch owns mixed native linkage". (read-in-code, EM `build/dispatch.rs`)
 - `cpu-dispatch` on a target missing from `release/targets.toml` panics. (read-in-code, same file)
 - `dynamic-backends` is `dynamic-link` plus `GGML_BACKEND_DL` and `GGML_CPU_ALL_VARIANTS`. (read-in-code, EM `Cargo.toml`, `build/mod.rs` (the `dynamic-backends` block))
 
-## Pins go stale
+## Pins go stale (envi)
 
 - A pin changes with any edit under `llama.cpp/` or `build/`. Docs-only files can change the tree hash too. Follow-up noted, not done. (read-in-code, H `cpu-dispatch-default-report.md`)
+- A debug Cargo profile builds `RelWithDebInfo`, so `Release` pins never match a plain dev build. A dev key exists only after someone packs and pins it. No archive was uploaded for PR 180. (read-in-code, ADR 0014)
 - Linux pins on main were probably stale at that time. Not repacked. (inferred)
 - llama.cpp in envi-models was ggml 0.24.0, about 6 weeks behind upstream b13026 on 2026-12-06. (earlier session note, M, not re-checked)
