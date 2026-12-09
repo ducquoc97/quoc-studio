@@ -11,6 +11,7 @@ Skills: `../<name>/SKILL.md`, if installed. A new skill is a new row.
 | The user wants earlier chats, issues and PRs recalled, or asks where they left off | **recall** |
 | A small or risky diff needs checking for what it could break elsewhere | **blast-radius** |
 | A long, unattended or multi-phase run needs a reviewable decision log | **show-me-your-work** |
+| Writing a report, message, summary, explanation, or handoff that a person will read or copy | **write-for-human** |
 | Designing, restructuring or auditing a library docs site | **perfect-docs** |
 | Collecting raw fragments for an article, before any structure | **writing-fragments** |
 | Shaping raw material into an article block by block | **writing-shape** |
