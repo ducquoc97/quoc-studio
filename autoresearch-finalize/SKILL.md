@@ -56,7 +56,8 @@ bash <SKILL_DIR>/finalize.sh /tmp/groups.json
 
 The script creates one branch per group from the merge-base, verifies the union matches the original branch, and prints a summary with all branches, cleanup commands, and any ideas from `.auto/ideas.md` (legacy: `autoresearch.ideas.md`).
 
-On creation failure: rolls back (deletes branches, restores original branch, pops stash).
+A dirty tree is saved in a temporary WIP commit and restored afterwards (never the shared stash). Unresolved merge conflicts are refused.
+On creation failure: rolls back (deletes branches, restores original branch and working changes).
 On verification failure: exits non-zero but leaves branches intact for inspection.
 
 ## Step 3 — Report
