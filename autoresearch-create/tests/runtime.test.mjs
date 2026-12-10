@@ -206,7 +206,26 @@ test("pareto: ties, noise margin, keep_on_tie, missing objective, crash", () => 
   assert.match(r.out, /noise margin/);
   assert.equal(ar(d, "log", "--status", "keep", "--metric", "90", "--commit", "x", "--description", "m").code, 1);
   r = ar(d, "log", "--status", "crash", "--metric", "0", "--commit", "x", "--description", "boom");
-  assert.match(r.out, /Logged #\d+: crash/);
+  assert.match(r.out, /Logged #5: crash/);
+  // a tie-kept run stays on the frontier (status lists it) and its branch goes when a later run dominates it
+  assert.deepEqual(branches(d).sort(), ["autoresearch/frontier/run-1", "autoresearch/frontier/run-3"]);
+  assert.match(ar(d, "status").out, /Frontier \(2\):/);
+  r = logP(d, "keep", 90, 60, "dominates both");
+  assert.match(r.out, /pruned dominated: #1, #3/);
+  assert.deepEqual(branches(d), ["autoresearch/frontier/run-6"]);
+});
+
+test("log.jsonl: prev_learning rewrite is atomic and keeps every other line", () => {
+  const d = repo();
+  ar(d, "init", "--name", "t", "--metric", "lat");
+  ar(d, "log", "--status", "keep", "--metric", "100", "--commit", "x", "--description", "a");
+  const before = fs.readFileSync(path.join(d, ".auto", "log.jsonl"), "utf8").split("\n");
+  ar(d, "run", "--prev-learning", "L");
+  const after = fs.readFileSync(path.join(d, ".auto", "log.jsonl"), "utf8").split("\n");
+  assert.equal(after.length, before.length);
+  assert.equal(after[0], before[0]);
+  assert.equal(JSON.parse(after[1]).asi.learning, "L");
+  assert.deepEqual(fs.readdirSync(path.join(d, ".auto")).filter((f) => f.endsWith(".tmp")), []);
 });
 
 test("pareto: status and dashboard show every objective and the frontier", () => {

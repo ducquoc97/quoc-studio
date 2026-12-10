@@ -7,7 +7,7 @@ import {
 import { git, revertChanges, updateFrontierBranches, frontierBranchName } from "../git.mjs";
 import { fireHook } from "../hooks.mjs";
 import {
-  paretoObjectives, buildCandidates, computeFrontier, classifyCandidate, hasValidObjectives, objectiveNames,
+  paretoObjectives, buildCandidates, computeFrontier, classifyCandidate, dominates, objectiveNames,
 } from "../pareto.mjs";
 
 export const LOG_USAGE = "Usage: autoresearch.mjs log --status keep|discard|crash|checks_failed --metric <n> --commit <sha> --description \"<text>\" [--metrics '<json>'] [--asi '<json>'] [--hypothesis \"<why>\"] [--prev-learning \"<takeaway>\"] [--keep-on-tie] [--revisits-run <n>] [--force]";
@@ -82,7 +82,11 @@ export function cmdLog(args) {
     const absent = objectiveNames(objs).filter((n) => values[n] === undefined);
     if (absent.length)
       die(`❌ Pareto session: missing objective value(s): ${absent.join(", ")}. Pass the first objective (${st.metricName}) as --metric and the others in --metrics '{"${absent[0]}": <n>}'.`);
-    verdict = classifyCandidate(values, computeFrontier(buildCandidates(st), objs).frontier, objs, keepOnTie);
+    const kept = buildCandidates(st);
+    verdict = classifyCandidate(values, computeFrontier(kept, objs).frontier, objs, keepOnTie);
+    // Every kept run this one dominates loses its branch, also a tie-kept run that never entered the frontier.
+    if (verdict.status === "keep")
+      verdict.dominatedRuns = kept.filter((c) => dominates(values, c.values, objs)).map((c) => c.run);
     if (status === "keep" && verdict.status === "discard") {
       status = "discard";
       notes.downgraded = `requested keep, but ${verdict.reason}`;
@@ -193,6 +197,7 @@ export function cmdLog(args) {
       text += fb.branch
         ? `\n🌿 Frontier branch: ${fb.branch}${fb.pruned.length ? ` (pruned dominated: ${fb.pruned.map((n) => `#${n}`).join(", ")})` : ""}`
         : `\n⚠️ Frontier branch not created: ${fb.error}`;
+      if (!fb.branch) delete experiment.asi.frontier_branch;
     }
   }
   if (objs) {

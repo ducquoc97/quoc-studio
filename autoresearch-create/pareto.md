@@ -21,9 +21,9 @@ The first objective is `--metric`; the others go in `--metrics`:
 ... log --status keep --metric 80 --commit x --description "cache" --metrics '{"throughput":45}'
 ```
 
-- All objective values are required on `keep` and `discard`. A `crash` or `checks_failed` may leave them out.
+- All objective values are required on `keep` and `discard`. A `crash` or `checks_failed` still needs `--metric` (pass `0` for a crash) but may leave `--metrics` out.
 - `keep` means the run is not dominated by any kept run. A run **dominates** another when it is at least as good on every objective and strictly better on one.
-- If you log `keep` for a dominated run, an exact tie, or a run inside the noise margin, the runtime logs it as `discard`, reverts the code, and records `discard_reason` and `dominated_by` in `asi`. `--keep-on-tie` allows an exact tie or noise-margin run (a dominated run is still a discard).
+- If you log `keep` for a dominated run, an exact tie, or a run inside the noise margin, the runtime logs it as `discard`, reverts the code, and records `discard_reason` and `dominated_by` in `asi`. `--keep-on-tie` allows an exact tie or noise-margin run (a dominated run is still a discard); a tie kept this way stays on the frontier.
 - On a real keep the runtime commits, points branch `autoresearch/frontier/run-<N>` at the commit, deletes the branches of runs it now dominates, and records `frontier_branch` and `dominated_runs` in `asi`.
 - `run` prints a preview (advances the frontier or dominated by #N) before you log.
 

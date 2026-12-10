@@ -32,7 +32,9 @@ export function setLearning(workDir, runNumber, learning) {
       const asi = e.asi && typeof e.asi === "object" && !Array.isArray(e.asi) ? e.asi : {};
       e.asi = { ...asi, learning };
       lines[i] = JSON.stringify(e);
-      fs.writeFileSync(p, lines.join("\n"));
+      const tmp = `${p}.${process.pid}.tmp`;
+      fs.writeFileSync(tmp, lines.join("\n"));
+      fs.renameSync(tmp, p); // atomic: a kill mid-write never truncates the log
       return true;
     }
   }

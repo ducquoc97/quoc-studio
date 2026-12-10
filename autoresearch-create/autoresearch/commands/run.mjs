@@ -93,7 +93,7 @@ export async function cmdRun(args) {
       const v = classifyCandidate(values, computeFrontier(buildCandidates(st), objs).frontier, objs, false);
       text += v.status === "keep"
         ? `🧬 Pareto preview: advances the frontier — log as keep.\n`
-        : `🧬 Pareto preview: ${v.reason} — log as discard (or keep with --keep-on-tie if intended).\n`;
+        : `🧬 Pareto preview: ${v.reason} — log as discard${v.kind === "tie" ? " (or keep with --keep-on-tie if intended)" : ""}.\n`;
     }
   }
   if (checksPass === false || checksTimedOut) {

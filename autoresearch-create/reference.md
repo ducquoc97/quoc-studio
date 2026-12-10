@@ -123,3 +123,8 @@ set -euo pipefail
 pnpm test --run --reporter=dot 2>&1 | tail -50
 pnpm typecheck 2>&1 | grep -i error || true
 ```
+
+## Logging notes
+
+- `log` always needs `--metric`; for a crash pass `--metric 0`.
+- On `keep` the runtime records the new commit it makes; `--commit` is only a fallback.

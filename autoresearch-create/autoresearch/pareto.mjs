@@ -6,7 +6,7 @@ const atLeastAsGood = (a, b, dir) => (dir === "lower" ? a <= b : a >= b);
 
 /** The session's objectives, lead (primary metric) first, when it runs a Pareto frontier. Else null. */
 export function paretoObjectives(st) {
-  return st.objectives.length >= 2 && st.selectionStrategy !== "geomean" ? st.objectives : null;
+  return st.objectives.length >= 2 && st.selectionStrategy === "pareto" ? st.objectives : null;
 }
 export const objectiveNames = (objs) => objs.map((o) => o.name);
 
@@ -16,6 +16,7 @@ export function buildCandidates(st) {
     .filter((r) => r.segment === st.currentSegment && r.status === "keep")
     .map((r) => ({
       run: r.run, commit: r.commit, description: r.description,
+      keepOnTie: !!(r.asi && r.asi.keep_on_tie === true),
       values: { [st.metricName]: r.metric, ...r.metrics },
     }));
 }
@@ -57,18 +58,18 @@ const plural = (n) => (n > 1 ? "s" : "");
 /** keep = non-dominated (and, unless keepOnTie, not an exact tie or within the noise margin). */
 export function classifyCandidate(cand, frontier, objs, keepOnTie = false) {
   if (!hasValidObjectives(cand, objs))
-    return { status: "discard", dominatedBy: [], reason: "invalid or zero objective value" };
+    return { status: "discard", kind: "invalid", dominatedBy: [], reason: "invalid or zero objective value" };
   const dominatedBy = frontier.filter((f) => dominates(f.values, cand, objs)).map((f) => f.run);
   if (dominatedBy.length)
-    return { status: "discard", dominatedBy, reason: `dominated by frontier run${plural(dominatedBy.length)} ${runList(dominatedBy)}` };
+    return { status: "discard", kind: "dominated", dominatedBy, reason: `dominated by frontier run${plural(dominatedBy.length)} ${runList(dominatedBy)}` };
   if (!keepOnTie) {
     const tied = frontier.filter((f) => exactTie(f.values, cand, objs)).map((f) => f.run);
     if (tied.length)
-      return { status: "discard", dominatedBy: tied, reason: `exact tie with frontier run${plural(tied.length)} ${runList(tied)} (pass --keep-on-tie to keep)` };
+      return { status: "discard", kind: "tie", dominatedBy: tied, reason: `exact tie with frontier run${plural(tied.length)} ${runList(tied)} (pass --keep-on-tie to keep)` };
     if (objs.some((o) => (o.minDeltaPercent ?? 0) > 0)) {
       const within = frontier.filter((f) => !clearsNoiseMargin(cand, f.values, objs)).map((f) => f.run);
       if (within.length)
-        return { status: "discard", dominatedBy: within, reason: `within min delta noise margin of frontier run${plural(within.length)} ${runList(within)}` };
+        return { status: "discard", kind: "tie", dominatedBy: within, reason: `within min delta noise margin of frontier run${plural(within.length)} ${runList(within)}` };
     }
   }
   const dominatedRuns = frontier.filter((f) => dominates(cand, f.values, objs)).map((f) => f.run);
@@ -79,7 +80,8 @@ export function computeFrontier(candidates, objs) {
   let frontier = [];
   for (const c of candidates) {
     if (!hasValidObjectives(c.values, objs)) continue;
-    const v = classifyCandidate(c.values, frontier, objs, false);
+    // A run kept on purpose with --keep-on-tie stays on the frontier it was kept into.
+    const v = classifyCandidate(c.values, frontier, objs, c.keepOnTie === true);
     if (v.status === "keep") {
       const pruned = new Set(v.dominatedRuns);
       frontier = [...frontier.filter((f) => !pruned.has(f.run)), c];
