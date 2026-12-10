@@ -42,24 +42,7 @@ Proposed branches (each from merge-base, independent):
 
 ## Step 2 — Write groups.json and Run
 
-Write `groups.json`:
-
-```json
-{
-  "base": "<full merge-base hash>",
-  "trunk": "main",
-  "final_tree": "<full hash of current HEAD>",
-  "goal": "short-slug",
-  "groups": [
-    {
-      "title": "Switch to forks pool",
-      "body": "Why + what changed.\n\nExperiments: #3, #5\nMetric: total_time 42.3s → 38.1s (-9.9%)",
-      "last_commit": "<full hash of last kept commit in this group>",
-      "slug": "forks-pool"
-    }
-  ]
-}
-```
+Write `groups.json` (`base`, `trunk`, `final_tree`, `goal`, and `groups[]` with `title`, `body`, `last_commit`, `slug`). Example: [groups-format.md](./groups-format.md).
 
 Key rules:
 - **`last_commit` must be a full hash.** Expand from jsonl short hashes with `git rev-parse`.
@@ -88,3 +71,4 @@ After the script finishes, report to the user:
 - **Only 1 kept experiment**: One branch is fine — don't force splits.
 - **Overlapping files between groups**: The script fails with an error naming the file. Merge the overlapping groups and retry.
 - **Non-experiment commits** on the branch: Skip them — only process kept experiments from the jsonl.
+- **Pareto frontier mode (multiple `autoresearch/frontier/run-*` branches)**: List `git branch --list 'autoresearch/frontier/*'` with each branch's objective values from `.auto/log.jsonl`, and ask the user which frontier specialist (or unified crossover commit) to finalize before grouping commits.
