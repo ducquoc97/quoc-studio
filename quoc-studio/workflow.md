@@ -34,6 +34,9 @@ A fix round is one fix commit after a failed check, a failed test, or a review w
 ## Brief
 
 Before any kickoff, read the files, logs, and docs the task names and put their paths in it. A design, interface, or naming goes to a `hard` agent (`models.md`); a non-hard agent's proposal follows the `escalate` triggers.
+- A brief for a code-writing agent quotes the owner's file-size rule from `CLAUDE.md` or `AGENTS.md` (split a source file over 800 lines) and lists the repo's full check commands, including generated files and licence lists.
+- Write each acceptance bound with a sign: "no more than 1% slower", never "within 1%".
+- A check over many items names the inputs per item (short, ordinary, long) and the raw outcome to record for each.
 
 ## Review
 
