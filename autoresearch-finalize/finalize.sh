@@ -33,7 +33,8 @@ BASE=""
 FINAL_TREE=""
 GOAL=""
 GROUP_COUNT=""
-STASHED=false
+WIPPED=false
+WIP_BASE=""
 CREATED_BRANCHES=()
 declare -a GROUP_BRANCH
 
@@ -188,21 +189,40 @@ rollback_on_failure() {
   if [ -n "${ORIG_BRANCH:-}" ]; then
     git checkout "$ORIG_BRANCH" --quiet 2>/dev/null || true
   fi
-  if [ "$STASHED" = true ]; then
-    git stash pop --quiet 2>/dev/null \
-      || echo -e "${YELLOW}⚠ Could not restore stashed changes. Run 'git stash list' to recover.${NC}"
-  fi
+  restore_wip
   cleanup_data
   echo -e "${RED}Rolled back to '$ORIG_BRANCH'. No branches left behind.${NC}"
 }
 
-stash_if_dirty() {
-  if ! git diff --quiet 2>/dev/null \
-    || ! git diff --cached --quiet 2>/dev/null \
-    || [ -n "$(git ls-files --others --exclude-standard 2>/dev/null)" ]; then
-    warn "Stashing uncommitted changes..."
-    git stash -u
-    STASHED=true
+# Uncommitted work is set aside in a temporary WIP commit on the source branch,
+# never in the shared stash stack. restore_wip undoes it with a mixed reset, so
+# changes come back unstaged and untracked files come back untracked.
+wip_commit_if_dirty() {
+  if git diff --quiet 2>/dev/null \
+    && git diff --cached --quiet 2>/dev/null \
+    && [ -z "$(git ls-files --others --exclude-standard 2>/dev/null)" ]; then
+    return
+  fi
+  if [ -n "$(git ls-files --unmerged 2>/dev/null)" ]; then
+    fail "Unresolved merge conflicts. Resolve them (or commit) and retry."
+  fi
+  WIP_BASE=$(git rev-parse HEAD)
+  warn "Saving uncommitted changes in a temporary WIP commit (removed afterwards)..."
+  echo "  If this script is killed, restore with: git reset --mixed $WIP_BASE"
+  git add -A
+  git commit -q -m "autoresearch-finalize: temporary WIP (removed afterwards)" \
+    || { git reset -q --mixed "$WIP_BASE"; fail "Could not create the WIP commit (hook failure?). Commit your changes and retry."; }
+  WIPPED=true
+}
+
+restore_wip() {
+  [ "$WIPPED" = true ] || return 0
+  WIPPED=false
+  if [ "$(git branch --show-current 2>/dev/null)" = "$ORIG_BRANCH" ] \
+    && [ "$(git rev-parse 'HEAD^' 2>/dev/null)" = "$WIP_BASE" ]; then
+    git reset -q --mixed "$WIP_BASE"
+  else
+    echo -e "${YELLOW}⚠ Could not remove the WIP commit. Run: git checkout $ORIG_BRANCH && git reset --mixed $WIP_BASE${NC}"
   fi
 }
 
@@ -251,7 +271,7 @@ create_branches() {
   echo ""
 
   trap rollback_on_failure EXIT
-  stash_if_dirty
+  wip_commit_if_dirty
 
   for i in $(seq 0 $((GROUP_COUNT - 1))); do
     create_group_branch "$i"
@@ -366,6 +386,7 @@ verify_branches() {
     echo -e "${RED}Branches are intact — inspect and fix manually, or delete and retry.${NC}"
     echo "  Branches: ${CREATED_BRANCHES[*]}"
     echo "  You are on: $(git branch --show-current 2>/dev/null || echo 'detached')"
+    restore_wip
     cleanup_data
     exit 1
   fi
@@ -421,10 +442,6 @@ print_summary() {
     sed 's/^/  /' "$ideas_file"
   fi
 
-  echo ""
-  if [ "$STASHED" = true ]; then
-    warn "Changes were stashed. Run 'git stash pop' to restore or 'git stash drop' to discard."
-  fi
 }
 
 # ---------------------------------------------------------------------------
@@ -441,6 +458,7 @@ main() {
   preflight
   create_branches
   verify_branches
+  restore_wip
   print_summary
   cleanup_data
 }
