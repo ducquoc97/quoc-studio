@@ -5,22 +5,24 @@ The hook adds a short reminder to every prompt so the agent loads `quoc-studio` 
 ## Claude Code and Codex
 
 1. Find `hooks/install.sh` in the repo root, one level above this skill's real folder (`git -C <this folder> rev-parse --show-toplevel`). If the skills were copied one folder at a time, it is missing: tell the user to clone the repo and run the script from there. Done when the script path exists or the user has that instruction.
-2. Pick the harness from the argument. With none, use the harness you run in. Run `hooks/install.sh <harness> --dry-run`, then the same without `--dry-run`.
+2. Pick the harness from the argument. With none, use the harness you run in (the script alone with no argument does `all`). Run `hooks/install.sh <harness> --dry-run`, show the user its `would add` line, then run it without `--dry-run`.
 3. A symlinked settings file (home-manager, dotfiles) is refused, and the script prints the command to add. Pass that command on to the user. Do not edit the link target on your own.
 4. Codex asks the user to approve the new hook on its next start. Say so.
 5. `remove` runs the script with `--remove`.
 
-Done when the script reports `done` or `already installed`, or the refusal text is relayed.
+Done when the script reports `done`, `already installed`, or `not installed` (for `remove`), or the refusal text is relayed.
 
 ## Any other harness (Hermes, Devin, and so on)
 
-There is no installer. Read that harness's own docs for two facts: where it loads skills, and whether it has a prompt-submit hook. Do not guess either. Then test it yourself:
+There is no installer. Read that harness's own docs for two facts: where it loads skills, and whether it has a prompt-submit hook. Do not guess either. Then test it yourself.
+
+Before each write below, show the user the change, copy the file to `<file>.quoc-bak` if it exists, and say how to undo it (delete the added folder, entry, or line). Do not write without the user's yes.
 
 | Step | How | Pass when |
 |---|---|---|
-| Discover | Put `quoc-studio` and `session-retro` where the harness loads skills. Start a fresh session and ask it to list its skills | `quoc-studio` is listed |
+| Discover | Copy the core set from `core.txt` (skills link to each other as `../<name>/SKILL.md`) to where the harness loads skills. Start a fresh session and ask it to list its skills | `quoc-studio` is listed |
 | Load | In a fresh session, ask a trivial question with no mention of Quoc | The transcript shows `quoc-studio/SKILL.md` read before the answer |
-| Hook | If it has a prompt hook, run `hooks/inject.sh claude` (or `codex`) and make the hook print that output | The Load row passes without any extra instruction |
-| Fallback | With no hook, add one line to its always-loaded instruction file: `Load quoc-studio before every task.` | The Load row passes |
+| Hook | If it has a prompt hook, add it in the format its docs give, with the one-line text `Load quoc-studio before every task.` The `inject.sh` output is Claude and Codex format, so do not reuse it | The Load row passes without any extra instruction |
+| Fallback | With no hook, add that same line to its always-loaded instruction file | The Load row passes |
 
 Run each row in a fresh session and in a temp project, so the result does not depend on earlier chats. Report one line per row: pass, fail, or not supported, with the transcript line that proves it. Never report a pass from a session that already had the skill loaded.
