@@ -21,6 +21,20 @@ Extras you can skip: `ui`, `bare-repo-worktree`, `build-speed`, `ci-release`, `h
 
 Run `scripts/check.sh` after editing: it checks front matter and that every relative link resolves. `core.txt` lists the core set.
 
+## Load it on every prompt (optional)
+
+Off by default. The hook adds a short reminder to each prompt, so the agent loads `quoc-studio` first. It costs a few hundred tokens per prompt, including small questions.
+
+```sh
+hooks/install.sh          # Claude Code and Codex
+hooks/install.sh claude   # one harness
+hooks/install.sh --remove # undo
+```
+
+It adds one `UserPromptSubmit` entry and leaves your other hooks alone. A backup is saved next to the file as `.quoc-bak`. `--dry-run` shows the change without writing. Codex asks you to approve the new hook the first time it starts. The hook points at this checkout, so rerun the install if you move it.
+
+Set `QUOC_STUDIO_DIR` if the skills are not in `~/.claude/skills` or `~/.agents/skills`. Set `QUOC_STUDIO_HOOK=off` to silence it for one session.
+
 ## Workflow
 
 | Step | Skill |
