@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 # Add (or remove) the quoc-studio UserPromptSubmit hook in Claude Code and Codex.
 # Usage: install.sh [claude|codex|all] [--remove] [--dry-run]
-# Only touches its own entry. Other hooks stay. A backup (.quoc-bak) is written before any change.
+# Only touches its own entry. Other hooks stay. The first backup (.quoc-bak) is kept; later runs do not overwrite it.
 # Refuses a symlinked file (home-manager, dotfiles): edit the source of the link instead.
 # Env: CLAUDE_SETTINGS (default ~/.claude/settings.json), CODEX_HOOKS (default ~/.codex/hooks.json).
 set -eu
@@ -23,11 +23,21 @@ import json, os, shlex, shutil, sys, tempfile
 harness, path, mode, dry, script = sys.argv[1], sys.argv[2], sys.argv[3], sys.argv[4] == "1", sys.argv[5]
 def die(msg):
     print("%s: %s" % (harness, msg), file=sys.stderr); sys.exit(1)
-cmd = "%s %s" % (shlex.quote(script), harness)
-mark = "inject.sh' %s" % harness
+tag = "# quoc-studio-hook:%s" % harness
+cmd = "%s %s %s" % (shlex.quote(script), harness, tag)
 def ours(h):
-    c = h.get("command", "")
-    return mark in c or ('inject.sh %s' % harness) in c
+    return h.get("command", "").rstrip().endswith(tag)
+def strip(groups):
+    # Remove our entries. Touch only groups that held one; drop such a group only if we emptied it.
+    out = []
+    for g in groups:
+        hs = g.get("hooks", [])
+        if any(ours(h) for h in hs):
+            g["hooks"] = [h for h in hs if not ours(h)]
+            if not g["hooks"]:
+                continue
+        out.append(g)
+    return out
 if os.path.islink(path):
     die("%s is a symlink; edit the file it points to, or add the hook there by hand (command: %s)" % (path, cmd))
 data = {}
@@ -43,30 +53,23 @@ hooks = data.setdefault("hooks", {})
 groups = hooks.setdefault("UserPromptSubmit", [])
 found = [h for g in groups for h in g.get("hooks", []) if ours(h)]
 if mode == "add":
-    if found and all(h.get("command") == cmd for h in found) and len(found) == 1:
+    if len(found) == 1 and found[0].get("command") == cmd:
         print("%s: already installed" % harness); sys.exit(0)
-    # drop stale entries (for example from a moved checkout), then add the current one
-    for g in groups:
-        g["hooks"] = [h for h in g.get("hooks", []) if not ours(h)]
-    groups[:] = [g for g in groups if g.get("hooks") or not found]
+    groups[:] = strip(groups)  # drop a stale entry, for example from a moved checkout
     groups.append({"matcher": "", "hooks": [{"type": "command", "command": cmd, "timeout": 5}]})
 else:
     if not found:
         print("%s: not installed" % harness); sys.exit(0)
-    kept = []
-    for g in groups:
-        had = bool(g.get("hooks"))
-        g["hooks"] = [h for h in g.get("hooks", []) if not ours(h)]
-        if g["hooks"] or not had:
-            kept.append(g)
-    hooks["UserPromptSubmit"] = kept
-    if not kept:
+    kept = strip(groups)
+    if kept:
+        hooks["UserPromptSubmit"] = kept
+    else:
         del hooks["UserPromptSubmit"]
 if dry:
     print("%s: would %s in %s" % (harness, mode, path)); sys.exit(0)
 d = os.path.dirname(path) or "."
 os.makedirs(d, exist_ok=True)
-if os.path.exists(path):
+if os.path.exists(path) and not os.path.exists(path + ".quoc-bak"):
     shutil.copy2(path, path + ".quoc-bak")
 fd, tmp = tempfile.mkstemp(dir=d, prefix=".quoc-")
 try:

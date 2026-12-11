@@ -31,7 +31,7 @@ hooks/install.sh claude   # one harness
 hooks/install.sh --remove # undo
 ```
 
-It adds one `UserPromptSubmit` entry and leaves your other hooks alone. A backup is saved next to the file as `.quoc-bak`. `--dry-run` shows the change without writing. Codex asks you to approve the new hook the first time it starts. The hook points at this checkout, so rerun the install if you move it.
+It adds one `UserPromptSubmit` entry and leaves your other hooks alone. The first backup is saved next to the file as `.quoc-bak` and kept. It refuses a symlinked file (for example one managed by home-manager): add the hook to the real file by hand, using the command that the script prints. `--dry-run` shows the change without writing. Codex asks you to approve the new hook the first time it starts. The hook points at this checkout, so rerun the install if you move it.
 
 Set `QUOC_STUDIO_DIR` if the skills are not in `~/.claude/skills` or `~/.agents/skills`. Set `QUOC_STUDIO_HOOK=off` to silence it for one session.
 

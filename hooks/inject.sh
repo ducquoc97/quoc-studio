@@ -14,6 +14,7 @@ if [ -z "$dir" ]; then
   done
 fi
 [ -f "$dir/quoc-studio/SKILL.md" ] || { echo "inject.sh: quoc-studio not found; set QUOC_STUDIO_DIR" >&2; exit 0; }
+case "$dir" in *[[:cntrl:]]*) echo "inject.sh: skills path has control characters" >&2; exit 0 ;; esac
 dir="${dir//\\/\\\\}"; dir="${dir//\"/\\\"}"
 tail="Then read $dir/quoc-studio/style.md. If this prompt says, in any language, that your last output was wrong, too long, unclear, or missing something, fix it, then"
 case "$harness" in
