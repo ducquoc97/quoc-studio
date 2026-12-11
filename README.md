@@ -9,7 +9,7 @@ It caps fix rounds and escalates to a read-only advisor instead of piling on fix
 It records hard-won fixes so the next session starts with them.
 It works with any harness that loads `SKILL.md` folders, such as Claude Code, Codex, or OpenCode.
 Start with `quoc-studio`; it routes to the other skills when they apply.
-Set the model mode for a conversation with `setup-quoc-studio`.
+Set the model mode for a conversation with `setup-quoc-studio`, or turn on the prompt hook with `setup-quoc-studio hook`.
 
 ## Install
 
@@ -26,7 +26,7 @@ Run `scripts/check.sh` after editing: it checks front matter and that every rela
 Off by default. The hook adds a short reminder to each prompt, so the agent loads `quoc-studio` first. It costs a few hundred tokens per prompt, including small questions.
 
 ```sh
-hooks/install.sh          # Claude Code and Codex
+hooks/install.sh          # Claude Code and Codex (or ask your agent: setup-quoc-studio hook)
 hooks/install.sh claude   # one harness
 hooks/install.sh --remove # undo
 ```

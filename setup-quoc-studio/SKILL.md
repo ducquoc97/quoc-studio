@@ -1,12 +1,14 @@
 ---
 name: setup-quoc-studio
-description: Set the model mode for this conversation. Omitting the mode selects budget.
+description: Set the model mode for this conversation, or turn on the prompt hook that loads quoc-studio. Arguments are budget, cheap, heavy, custom, or hook. Omitting the argument selects budget.
 disable-model-invocation: true
 ---
 
 # Set this conversation's Quoc studio
 
-Read `../quoc-studio/models.md` and use it as the single source for role models.
+If the argument is `hook` (optionally followed by `claude`, `codex`, `all`, or `remove`), follow `hook.md` and skip the rest of this file.
+
+Otherwise read `../quoc-studio/models.md` and use it as the single source for role models.
 
 1. Resolve the requested mode as `budget`, `cheap`, `heavy`, or `custom`. With no argument, select `budget` without asking. For an unsupported value, report the supported modes and leave the current selection unchanged.
 2. Set the selected mode for this conversation only. Do not rewrite shared settings or change another session. A later explicit mode replaces the current one for future agent launches. Existing agents keep their assigned models. A new conversation starts in `budget` unless the user selects another mode there.
