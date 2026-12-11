@@ -9,7 +9,7 @@ It caps fix rounds and escalates to a read-only advisor instead of piling on fix
 It records hard-won fixes so the next session starts with them.
 It works with any harness that loads `SKILL.md` folders, such as Claude Code, Codex, or OpenCode.
 Start with `quoc-studio`; it routes to the other skills when they apply.
-Set the model mode for a conversation with `setup-quoc-studio`.
+Set the model mode for a conversation with `setup-quoc-studio`, or turn on the prompt hook with `setup-quoc-studio hook`.
 
 ## Install
 
@@ -20,6 +20,22 @@ Core set: `quoc-studio`, `quoc-skill-creator`, `setup-quoc-studio`, `delegate`, 
 Extras you can skip: `ui`, `bare-repo-worktree`, `build-speed`, `ci-release`, `harness-handoff`, `autoresearch-*`, `llamacpp-*`, `architect`, `tdd`, `typescript-best-practices`, `diagnosing-bugs`, `write-for-human`, `deep-question`, `quoc-self-improve`, `how`, `why`, `in-your-own-words`, `ketchup`, `recall`, `blast-radius`, `show-me-your-work`, `perfect-docs`. The core uses them only when installed.
 
 Run `scripts/check.sh` after editing: it checks front matter and that every relative link resolves. `core.txt` lists the core set.
+
+## Load it on every prompt (optional)
+
+Off by default. The hook adds a short reminder to each prompt, so the agent loads `quoc-studio` first. It costs a few hundred tokens per prompt, including small questions.
+
+```sh
+hooks/install.sh          # Claude Code and Codex
+hooks/install.sh claude   # one harness
+hooks/install.sh --remove # undo
+```
+
+It adds one `UserPromptSubmit` entry and leaves your other hooks alone. The first backup is saved next to the file as `.quoc-bak` and kept. It refuses a symlinked file (for example one managed by home-manager): add the hook to the real file by hand, using the command that the script prints. `--dry-run` says what it would change without writing. Codex asks you to approve the new hook the first time it starts. The hook points at this checkout, so rerun the install if you move it.
+
+You can also run `setup-quoc-studio hook` in your agent. That installs only the harness you run in.
+
+Set `QUOC_STUDIO_DIR` if the skills are not in `~/.claude/skills` or `~/.agents/skills`. Set `QUOC_STUDIO_HOOK=off` to silence it for one session.
 
 ## Workflow
 
