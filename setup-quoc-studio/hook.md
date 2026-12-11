@@ -4,11 +4,11 @@ The hook adds a short reminder to every prompt so the agent loads `quoc-studio` 
 
 ## Claude Code and Codex
 
-1. Find `hooks/install.sh` in the repo root, one level above this skill's real folder (`git -C <this folder> rev-parse --show-toplevel`). If the skills were copied one folder at a time, it is missing: tell the user to clone the repo and run the script from there. Done when the script path exists or the user has that instruction.
-2. Pick the harness from the argument. With none, use the harness you run in (the script alone with no argument does `all`). Run `hooks/install.sh <harness> --dry-run`, show the user its `would add` line, then run it without `--dry-run`.
-3. A symlinked settings file (home-manager, dotfiles) is refused, and the script prints the command to add. Pass that command on to the user. Do not edit the link target on your own.
-4. Codex asks the user to approve the new hook on its next start. Say so.
-5. `remove` runs the script with `--remove`.
+1. Find `hooks/install.sh` in the repo root, one level above this skill's real folder (`git -C <this folder> rev-parse --show-toplevel`). If the skills were copied one folder at a time, it is missing: tell the user to run `git clone https://github.com/ducquoc97/quoc-studio` and use the script from that clone. Done when the script path exists or the user has that instruction.
+2. Pick the harness from the argument (`claude` or `codex`). With none, use the harness you run in. The script alone with no argument does `all`; this skill never does unless the user says `all`.
+3. Run the script with `<harness> --dry-run`, show the user its `would add` line, then run it without `--dry-run`. For `remove`, add `--remove` to both runs: `<harness> --remove --dry-run`, then `<harness> --remove`. The script takes `--remove` as a flag, never as a word.
+4. A symlinked settings file (home-manager, dotfiles) is refused, and the script prints the command to add. Pass that command on to the user. Do not edit the link target on your own.
+5. Codex asks the user to approve the new hook on its next start. Say so.
 
 Done when the script reports `done`, `already installed`, or `not installed` (for `remove`), or the refusal text is relayed.
 
