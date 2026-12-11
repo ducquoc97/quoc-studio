@@ -6,6 +6,7 @@
 set -eu
 [ "${QUOC_STUDIO_HOOK:-on}" = off ] && exit 0
 harness="${1:-claude}"
+case "$harness" in claude|codex) ;; *) echo "inject.sh: harness must be claude or codex" >&2; exit 2 ;; esac
 dir="${QUOC_STUDIO_DIR:-}"
 if [ -z "$dir" ]; then
   for d in "$HOME/.claude/skills" "$HOME/.agents/skills"; do
@@ -18,6 +19,5 @@ tail="Then read $dir/quoc-studio/style.md. If this prompt says, in any language,
 case "$harness" in
   claude) msg="Always load the quoc-studio skill with the Skill tool for every prompt, before anything else, including questions, merge or open-PR requests, and non-code tasks. $tail load the session-retro skill with the Skill tool." ;;
   codex)  msg="Always read $dir/quoc-studio/SKILL.md for every prompt, before anything else, including questions, merge or open-PR requests, and non-code tasks. $tail read $dir/session-retro/SKILL.md." ;;
-  *) echo "inject.sh: harness must be claude or codex" >&2; exit 2 ;;
 esac
 printf '{"hookSpecificOutput":{"hookEventName":"UserPromptSubmit","additionalContext":"%s"}}' "$msg"

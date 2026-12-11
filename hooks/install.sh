@@ -2,6 +2,7 @@
 # Add (or remove) the quoc-studio UserPromptSubmit hook in Claude Code and Codex.
 # Usage: install.sh [claude|codex|all] [--remove] [--dry-run]
 # Only touches its own entry. Other hooks stay. A backup (.quoc-bak) is written before any change.
+# Refuses a symlinked file (home-manager, dotfiles): edit the source of the link instead.
 # Env: CLAUDE_SETTINGS (default ~/.claude/settings.json), CODEX_HOOKS (default ~/.codex/hooks.json).
 set -eu
 here="$(cd -- "$(dirname -- "$0")" && pwd)"
@@ -18,38 +19,65 @@ command -v python3 >/dev/null || { echo "install.sh needs python3" >&2; exit 1; 
 
 run() { # harness file
   python3 - "$1" "$2" "$mode" "$dry" "$here/inject.sh" <<'PY'
-import json, os, shutil, sys
+import json, os, shlex, shutil, sys, tempfile
 harness, path, mode, dry, script = sys.argv[1], sys.argv[2], sys.argv[3], sys.argv[4] == "1", sys.argv[5]
-cmd = '"%s" %s' % (script, harness)
-mark = 'inject.sh" %s' % harness
+def die(msg):
+    print("%s: %s" % (harness, msg), file=sys.stderr); sys.exit(1)
+cmd = "%s %s" % (shlex.quote(script), harness)
+mark = "inject.sh' %s" % harness
+def ours(h):
+    c = h.get("command", "")
+    return mark in c or ('inject.sh %s' % harness) in c
+if os.path.islink(path):
+    die("%s is a symlink; edit the file it points to, or add the hook there by hand (command: %s)" % (path, cmd))
 data = {}
 if os.path.exists(path):
-    with open(path) as f:
-        data = json.load(f)
+    try:
+        with open(path) as f:
+            data = json.load(f)
+    except ValueError as e:
+        die("%s is not valid JSON (%s); nothing changed" % (path, e))
+    if not isinstance(data, dict):
+        die("%s is not a JSON object; nothing changed" % path)
 hooks = data.setdefault("hooks", {})
 groups = hooks.setdefault("UserPromptSubmit", [])
-def ours(h): return mark in h.get("command", "")
 found = [h for g in groups for h in g.get("hooks", []) if ours(h)]
 if mode == "add":
-    if found:
+    if found and all(h.get("command") == cmd for h in found) and len(found) == 1:
         print("%s: already installed" % harness); sys.exit(0)
+    # drop stale entries (for example from a moved checkout), then add the current one
+    for g in groups:
+        g["hooks"] = [h for h in g.get("hooks", []) if not ours(h)]
+    groups[:] = [g for g in groups if g.get("hooks") or not found]
     groups.append({"matcher": "", "hooks": [{"type": "command", "command": cmd, "timeout": 5}]})
 else:
     if not found:
         print("%s: not installed" % harness); sys.exit(0)
+    kept = []
     for g in groups:
+        had = bool(g.get("hooks"))
         g["hooks"] = [h for h in g.get("hooks", []) if not ours(h)]
-    hooks["UserPromptSubmit"] = [g for g in groups if g.get("hooks")]
-    if not hooks["UserPromptSubmit"]:
+        if g["hooks"] or not had:
+            kept.append(g)
+    hooks["UserPromptSubmit"] = kept
+    if not kept:
         del hooks["UserPromptSubmit"]
 if dry:
     print("%s: would %s in %s" % (harness, mode, path)); sys.exit(0)
-os.makedirs(os.path.dirname(path), exist_ok=True)
+d = os.path.dirname(path) or "."
+os.makedirs(d, exist_ok=True)
 if os.path.exists(path):
     shutil.copy2(path, path + ".quoc-bak")
-with open(path + ".tmp", "w") as f:
-    json.dump(data, f, indent=2); f.write("\n")
-os.replace(path + ".tmp", path)
+fd, tmp = tempfile.mkstemp(dir=d, prefix=".quoc-")
+try:
+    with os.fdopen(fd, "w") as f:
+        json.dump(data, f, indent=2); f.write("\n")
+    if os.path.exists(path):
+        shutil.copymode(path, tmp)
+    os.replace(tmp, path)
+except BaseException:
+    if os.path.exists(tmp): os.remove(tmp)
+    raise
 print("%s: %s done in %s" % (harness, mode, path))
 if harness == "codex" and mode == "add":
     print("codex: open Codex once and approve the new hook when it asks.")
