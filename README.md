@@ -26,12 +26,14 @@ Run `scripts/check.sh` after editing: it checks front matter and that every rela
 Off by default. The hook adds a short reminder to each prompt, so the agent loads `quoc-studio` first. It costs a few hundred tokens per prompt, including small questions.
 
 ```sh
-hooks/install.sh          # Claude Code and Codex (or ask your agent: setup-quoc-studio hook)
+hooks/install.sh          # Claude Code and Codex
 hooks/install.sh claude   # one harness
 hooks/install.sh --remove # undo
 ```
 
-It adds one `UserPromptSubmit` entry and leaves your other hooks alone. The first backup is saved next to the file as `.quoc-bak` and kept. It refuses a symlinked file (for example one managed by home-manager): add the hook to the real file by hand, using the command that the script prints. `--dry-run` shows the change without writing. Codex asks you to approve the new hook the first time it starts. The hook points at this checkout, so rerun the install if you move it.
+It adds one `UserPromptSubmit` entry and leaves your other hooks alone. The first backup is saved next to the file as `.quoc-bak` and kept. It refuses a symlinked file (for example one managed by home-manager): add the hook to the real file by hand, using the command that the script prints. `--dry-run` says what it would change without writing. Codex asks you to approve the new hook the first time it starts. The hook points at this checkout, so rerun the install if you move it.
+
+You can also run `setup-quoc-studio hook` in your agent. That installs only the harness you run in.
 
 Set `QUOC_STUDIO_DIR` if the skills are not in `~/.claude/skills` or `~/.agents/skills`. Set `QUOC_STUDIO_HOOK=off` to silence it for one session.
 
