@@ -6,6 +6,8 @@ quoc-studio includes material adapted from the projects below, each under the MI
 
 Source: https://github.com/backnotprop/pstack
 
+Used for: the style, the principles, the three playbooks (feature, refactoring, multi-phase plan), the PR body format, and the skills `architect`, `blast-radius`, `how`, `in-your-own-words`, `ketchup`, `recall`, `show-me-your-work`, `tdd`, `typescript-best-practices`, `unslop`, and `why`.
+
 ```text
 MIT License
 
@@ -34,6 +36,8 @@ SOFTWARE.
 
 Source: https://github.com/mattpocock/skills
 
+Used for: review-axes, design-vocab, domain-docs, merge-conflicts, the PR body visuals, writing-for-agents, and the skills `diagnosing-bugs` and `perfect-docs`.
+
 ```text
 MIT License
 
@@ -61,6 +65,10 @@ SOFTWARE.
 ## pi-autoresearch
 
 Source: https://github.com/davebcn87/pi-autoresearch
+
+Used for: `autoresearch-create`, `autoresearch-finalize`, `autoresearch-hooks`, and the `.auto/log.jsonl` log format. It was itself inspired by karpathy/autoresearch (https://github.com/karpathy/autoresearch).
+
+Also credited, without a license copy here: show-me by Dex Horthy (https://github.com/humanlayer/skills), for the PR summary visuals.
 
 ```text
 MIT License
