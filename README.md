@@ -53,9 +53,9 @@ Set `QUOC_STUDIO_DIR` if the skills are not in `~/.claude/skills` or `~/.agents/
 
 ## Credits
 
-- **pstack** by Lauren Tan (https://github.com/backnotprop/pstack): the style, the principles, the three playbooks (feature, refactoring, multi-phase plan), and the PR body format, and the skills `architect`, `blast-radius`, `how`, `in-your-own-words`, `ketchup`, `recall`, `show-me-your-work`, `tdd`, `typescript-best-practices`, `unslop`, and `why`.
-- **mattpocock/skills** by Matt Pocock (https://github.com/mattpocock/skills): review-axes, design-vocab, domain-docs, merge-conflicts, the PR body visuals, writing-for-agents, and the skills `diagnosing-bugs`, `perfect-docs`, and `tdd`.
-- **pi-autoresearch** by Tobi Lutke and David Cortes (https://github.com/davebcn87/pi-autoresearch): `autoresearch-create`, `autoresearch-finalize`, `autoresearch-hooks`, and the `.auto/log.jsonl` log format. It was itself inspired by karpathy/autoresearch (https://github.com/karpathy/autoresearch).
+- **pstack** by Lauren Tan (https://github.com/backnotprop/pstack): the style, the principles, the three playbooks (feature, refactoring, multi-phase plan), the PR body format, and the skills `architect`, `blast-radius`, `how`, `in-your-own-words`, `ketchup`, `recall`, `show-me-your-work`, `tdd`, `typescript-best-practices`, `unslop`, and `why`.
+- **mattpocock/skills** by Matt Pocock (https://github.com/mattpocock/skills): review-axes, design-vocab, domain-docs, merge-conflicts, the PR body visuals, writing-for-agents, and the skills `diagnosing-bugs` and `perfect-docs`.
+- **pi-autoresearch** by Tobi Lutke and David Cortés (https://github.com/davebcn87/pi-autoresearch): `autoresearch-create`, `autoresearch-finalize`, `autoresearch-hooks`, and the `.auto/log.jsonl` log format. It was itself inspired by karpathy/autoresearch (https://github.com/karpathy/autoresearch).
 - **show-me** by Dex Horthy (https://github.com/humanlayer/skills): the PR summary visuals.
 
 See `THIRD-PARTY-NOTICES.md` for their licenses. quoc-studio is under the MIT License in `LICENSE`.
