@@ -18,6 +18,12 @@ Copy or symlink the skill folders into `~/.claude/skills/` or `~/.agents/skills/
 
 Pick one with `/setup-quoc-studio cheap` or `heavy`. Other vendors and `custom`: see `quoc-studio/models.md`.
 
+## Skills
+
+![Core skills of quoc-studio](docs/quoc-studio-skills.png)
+
+The full list is in `core.txt`.
+
 ## Optional hook
 
 `hooks/install.sh` makes the agent load `quoc-studio` on every prompt, for a few hundred tokens each. Undo it with `hooks/install.sh --remove`.
