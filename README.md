@@ -1,5 +1,7 @@
 # quoc-studio
 
+![quoc-studio in 3 steps](docs/quoc-studio-flow.png)
+
 quoc-studio is a set of agent skills that take a code change from idea to merged pull request without babysitting.
 It plans with production gap discovery and a look at how other projects solve the same problem.
 It hands work to fresh agents with a fixed brief and a model chosen per role (work, review, grade).
